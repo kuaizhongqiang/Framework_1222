@@ -73,6 +73,7 @@ const requiredFiles = [
   'docs/raw/requirement.md',
   'docs/research/README.md',
   'docs/research/01-initial-research.md',
+  'docs/research/02-reference-reuse.md',
   'Assets/Scripts/AGENTS.md',
   'Assets/Scripts/AGENTS.md.meta',
   'Assets/Scripts/Framework.Runtime.asmdef',
@@ -102,6 +103,13 @@ for (const rel of tracked) {
 }
 passed += 1;
 
+const processLedgerName = /^(?:TODO|DECISION|DECISIONS|ROADMAP|RECORD|PROGRESS|BACKLOG)\.md$/i;
+for (const rel of tracked) {
+  if (processLedgerName.test(rel.split('/').pop() || '')) {
+    errors.push('process ledger document must be a GitHub issue instead of a tracked file: ' + rel);
+  }
+}
+
 for (const pointer of ['CLAUDE.md', 'CODEBUDDY.md']) {
   const value = readText(pointer);
   check(value.includes('AGENTS.md'), pointer + ' must point at AGENTS.md');
@@ -115,7 +123,7 @@ check(
 );
 
 const rootHandbook = readText('AGENTS.md');
-for (const marker of ['唯一协作手册', '先读与路由', '红线', 'GitHub（先）', 'PlasticSCM（后）', 'static-gate']) {
+for (const marker of ['唯一协作手册', '先读与路由', '红线', 'GitHub（先）', 'PlasticSCM（后）', 'static-gate', '过程记录只进 GitHub issue']) {
   check(rootHandbook.includes(marker), 'root AGENTS.md is missing marker: ' + marker);
 }
 
@@ -243,6 +251,15 @@ if (exists('docs/research/01-initial-research.md')) {
   const report = readText('docs/research/01-initial-research.md');
   check(report.includes('初步调研'), 'initial research report must identify its type');
   check(report.length >= 4000, 'initial research report is unexpectedly short');
+}
+
+check(exists('docs/research/02-reference-reuse.md'), 'reference reuse report must exist');
+if (exists('docs/research/02-reference-reuse.md')) {
+  const report = readText('docs/research/02-reference-reuse.md');
+  check(report.includes('参考项目'), 'reference reuse report must identify reference-project scope');
+  check(report.includes('直接'), 'reference reuse report must grade reuse candidates');
+  check(report.length >= 3000, 'reference reuse report is unexpectedly short');
+  check(report.length <= 20000, 'reference reuse report must stay concise');
 }
 
 if (errors.length > 0) {

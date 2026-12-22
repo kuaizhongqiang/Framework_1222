@@ -8,14 +8,16 @@
 
 ## 1. 先读与路由
 
-首次接手依次读：本文件 → [初步调研报告](docs/research/01-initial-research.md) → [原始需求](docs/raw/requirement.md) → 本次任务相关的目录 `AGENTS.md` 与事实文件。不要通读所有参考项目。
+首次接手依次读：本文件 → [初步调研报告](docs/research/01-initial-research.md) → [参考项目复用调研](docs/research/02-reference-reuse.md) → [原始需求](docs/raw/requirement.md) → 本次任务相关的目录 `AGENTS.md` 与事实文件。不要通读所有参考项目。
 
 | 要回答的问题 | 入口 |
 | --- | --- |
 | 原始要求、范围、目标平台 | [docs/raw/requirement.md](docs/raw/requirement.md)，只读输入 |
 | 当前基线、已知缺口、参考项目线索 | [docs/research/01-initial-research.md](docs/research/01-initial-research.md) |
+| 参考项目中可直接复用的候选 | [docs/research/02-reference-reuse.md](docs/research/02-reference-reuse.md) |
 | 文档分工与写作约定 | [docs/AGENTS.md](docs/AGENTS.md) |
 | 已审定设计、接口与契约 | [docs/design/AGENTS.md](docs/design/AGENTS.md)（当前仅目录规则；设计文档落地后再建索引） |
+| 待办、待拍板、路线图、进度 | GitHub Issues 与 Milestones（用 `gh` 操作；不要新建 TODO / DECISION / ROADMAP 文档） |
 | 如何开 issue、提 PR、跑门禁 | [.github/README.md](.github/README.md) |
 | 双仓库提交的操作步骤 | [.agents/skills/dual-repo.md](.agents/skills/dual-repo.md) |
 | 运行时代码边界 | [Assets/Scripts/AGENTS.md](Assets/Scripts/AGENTS.md) |
@@ -45,6 +47,7 @@
 8. **只读参考与秘密**。不修改参考工程。不把密钥、令牌、口令、签名、本机凭证提交进代码、issue、PR 或日志；`.env*` 只可提交脱敏示例。复制参考代码或第三方资产前先确认来源与许可。
 9. **不要用 `Build` / `build` / `Builds` / `builds` 命名项目目录**。根 `ignore.conf` 中这些无前导斜杠的规则会在任意深度静默排除，导致 Plastic 漏管。
 10. **禁止绕过门禁或分支保护**。不以 `--admin`、force push、直接在 `main` 提交等方式跳过检查；门禁失败先修复再重跑，不通过就如实报告。
+11. **过程记录只进 GitHub issue**。TODO、DECISION、ROADMAP、进度、待办、待拍板等过程性内容一律用 GitHub issue 记录（套模板，加 `type/*` / `area/*` 标签与 milestone）；必要时用 `gh` CLI 创建、查询、更新。除非负责人明确要求整理成文档，不在仓库新建或维护 `TODO.md`、`DECISION.md`、`ROADMAP.md`、`RECORD.md` 等过程台账。稳定的正式设计可写 `docs/design/`，但其决策过程与后续行动仍指向 issue，不复制第二份。
 
 ## 4. GitHub 与双仓库流程
 
@@ -57,6 +60,7 @@ GitHub `kuaizhongqiang/Framework_1222` 是主仓库；PlasticSCM 的 `Framework_
 - 分支名 `<type>/<slug>`；提交与 PR 标题用 Conventional Commits 前缀（`feat|fix|docs|chore|refactor|test|build|ci`），例如 `docs(research): 增加初步调研报告`。标题保持一个逻辑变更。
 - 只按显式路径 `git add -- <路径...>`；禁止 `git add .`、`git add -A`、`git commit -a`。提交前运行 `node .github/scripts/check.mjs`。
 - `main` 要求 PR 和 `static-gate`；默认用 rebase merge 并删除已合并的源分支。
+- 过程管理的唯一台账是 GitHub Issues / Milestones：待办与进度记作 issue，路线图用 milestone 分组，待拍板与结论用 `type/decision` issue；需要时用 `gh issue` / `gh issue view` / `gh api` 操作。不要在 docs 另立清单。
 
 ### 4.2 PlasticSCM（后）
 
@@ -81,5 +85,6 @@ GitHub `kuaizhongqiang/Framework_1222` 是主仓库；PlasticSCM 的 `Framework_
 ## 6. 维护本手册
 
 - 只把长期有效的纪律、路由和稳定命令写进 AGENTS.md；调查过程、参考项目细节、版本号与临时状态写到 docs 对应位置。
+- 过程性台账（TODO / DECISION / ROADMAP / 进度）不写入仓库文档；按 §3 第 11 条放 GitHub issue。
 - 每新增一个有独立规则的目录，补该目录的 `AGENTS.md`，并更新本文件 §1 的路由表。
 - 规则变更必须与使用该规则的改动同批评审；发生冲突时先停下说明，不静默覆盖。

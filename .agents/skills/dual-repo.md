@@ -22,6 +22,7 @@ cm status --all --xml=.plan/cm-status.xml --encoding=utf-8
 1. 用 `.github/ISSUE_TEMPLATE/` 的对应模板（task / bug / decision）填写正文。
 2. 加至少一个 `type/*` 和 `area/*` 标签，挂 milestone；milestone 描述按 `.github/MILESTONE_TEMPLATE.md`。
 3. 若这是待拍板取舍，用 `type/decision` + `status/待拍板`；不要替负责人先定。
+4. TODO、进度、路线图、待拍板与决策过程只记 GitHub issue（必要时 `gh issue create` / `gh issue view`）；不要在仓库新建 TODO / DECISION / ROADMAP 文档。PR 先查已有相关 issue，再在正文用 `Closes #N` 关联。
 
 ## 2. GitHub 分支、提交、PR（先）
 

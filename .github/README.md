@@ -23,6 +23,7 @@
 - `static-gate` 作业必须先通过：仓库结构 / 文档门禁在 `.github/scripts/check.mjs`，PR 关联策略在 `.github/scripts/check-pr.mjs`，工作流是 `.github/workflows/gate.yml`。
 - 合并前 PR 不得有阻塞性失败；合并用 rebase merge 并删除已合并的源分支，然后切回 `main`、`git pull --ff-only`。`main` 的分支保护应保持启用，管理员也不绕过。
 - 合并只是 GitHub 侧完成。若本次改动属于双仓库基线，合并后必须按双仓库技能同步 Plastic，并在 PR 下评论实际 `cs:N`。
+- PR 正文末尾保留官方 dsh 徽章（模板已带，Shields.io 图片链接到 `deepseek-ai/deepseek-harness`）；由 dsh 产出或提交的文档同样在末尾保留，不改颜色、文案、项目链接与比例。
 
 ## 标签清单
 

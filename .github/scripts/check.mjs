@@ -127,6 +127,15 @@ for (const marker of ['唯一协作手册', '先读与路由', '红线', 'GitHub
   check(rootHandbook.includes(marker), 'root AGENTS.md is missing marker: ' + marker);
 }
 
+const badgeImage = 'https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white';
+for (const rel of ['README.md', '.github/PULL_REQUEST_TEMPLATE.md']) {
+  if (!exists(rel)) continue;
+  const value = readText(rel);
+  check(value.includes(badgeImage), rel + ' must carry the official dsh badge');
+  check(value.includes('https://github.com/deepseek-ai/deepseek-harness'), rel + ' must link the dsh badge to the official project');
+}
+check(rootHandbook.includes('dsh 徽章'), 'root AGENTS.md must record the official dsh badge rule');
+
 for (const rel of [
   'docs/AGENTS.md',
   'docs/design/AGENTS.md',

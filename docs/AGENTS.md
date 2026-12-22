@@ -6,7 +6,7 @@
 
 - `raw/`：原始需求快照，是范围与意图的原始输入。除负责人明确要求外保持原文，不把错字顺手改成新需求；澄清、差异和变更另记。
 - `research/`：初步调研、参考项目摘录、证据索引与分析。它是研究素材，不是设计决定，也不是当前实现的保证。
-- `design/`：只收已确认的设计、数据契约、接口与决策记录。规范见 [design/AGENTS.md](design/AGENTS.md)；当前仅有占位规则，尚无已定设计。
+- `design/`：只收已确认且稳定的设计、数据契约与接口。规范见 [design/AGENTS.md](design/AGENTS.md)；当前仅有占位规则，尚无已定设计。待办、路线图、进度与决策过程不在这里维护。
 
 ## 写作与改动约定
 
@@ -16,3 +16,4 @@
 4. **原始需求只读**。`docs/raw/requirement.md` 是原始材料输入；如负责人给出澄清，另建文档或 issue 记录并引用原文，不回写原文假装它一开始就这么写。
 5. **文件格式**。UTF-8 无 BOM、LF，中文叙述；内部链接用相对路径；不使用 emoji。文件名用简短 ASCII slug（例如 `01-initial-research.md`），标题可用中文。
 6. **门禁**。新增或修改后运行 `node .github/scripts/check.mjs`；链接拼写、索引与报告缺失会被检查。不要只凭编辑器自动补全。
+7. **过程内容进 issue**。TODO、待办、ROADMAP、进度、待拍板与决策过程一律用 GitHub issue（模板、标签、milestone），不要写到 `docs/` 台账或新建 `TODO.md` / `DECISION.md` / `ROADMAP.md` 等；除非负责人明确要求整理成文档。正式设计文档只写稳定结论并链接来源 issue。

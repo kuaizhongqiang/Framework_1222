@@ -9,6 +9,12 @@
 - 未决方案用 `type/decision` + `status/待拍板`，结论写入 issue 后再关；阻塞用 `status/阻塞` 并说明等待条件。标签不代替正文证据。
 - Milestone 描述按 [MILESTONE_TEMPLATE.md](MILESTONE_TEMPLATE.md) 的字段起草：目标、范围、验收、交付、关联与风险。
 
+## 过程记录（唯一台账）
+
+- 仓库不设 `TODO.md`、`DECISION.md`、`ROADMAP.md`、`RECORD.md` 等过程台账。待办、进度、路线图、待拍板与已拍板决策都记录为 GitHub issue；milestone 用作阶段 / 路线图分组，标签用于类型、区域与状态。
+- 用 `gh issue create/view/list` 或 `gh api` 操作 issue。新建前先查重；有结论后更新正文、标签并关闭。历史留在 issue / PR 时间线，不复制到 docs 形成第二套真相源。
+- 只有负责人明确要求把过程内容整理成文档时，才可新增相应文档。`docs/design/` 只放已定且稳定的正式设计 / 契约，并链接来源 issue。
+
 ## Pull Request
 
 - 分支名 `<type>/<slug>`，例如 `docs/repository-initialization`；不要直接在 `main` 上提交。
@@ -41,4 +47,5 @@
 
 - `node .github/scripts/check.mjs` 可本地运行；需要 Node.js（CI 用 Node 22，本地至少现代 LTS）。
 - 静态门禁检查必需文档、指针文件、目录级 AGENTS、编码与换行、Unity `.meta` 配对、不得入库的生成物、Markdown 相对链接与基本 JSON。它不是编译、运行或性能验证。
+- 静态门禁拒绝被跟踪的 `TODO.md` / `DECISION.md` / `ROADMAP.md` / `RECORD.md` / `PROGRESS.md` / `BACKLOG.md` 类过程台账文件；过程内容使用 GitHub issue，除非负责人明确例外。
 - 新规则先更新本目录说明和脚本、再改分支保护要求；不得删除检查点来让失败变绿。

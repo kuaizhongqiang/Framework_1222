@@ -3,7 +3,7 @@
 - 读者：项目负责人 / 后续 agent
 - 类型：初步调研（事实 + 分析 + 建议）
 - 权威：本文不是需求或已定设计，不替代 [原始需求](../raw/requirement.md) 与 `docs/design/` 的正式决策。
-- 状态：2026-12-22，v0.1，初步扫描，待专题深挖。
+- 状态：2026-12-22，v0.2；开放问题已迁入 GitHub issue，深扫复用候选见 [02-reference-reuse.md](02-reference-reuse.md)。
 - 范围：当前工程与原始需求、参考项目公开概览；未做逐文件代码审计、性能实测、完整构建验证或插件授权核查。
 
 ## 1. 结论摘要
@@ -104,7 +104,7 @@
 
 ## 5. 参考项目初扫
 
-下面是 2026-12-22 的浅层快照。文件数来自各工程 `Assets/**/*.cs` 与 `*.asmdef`，只表示规模，不代表质量或可直接复用度。
+下面是 2026-12-22 的浅层快照。文件数来自各工程 `Assets/**/*.cs` 与 `*.asmdef`，只表示规模，不代表质量或可直接复用度；直接复用候选见 [02-reference-reuse.md](02-reference-reuse.md)。
 
 | 参考项目 | 快照 | 定位与可借鉴线索 | 注意 |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@
 | `VRFInstallationCommissioningTrainingSimulation/trunk` | 团结 `2022.3.62t16`；310 个 `.cs`，7 个 asmdef | 多联机（VRF）空调安装调试仿真实训；文档含 architecture、structure、data、bundle 等；可对照步骤式任务流程、编辑器构建、数据组织 | 业务、模型和步骤条件与 VRF 产品耦合；UI 与业务不是本项目模板 |
 | `MCV_Module_0928` | `2022.3.53f1c1`；188 个 `.cs`，4 个 asmdef | 较成熟的 MVC / MCV 框架底座，文档按 design / manuals / release 分类；可用于理解框架代际和宿主复用方式 | 引擎版本低于本工程；带特定宿主形态与同步流程，需先确认可迁移部分 |
 | `HumanAnatomyVirtualTraining_2026_v1` | `2022.3.53f1c1`；171 个 `.cs`，8 个 asmdef | 人体展示实训，根目录有《Unity 代码风格框架-设计方法论》；对生命周期显式化、职责边界有讨论 | 顶层未见统一文档目录；方法论是通用建议，未逐条验证其落地 |
-| `Low-voltageElectricalSimulationSoftware` | `2022.3.53f1c1`；293 个 `.cs`，7 个 asmdef | 低压电器仿真，Docs 含 Steps、Data、UI、BundlePipeline 等；是电路接线/解算与步骤、资源管线的重要参考 | 业务模型重；引擎旧版；具体电路模型与 UI 不能直接移用 |
+| `Low-voltageElectricalSimulationSoftware` | `2022.3.53f1c1`；293 个 `.cs`，7 个 asmdef | 低压电器仿真实训，Docs 含 Steps、Data、UI、BundlePipeline 等；可对照步骤、资源构建与接线交互 | 2026-12-22 深扫未发现电路解算或自动接线寻路实现，主要做器件认知、测量与考核；详见参考复用报告 |
 | `MechanicalDesignManufacturingAutomationVirtualMuseum` | 顶层为混合工程；概览写 Tuanjie `2022.3.62t16`、URP | Web 端界面 + Vite / TypeScript + Three.js 简单展示 + Unity WebGL 复杂漫游；适合作为 Web / Unity 分工、桥与发布参考 | UI 全在 Web、Unity 不做 UI，与本项目 VR 的 Unity UI 方向不同 |
 | `RehabilitationProject_TK_2027` | 团结 `2022.3.62t16`；113 个 `.cs`，3 个 asmdef | 康复训练改造；URP、web 前端、数据与步骤设计、CLI 等目录齐；文档列举了数据 schema、协议等经验 | 强依赖业务与重构前工程；参考体系不等于本项目设计 |
 
@@ -138,28 +138,11 @@
 7. **步骤模块是多个模块的共同依赖。** 展示、漫游、电路接线、机械装配都涉及步骤或交互条件；其数据模型和扩展方式会影响多个模块。建议优先做它的边界调研，而不是各业务各自定义一套。
 8. **参考项目不是现成答案。** 它们来自不同代际和业务，文档中的“已做”与“计划”混杂，且有的文档存在历史一致性债。直接复制会带入旧假设。
 
-### 6.2 需负责人确认的问题（按优先级的建议）
+### 6.2 开放问题与后续行动
 
-1. Windows / WebGL / VR 的首期交付顺序是什么？VR 是否在首期范围内？是否有目标硬件与 WebGL 性能约束？
-2. Windows 上 Web UI 的宿主形态是什么（浏览器 / Electron / 其他）？Web 与 Unity 的部署关系与通讯方式有偏好吗？
-3. 本期要用的第三方插件确切名称、版本、用途与许可？特别是 “Highlight”。
-4. 相机与输入使用 Cinemachine / Input System 的哪一版本、哪套输入方案？相机服务与输入服务的控制套件边界如何划？
-5. 资源服务是否同时支持 AA 与 AB？哪些资产走哪条链？资源分组、加载、卸载与远程/本地策略由谁定？
-6. 数据服务的 JSON 快照边界、保存位置、schema 版本、读写权限和 Web 共读方式是什么？“唯一权威”在跨端的具体含义？
-7. CLI 的进程由谁启动、协议与鉴权方式是什么？Windows / WebGL 各如何降级？`assistant/` 的定位又是什么？
-8. 步骤模块是否应作为第一个要设计的基础业务？哪些交互条件必须先支持？
-9. 电路解算要做到哪一层（稳态 / 暂态 / 动作逻辑、精度、元件模型），与接线几何的接口是什么？
-10. “HDRP Lit 材质标准”是否应改为 URP Lit 约定？展示贴图通道（base / mask / normal / emission）是否有既定规范可给？
-11. 原始需求未提 `assistant/` 的功能；这个顶层目录的职责、输入输出与依赖是什么？
+原列在这里的待澄清问题与下一步已按过程记录纪律迁入 GitHub issue 跟踪（`type/decision` + `status/待拍板`，milestone 为「M1 参考调研与开放决策」）。本文只保留基线、需求拆解、风险与证据；决策状态以 GitHub Issues 为准，不在文档维护第二份。
 
-## 7. 建议的下一步（待确认后执行）
-
-1. 把上述待澄清问题整理成 GitHub `type/decision` issue（`status/待拍板`），一次只问一个可回答的问题；不要先写代码倒逼决定。
-2. 做 3 个专题对照，而不是全量阅读：步骤与交互（VRF / 1130 / Rehab）、资源与 web 桥（Low-voltage / Museum / 1130）、数据与构建管线（1130 / Rehab）。每项产出“借什么 / 改什么 / 不借什么 / 证据”。
-3. 选定一个最小纵切并写验收；先验证能在目标平台启动、得到数据、加载一个场景或步骤，再扩展 8 个服务与 8 个模块。
-4. 后续补齐可执行门禁与 Unity 测试集；当前 `static-gate` 只检查文档 / 仓库结构，不代替编译、运行和性能验证。
-
-## 8. 已查证据清单
+## 7. 已查证据清单
 
 - [原始需求](../raw/requirement.md)
 - `ProjectSettings/ProjectVersion.txt`、`ProjectSettings/ProjectSettings.asset`、`ProjectSettings/GraphicsSettings.asset`、`ProjectSettings/QualitySettings.asset`、`ProjectSettings/EditorBuildSettings.asset`

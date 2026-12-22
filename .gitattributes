@@ -1,0 +1,33 @@
+# Text files use LF in the repository and in the working tree.
+* text=auto eol=lf
+
+# Windows command scripts keep CRLF if they are added later.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets: never try to normalise or merge as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.tga binary
+*.gif binary
+*.bmp binary
+*.fbx binary
+*.obj binary
+*.blend binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.mp4 binary
+*.mov binary
+*.glb binary
+*.gltf binary
+*.dll binary
+*.exe binary
+*.so binary
+*.a binary
+*.lib binary
+*.zip binary
+*.7z binary
+*.unitypackage binary

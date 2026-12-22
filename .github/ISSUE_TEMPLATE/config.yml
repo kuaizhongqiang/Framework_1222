@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 协作与门禁说明
+    url: https://github.com/kuaizhongqiang/Framework_1222/blob/main/.github/README.md
+    about: 创建 issue 或 PR 前先读本仓库的协作流程与标签约定。

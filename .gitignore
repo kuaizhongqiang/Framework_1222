@@ -1,0 +1,61 @@
+# Git ignores generated, local and VCS-specific paths.
+# PlasticSCM metadata and Plastic ignore rules belong to the Plastic backup channel.
+/.git/
+/.plastic/
+/.vscode/
+/.vs/
+/.idea/
+/.plan/
+/.tmp/
+
+# Unity generated folders and files.
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Bb]uild/
+[Bb]uilds/
+[Bb]uilds*/
+[Uu]serSettings/
+/Assets/AssetStoreTools*
+/Assets/Plugins/PlasticSCM*
+/Assets/StreamingAssets/aa/*
+/Assets/StreamingAssets/aa.meta
+*.csproj
+*.sln
+*.unityproj
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+~UnityDirMonSyncFile~*
+
+# Runtime/build output and dependency caches for future web/CLI/assistant work.
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+
+# OS and local secret files.
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+!.env.example

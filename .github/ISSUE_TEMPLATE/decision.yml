@@ -1,0 +1,50 @@
+name: 决策请求
+description: 记录需要负责人拍板的范围或设计取舍
+title: "[Decision] "
+labels:
+  - type/decision
+  - status/待拍板
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先读 AGENTS.md、原始需求和已有证据。调研建议、备选方案与最终决定必须分开写；本 issue 在负责人给出结论前保持待拍板。
+  - type: textarea
+    id: question
+    attributes:
+      label: 决策问题
+      description: 用一句话写清需要拍板什么；不要把多个问题混在一起。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 背景、约束与证据
+      description: 相关需求、文件、实验或参考项目位置；说明不决策会卡住什么。
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: 备选方案与取舍
+      description: 至少列两个可行选项；写影响、风险、未验证项，不要只列推荐。
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: 调研建议（不是决定）
+      description: 如有，给出倾向与理由；没有可写“无倾向”。
+    validations:
+      required: false
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 负责人结论（拍板后填写）
+      description: 选定方案、日期、理由与后续行动；拍板后更新标签 / 关闭 issue，并把正式设计写入 docs/design。
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        创建后请补至少一个 area/* 标签和 milestone。

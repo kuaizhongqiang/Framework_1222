@@ -1,0 +1,53 @@
+name: Bug 报告
+description: 报告可以复现的缺陷
+title: "[Bug] "
+labels:
+  - type/bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读根 AGENTS.md 与相关目录规则。贴日志或截图前先移除密钥、令牌和隐私数据。
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 现象
+      description: 实际发生了什么？影响范围是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 给出可重复的操作序列、输入或命令。
+      placeholder: |
+        1. 描述第一步
+        2. 描述第二步
+        3. 描述第三步
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      description: 你期望发生什么？依据是需求、设计还是已有契约？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 环境与证据
+      description: 引擎 / 包版本、平台、日志、截图、关联 PR 或 commit。已删除秘密后再贴。
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: 已排查范围
+      description: 看过哪些文件、文档、命令或参考项目？未确认的不要写成结论。
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        创建后请补至少一个 area/* 标签和 milestone。

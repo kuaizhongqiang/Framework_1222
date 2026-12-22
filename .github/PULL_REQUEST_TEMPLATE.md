@@ -21,3 +21,9 @@ Closes #<!-- 填写 issue 编号；CI 的 pr-policy 步骤会检查。 -->
 ## 风险、未决项与回滚
 
 - <!-- 风险、未覆盖项、关联 issue；没有就写“无”。 -->
+
+---
+
+<!-- 由 dsh 生成或提交的 PR 保留官方徽章；不要改色、文案或链接。 -->
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

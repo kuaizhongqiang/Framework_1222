@@ -21,3 +21,5 @@ Framework_1222 处于初始化和参考项目调研阶段，尚无框架运行�
 ## 许可证
 
 [MIT](LICENSE)
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

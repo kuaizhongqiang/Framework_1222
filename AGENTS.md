@@ -48,6 +48,7 @@
 9. **不要用 `Build` / `build` / `Builds` / `builds` 命名项目目录**。根 `ignore.conf` 中这些无前导斜杠的规则会在任意深度静默排除，导致 Plastic 漏管。
 10. **禁止绕过门禁或分支保护**。不以 `--admin`、force push、直接在 `main` 提交等方式跳过检查；门禁失败先修复再重跑，不通过就如实报告。
 11. **过程记录只进 GitHub issue**。TODO、DECISION、ROADMAP、进度、待办、待拍板等过程性内容一律用 GitHub issue 记录（套模板，加 `type/*` / `area/*` 标签与 milestone）；必要时用 `gh` CLI 创建、查询、更新。除非负责人明确要求整理成文档，不在仓库新建或维护 `TODO.md`、`DECISION.md`、`ROADMAP.md`、`RECORD.md` 等过程台账。稳定的正式设计可写 `docs/design/`，但其决策过程与后续行动仍指向 issue，不复制第二份。
+12. **dsh 徽章**。由 dsh 产出或提交的文档与 PR 正文，末尾保留官方 dsh 徽章及其指向 `https://github.com/deepseek-ai/deepseek-harness` 的链接；不得改色、文案或项目链接。PR 模板与 README 已内置，代码、日志与 commit message 不塞徽章。官方 Markdown：`[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)`。
 
 ## 4. GitHub 与双仓库流程
 

@@ -16,7 +16,7 @@
 | 当前基线、已知缺口、参考项目线索 | [docs/research/01-initial-research.md](docs/research/01-initial-research.md) |
 | 参考项目中可直接复用的候选 | [docs/research/02-reference-reuse.md](docs/research/02-reference-reuse.md) |
 | 文档分工与写作约定 | [docs/AGENTS.md](docs/AGENTS.md) |
-| 已审定设计、接口与契约 | [docs/design/AGENTS.md](docs/design/AGENTS.md)（当前仅目录规则；设计文档落地后再建索引） |
+| 已审定设计、接口与契约 | [docs/design/AGENTS.md](docs/design/AGENTS.md)（收录依据 #19 的首轮实施方案与审查阶段方案，索引见该目录手册） |
 | 待办、待拍板、路线图、进度 | GitHub Issues 与 Milestones（用 `gh` 操作；不要新建 TODO / DECISION / ROADMAP 文档） |
 | 如何开 issue、提 PR、跑门禁 | [.github/README.md](.github/README.md) |
 | 双仓库提交的操作步骤 | [.agents/skills/dual-repo.md](.agents/skills/dual-repo.md) |

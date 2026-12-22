@@ -4,7 +4,20 @@
 
 ## 当前状态
 
-初始化阶段（2026-12-22）：本目录尚无已审定设计，仅有本占位规则。`docs/raw/requirement.md` 的模块描述和 `docs/research/` 的调研建议都不是设计决定。
+首轮方案阶段（2026-12-22）：本目录收录依据 GitHub #19 与 #4–#10、#12–#18 已拍板口径的实施方案文档，不新增技术决策。`docs/raw/requirement.md` 的模块描述和 `docs/research/` 的调研建议都不是设计决定。
+
+| 文档 | 内容 | 状态 |
+| --- | --- | --- |
+| [00-overall-plan.md](00-overall-plan.md) | 总体方案：8 阶段顺序、全局口径、依赖、风险与未决 | 2026-12-22，v1.0 |
+| [01-foundation.md](01-foundation.md) | 阶段 1 底座：八项底座服务契约/核心实现与最小验证 | 2026-12-22，v1.0 |
+| [02-ui-mockup.md](02-ui-mockup.md) | 阶段 2 UI Mockup：样式参考人体解剖、布局参考康复的静态样张 | 2026-12-22，v1.0 |
+| [03-non-electrical-business.md](03-non-electrical-business.md) | 阶段 3 除电相关其余业务：界面、展示、漫游、机械装配 | 2026-12-22，v1.0 |
+| [04-web-baseline.md](04-web-baseline.md) | 阶段 4 Web 基线：Vite Web、Electron Windows EXE、WebGL 加载与 CLI 开关 | 2026-12-22，v1.0 |
+| [05-step-demo.md](05-step-demo.md) | 阶段 5 步骤 Demo：VRF 底本、首批 8 条件与跳转专题 | 2026-12-22，v1.0 |
+| [06-electrical-business.md](06-electrical-business.md) | 阶段 6 电业务：接线、元件/端子/导线交互与数据 | 2026-12-22，v1.0 |
+| [07-circuit-solver-demo.md](07-circuit-solver-demo.md) | 阶段 7 电路解算 Demo：CircuitCore 首期编译、测试与算例 | 2026-12-22，v1.0 |
+| [08-lit-suite.md](08-lit-suite.md) | 阶段 8 Lit 套件：共享 HLSL、五个 Shader、Editor 脚本与皮肤迁移 | 2026-12-22，v1.0 |
+| [99-review-stage-plan.md](99-review-stage-plan.md) | 审查阶段方案：R0 方案审查与 R1–R8 阶段退出审查的判据与流程 | 2026-12-22，v1.0 |
 
 ## 这里放什么
 

@@ -50,6 +50,11 @@ namespace Framework.Runtime.Foundation
         {
             Camera preferred = null;
             var listenerCount = 0;
+            var seenCameras = new HashSet<int>();
+            var seenListeners = new HashSet<int>();
+
+            // 先扫描常驻根（MainCamera 为服务物体子物体），再扫描其余已加载场景，避免遗漏 DontDestroyOnLoad 场景。
+            ScanRoot(transform.root.gameObject);
             for (var sceneIndex = 0; sceneIndex < UnityEngine.SceneManagement.SceneManager.sceneCount; sceneIndex++)
             {
                 var scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(sceneIndex);
@@ -61,36 +66,7 @@ namespace Framework.Runtime.Foundation
                 var roots = scene.GetRootGameObjects();
                 for (var rootIndex = 0; rootIndex < roots.Length; rootIndex++)
                 {
-                    var cameras = roots[rootIndex].GetComponentsInChildren<Camera>(true);
-                    for (var i = 0; i < cameras.Length; i++)
-                    {
-                        var camera = cameras[i];
-                        if (preferred == null)
-                        {
-                            preferred = camera;
-                        }
-                        else
-                        {
-                            camera.enabled = false;
-                            Logger.Warn("Camera", "duplicate camera disabled: " + camera.name);
-                        }
-                    }
-
-                    if (!enforceUniqueAudioListener)
-                    {
-                        continue;
-                    }
-
-                    var listeners = roots[rootIndex].GetComponentsInChildren<AudioListener>(true);
-                    for (var i = 0; i < listeners.Length; i++)
-                    {
-                        listenerCount++;
-                        if (listenerCount > 1)
-                        {
-                            listeners[i].enabled = false;
-                            Logger.Warn("Camera", "duplicate audio listener disabled: " + listeners[i].name);
-                        }
-                    }
+                    ScanRoot(roots[rootIndex]);
                 }
             }
 
@@ -112,6 +88,49 @@ namespace Framework.Runtime.Foundation
                     preferred.clearFlags == CameraClearFlags.Skybox);
             }
 
+            void ScanRoot(GameObject root)
+            {
+                var cameras = root.GetComponentsInChildren<Camera>(true);
+                for (var i = 0; i < cameras.Length; i++)
+                {
+                    var camera = cameras[i];
+                    if (!seenCameras.Add(camera.GetInstanceID()))
+                    {
+                        continue;
+                    }
+
+                    if (preferred == null)
+                    {
+                        preferred = camera;
+                    }
+                    else
+                    {
+                        camera.enabled = false;
+                        Logger.Warn("Camera", "duplicate camera disabled: " + camera.name);
+                    }
+                }
+
+                if (!enforceUniqueAudioListener)
+                {
+                    return;
+                }
+
+                var listeners = root.GetComponentsInChildren<AudioListener>(true);
+                for (var i = 0; i < listeners.Length; i++)
+                {
+                    if (!seenListeners.Add(listeners[i].GetInstanceID()))
+                    {
+                        continue;
+                    }
+
+                    listenerCount++;
+                    if (listenerCount > 1)
+                    {
+                        listeners[i].enabled = false;
+                        Logger.Warn("Camera", "duplicate audio listener disabled: " + listeners[i].name);
+                    }
+                }
+            }
         }
 
         protected override void OnShutdown()

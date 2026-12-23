@@ -271,9 +271,12 @@ namespace Framework.Tests.EditMode
             {
                 service.Initialize();
                 var sceneList = new List<string>(service.GetSceneList());
-                Assert.IsTrue(sceneList.Contains("SampleScene"));
+                Assert.AreEqual(2, sceneList.Count);
+                Assert.IsFalse(sceneList.Contains("SampleScene"));
                 Assert.IsTrue(sceneList.Contains("0_Setup"));
                 Assert.IsTrue(sceneList.Contains("1_MainContent"));
+                Assert.AreEqual(FoundationErrors.SceneUnknownKey,
+                    service.LoadAsync("SampleScene", SceneLoadMode.Additive).Result.Errors[0].Code);
 
                 var states = new List<SceneState>();
                 service.StateChanged += e => states.Add(e.Current);
@@ -287,6 +290,13 @@ namespace Framework.Tests.EditMode
                 Assert.AreEqual(FoundationErrors.SceneUnknownKey,
                     service.UnregisterScene("custom").Errors[0].Code);
 
+                Assert.AreEqual(FoundationErrors.SceneUnknownKey,
+                    service.SetActiveScene("unknown").Errors[0].Code);
+                Assert.IsTrue(service.RegisterScene("missing", "Assets/Scenes/Missing.unity").Ok);
+                Assert.AreEqual(FoundationErrors.SceneLoadFailed,
+                    service.SetActiveScene("missing").Errors[0].Code);
+                Assert.IsTrue(service.UnregisterScene("missing").Ok);
+
                 var op = service.LoadAsync("1_MainContent", SceneLoadMode.Additive);
                 CoroutinePump.Run(op.Routine);
                 Assert.IsTrue(op.Result.Ok);
@@ -299,6 +309,7 @@ namespace Framework.Tests.EditMode
                 CoroutinePump.Run(unload.Routine);
                 Assert.IsTrue(unload.Result.Ok);
                 Assert.AreEqual(1, loader.Unloaded.Count);
+                Assert.AreEqual(SceneState.Idle, service.State);
 
                 service.Shutdown();
             }

@@ -17,8 +17,8 @@ namespace Framework.Runtime.Foundation
     public sealed class FoundationRoot : MonoBehaviour
     {
         // 序列化参数
-        [SerializeField] private bool keepAliveAcrossScenes = false;
         [SerializeField] private bool stopOnServiceFailure = true;
+        [SerializeField] private string setupSceneKey = "0_Setup";
         [SerializeField] private string mainContentSceneKey = "1_MainContent";
 
         // 公开参数
@@ -57,11 +57,12 @@ namespace Framework.Runtime.Foundation
             }
 
             Current = this;
-            if (keepAliveAcrossScenes)
+            if (transform.parent != null)
             {
-                DontDestroyOnLoad(transform.root.gameObject);
+                transform.SetParent(null, false);
             }
 
+            DontDestroyOnLoad(gameObject);
             CollectServices();
         }
 
@@ -151,6 +152,27 @@ namespace Framework.Runtime.Foundation
                         ? contentOp.Result.Errors[0]
                         : new FoundationError(FoundationErrors.SceneLoadFailed, "cannot load content scene");
                     _logger.Warn("Foundation", "content scene not loaded: " + _startupError.Value.Message);
+                }
+                else
+                {
+                    var activeOp = scene.SetActiveScene(mainContentSceneKey);
+                    if (!activeOp.Ok)
+                    {
+                        _logger.Warn("Foundation", "content scene not activated: " +
+                            (activeOp.Errors.Count > 0 ? activeOp.Errors[0].ToString() : "unknown error"));
+                    }
+                    else if (!string.IsNullOrEmpty(setupSceneKey))
+                    {
+                        var unloadOp = scene.UnloadAsync(setupSceneKey);
+                        yield return unloadOp.Routine;
+                        if (!unloadOp.Result.Ok)
+                        {
+                            _logger.Warn("Foundation", "setup scene not unloaded: " +
+                                (unloadOp.Result.Errors.Count > 0
+                                    ? unloadOp.Result.Errors[0].ToString()
+                                    : "unknown error"));
+                        }
+                    }
                 }
             }
 

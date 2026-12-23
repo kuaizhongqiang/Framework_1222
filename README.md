@@ -6,11 +6,25 @@ Framework_1222 是面向教学、展示、简单任务与漫游类应用的开�
 
 ## 当前阶段
 
-Framework_1222 处于初始化和参考项目调研阶段，尚无框架运行时代码。工程当前只有团结引擎 `2022.3.62t16` 的 URP 模板、`Framework.Runtime` 程序集定义和默认 `SampleScene`。架构与接口尚未定稿，后续可能调整。
+Framework_1222 处于分阶段实施中（2026-12-23）：
+
+- 阶段 1 底座：`Assets/Scripts/Foundation/` 的八项服务、场景结构与最小验证。
+- 阶段 2 UI Mockup：`docs/design/mockups/` 的七状态静态样张与令牌来源。
+- 阶段 3 非电业务：`web/src/` 的界面模块、展示模块（Three.js 画中画）、共享辅助与 `web/preview/` 静态预览；`Assets/Scripts/Roam/` 的漫游模块。Web 仍为原生 ES module，尚未建立 Vite 工程。
+- 阶段 4 Web 基线（Vite / Electron）、阶段 5 步骤 Demo、阶段 6/7 电业务与电路解算、阶段 8 Lit 套件尚未实施。
+
+设计与验收口径见 [docs/design/](docs/design/AGENTS.md)；进度、决策与待办以 GitHub Issues / Milestones 为准。
 
 ## 打开工程
 
-使用团结引擎 `2022.3.62t16` 打开仓库根目录即可。当前仅能查看默认场景，没有可运行的框架功能。
+使用团结引擎 `2022.3.62t16` 打开仓库根目录即可。阶段 3 静态预览需要 Node.js 22+（无需安装依赖、无构建步骤）：
+
+```powershell
+node web/preview/serve.mjs --port 4173
+# 打开 http://127.0.0.1:4173/ （仅阶段 3 静态预览；阶段 4 由 Vite 壳接管）
+```
+
+预览服务只读映射 `Assets/StreamingAssets/`，不进入产品构建。
 
 ## 参与贡献
 

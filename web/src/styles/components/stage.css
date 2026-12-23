@@ -1,0 +1,151 @@
+/* 组件：舞台 HUD 浮件（工具胶囊 / 徽标 / 提示 / 字幕 / 竖屏信息条）
+   舞台画面由 .stage-layer 与 instance.css 承载；HUD 只做浮层与布局接口，不引入 canvas / three.js。 */
+
+/* 舞台内工具胶囊（旋转 / 复位 / 聚焦 / 全屏占位） */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--tools-gap);
+  padding: var(--space-1);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  box-shadow:
+    var(--shadow-1),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 45%, var(--c-transparent));
+}
+
+.tools__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--btn-icon);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--c-text-2);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.tools__btn:hover {
+  background: color-mix(in srgb, var(--tint, var(--c-brand)) 18%, var(--c-transparent));
+  color: color-mix(in srgb, var(--tint, var(--c-brand)) 65%, var(--c-text-1));
+}
+
+.tools__btn.is-active {
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+}
+
+/* 视口徽标 */
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  color: var(--c-text-2);
+  font-size: var(--fs-11);
+  white-space: nowrap;
+  box-shadow:
+    var(--shadow-1),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 40%, var(--c-transparent));
+}
+
+.stage-badge .icon {
+  color: var(--c-brand);
+}
+
+/* 底部操作提示 */
+.stage-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-bg) 56%, var(--c-transparent));
+  backdrop-filter: blur(var(--glass-blur-xs)) saturate(var(--glass-sat-soft));
+  -webkit-backdrop-filter: blur(var(--glass-blur-xs)) saturate(var(--glass-sat-soft));
+  box-shadow: var(--shadow-small);
+  color: var(--c-text-3);
+  font-size: var(--fs-12);
+  line-height: var(--lh-base);
+  text-align: center;
+  text-shadow: 0 var(--hint-shadow-y) var(--hint-shadow-blur) color-mix(in srgb, var(--c-bg) 70%, var(--c-transparent));
+}
+
+.stage-hint .icon {
+  color: var(--c-brand);
+}
+/* 底部居中字幕（左侧品牌色竖条） */
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-xs)) saturate(var(--glass-sat-soft));
+  -webkit-backdrop-filter: blur(var(--glass-blur-xs)) saturate(var(--glass-sat-soft));
+  box-shadow: var(--shadow-1);
+}
+
+.caption::before {
+  content: '';
+  flex: none;
+  align-self: stretch;
+  width: var(--bw-3);
+  border-radius: var(--radius-pill);
+  background: var(--c-brand);
+}
+
+.caption__text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--c-text-1);
+  font-size: var(--fs-13);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 竖屏信息条（仅竖屏显示，展开后的面板为 .hud__tips） */
+.hud-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: var(--topbar-h);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  box-shadow:
+    var(--shadow-1),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 45%, var(--c-transparent));
+  color: var(--c-text-2);
+  font-size: var(--fs-12);
+}
+
+.hud-mobile-bar__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deco {
+  pointer-events: none;
+}

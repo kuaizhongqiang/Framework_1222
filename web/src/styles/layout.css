@@ -1,0 +1,493 @@
+/* 第 2 层：布局规则（视口锁定、应用壳、舞台层、HUD 锚点、响应式与竖屏降级）
+   本文件不出现颜色/尺寸/时长字面量（@media 条件除外），只引用 tokens.css 的变量。
+   注意：布局层早于 components/panel.css 加载，凡覆盖 .panel 的 position/display 的规则都使用
+   .hud > .xxx 或 .app .xxx 提升优先级，避免被组件层基类覆盖。 */
+
+/* 单帧根：与真实 Web 壳的 #app 对应，锁满可用视口，内容滚动只发生在面板内部 */
+.mockup {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-bg);
+  color: var(--c-text-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-base);
+  --hud-side-w: var(--hud-readout-w);
+}
+
+.mockup--display {
+  --hud-side-w: var(--hud-detail-w);
+}
+
+/* 全屏舞台（载入 / 欢迎 / 登录） */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: screen-in var(--dur-page) var(--ease-out) both;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--scale-enter-from));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 沉浸舞台铺底：网格 + 柔光；HUD 在其上，不把 HUD 画进舞台占位内部 */
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene);
+  overflow: hidden;
+  background: var(--scene-bg);
+  isolation: isolate;
+}
+
+.stage-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--scene-grid) var(--bw-1), var(--c-transparent) var(--bw-1)),
+    linear-gradient(90deg, var(--scene-grid) var(--bw-1), var(--c-transparent) var(--bw-1));
+  background-size: var(--scene-grid-size) var(--scene-grid-size);
+  mask-image: radial-gradient(ellipse at 50% 46%, var(--c-mask) var(--scene-mask-inner), var(--c-transparent) var(--scene-mask-outer));
+  -webkit-mask-image: radial-gradient(ellipse at 50% 46%, var(--c-mask) var(--scene-mask-inner), var(--c-transparent) var(--scene-mask-outer));
+}
+
+.stage-layer::after {
+  content: '';
+  position: absolute;
+  inset: var(--scene-glow-bleed);
+  background:
+    radial-gradient(30% 34% at 10% 10%, var(--glow-a) 0%, var(--c-transparent) 68%),
+    radial-gradient(28% 32% at 90% 44%, var(--glow-b) 0%, var(--c-transparent) 70%),
+    radial-gradient(36% 34% at 50% 64%, color-mix(in srgb, var(--tint, var(--c-brand)) 24%, var(--c-transparent)) 0%, var(--c-transparent) 72%),
+    radial-gradient(52% 44% at 50% 52%, color-mix(in srgb, var(--c-highlight) 12%, var(--c-transparent)) 0%, var(--c-transparent) 70%);
+  filter: blur(var(--scene-glow-blur));
+}
+
+/* 应用壳：顶栏 / 内容区 / 状态栏三行显式网格；整窗一屏，文档不滚动 */
+.app {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene-ui);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  padding: var(--pad);
+  overflow: hidden;
+}
+
+.app > .app__topbar {
+  grid-row: 1;
+}
+
+.app > .app__body {
+  grid-row: 2;
+}
+
+.app > .app__statusbar {
+  grid-row: 3;
+}
+
+.app__body {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--detail-w);
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app__sidebar,
+.app__main,
+.app__detail {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 沉浸 HUD：浮层容器不拦截指针；实际面板与控件区恢复可交互 */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene-ui);
+  pointer-events: none;
+}
+
+.hud .panel,
+.hud .tools,
+.hud > .dock,
+.hud .float-window,
+.hud .hud-mobile-bar,
+.hud .caption {
+  pointer-events: auto;
+}
+
+.hud__bars {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  left: var(--pad);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.hud__bars > * {
+  pointer-events: auto;
+}
+
+.hud__bar--left {
+  min-width: 0;
+}
+
+.hud__bar--right {
+  flex: none;
+}
+
+/* HUD 面板锚点：与 02-ui-mockup.md §3.4 第 4 条一致；选择器优先级高于 .panel 基类 */
+.hud > .hud__rail {
+  position: absolute;
+  top: calc(var(--pad) * 2 + var(--topbar-h));
+  left: var(--pad);
+  width: var(--hud-rail-w);
+  max-height: calc(100% - var(--pad) * 3 - var(--topbar-h) - var(--hud-rail-clear));
+}
+
+.hud > .hud__readout {
+  position: absolute;
+  top: calc(var(--pad) * 2 + var(--topbar-h));
+  right: var(--pad);
+  width: var(--hud-readout-w);
+  max-height: calc(100% - var(--pad) * 3 - var(--topbar-h) - var(--space-10) * 2);
+}
+
+.hud > .hud__detail {
+  position: absolute;
+  top: calc(var(--pad) * 2 + var(--topbar-h));
+  right: var(--pad);
+  width: var(--hud-detail-w);
+  max-height: calc(100% - var(--pad) * 3 - var(--topbar-h) - var(--space-10) * 2);
+}
+
+.hud > .hud__tips {
+  position: absolute;
+  bottom: var(--pad);
+  left: var(--pad);
+  width: var(--hud-tips-w);
+  max-height: var(--hud-tips-max);
+}
+
+.hud > .dock {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+}
+
+.hud > .float-window {
+  position: absolute;
+  top: calc(var(--pad) * 2 + var(--topbar-h) + var(--space-10));
+  right: calc(var(--pad) + var(--hud-side-w) + var(--space-3));
+}
+
+.tools {
+  position: absolute;
+  top: var(--pad);
+  left: calc(50% - var(--tools-offset));
+  transform: translateX(-50%);
+}
+
+.stage-badge {
+  position: absolute;
+  top: calc(var(--pad) * 2 + var(--topbar-h) + var(--space-1));
+  right: calc(var(--pad) + var(--hud-side-w) + var(--space-3));
+}
+
+.stage-hint {
+  position: absolute;
+  bottom: calc(var(--pad) + var(--space-2));
+  left: 50%;
+  width: max-content;
+  max-width: var(--hint-max-w);
+  transform: translateX(-50%);
+}
+
+.caption {
+  position: absolute;
+  bottom: var(--pad);
+  left: 50%;
+  width: var(--caption-w);
+  transform: translateX(-50%);
+}
+
+/* 宽高比断点：4:3 及更方 —— 右栏/详情收起，工具胶囊与提示回中 */
+@media (max-aspect-ratio: 29/20) {
+  .mockup {
+    --hud-side-w: var(--hud-side-none);
+  }
+
+  .app__body {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+
+  .app .app__detail,
+  .hud > .hud__readout,
+  .hud > .hud__detail {
+    display: none;
+  }
+
+  .hud > .float-window {
+    right: var(--pad);
+  }
+
+  .stage-badge {
+    right: var(--pad);
+    left: auto;
+    transform: none;
+  }
+
+  .tools,
+  .stage-hint {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hud > .caption {
+    display: none;
+  }
+}
+
+/* 宽度断点 1080：隐藏详情 / 读数（次要从右到左收起），字幕与底部提示让位 */
+@media (max-width: 1080px) {
+  .mockup {
+    --hud-side-w: var(--hud-side-none);
+  }
+
+  .app__body {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+
+  .app .app__detail,
+  .hud > .hud__readout,
+  .hud > .hud__detail {
+    display: none;
+  }
+
+  .hud > .float-window {
+    right: var(--pad);
+  }
+
+  .stage-badge {
+    right: var(--pad);
+  }
+
+  .tools,
+  .stage-hint {
+    left: 50%;
+  }
+
+  .hud > .caption,
+  .hud > .stage-hint {
+    display: none;
+  }
+}
+
+/* 宽度断点 860：侧栏 / 步骤轨隐藏，单列 */
+@media (max-width: 860px) {
+  .app__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app .app__sidebar,
+  .hud > .hud__rail {
+    display: none;
+  }
+
+  .hud > .tools {
+    display: none;
+  }
+
+  .app .topbar__search,
+  .hud .hud-action--secondary,
+  .statusbar .statusbar__item--optional {
+    display: none;
+  }
+}
+
+/* 低高度：优先收起装饰 */
+@media (max-height: 700px) {
+  .deco {
+    display: none;
+  }
+}
+
+/* 竖屏降级（#85 已拍板按此基线）：单列应用壳 + 底部抽屉；沉浸页左右面板/工具栏隐藏，保留标题栏、操作坞与可展开信息条 */
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .app__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, var(--portrait-detail-h));
+  }
+
+  .app .app__detail {
+    display: flex;
+  }
+
+  .app .app__sidebar {
+    position: absolute;
+    top: auto;
+    right: var(--pad);
+    bottom: var(--pad);
+    left: var(--pad);
+    z-index: var(--z-float);
+    display: flex;
+    width: auto;
+    max-height: var(--portrait-drawer-max);
+    visibility: hidden;
+    transform: translateY(calc(100% + var(--pad) * 2));
+    box-shadow: var(--shadow-2);
+    transition: transform var(--dur-dialog) var(--ease-out);
+  }
+
+  .app[data-drawer='open'] .app__sidebar {
+    visibility: visible;
+    transform: none;
+  }
+
+  .app .topbar__drawer-btn,
+  .app .sidebar__close {
+    display: inline-grid;
+  }
+
+  .hud__bar--left {
+    flex: 1 1 auto;
+  }
+
+  .hud__bar--right {
+    flex: 0 0 auto;
+  }
+
+  .hud__bar--right .hud-action--secondary {
+    display: none;
+  }
+
+  .hud > .hud__rail,
+  .hud > .hud__readout,
+  .hud > .hud__detail,
+  .hud > .tools,
+  .hud > .stage-badge,
+  .hud > .stage-hint,
+  .hud > .caption,
+  .hud > .float-window {
+    display: none;
+  }
+
+  .hud > .hud-mobile-bar {
+    position: absolute;
+    right: calc(var(--pad) + var(--dock-size) + var(--space-2));
+    bottom: var(--pad);
+    left: var(--pad);
+    display: flex;
+    pointer-events: auto;
+  }
+
+  .hud > .hud__tips {
+    top: auto;
+    right: var(--pad);
+    bottom: calc(var(--pad) + var(--topbar-h) + var(--space-2));
+    left: var(--pad);
+    display: none;
+    width: auto;
+    max-height: var(--portrait-tips-max);
+    overflow: auto;
+  }
+
+  .mockup[data-info='open'] .hud > .hud__tips {
+    display: flex;
+  }
+
+  .mockup[data-info='open'] .hud > .hud__detail {
+    top: auto;
+    right: var(--pad);
+    bottom: calc(var(--pad) + var(--topbar-h) + var(--space-2));
+    left: var(--pad);
+    display: flex;
+    width: auto;
+    max-height: var(--portrait-tips-max);
+    overflow: auto;
+  }
+}
+
+/* ===== 阶段 3 产品层补充（web/src/ui 挂载根与宿主占位；只引用既有令牌，不新增字面量） ===== */
+
+/* mountUi 在挂载根追加 .ui-root：让 #app-root 等宿主获得整窗高度，.mockup 仍是每张状态页的整帧根。 */
+.ui-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-bg);
+  color: var(--c-text-1);
+}
+
+/* 阶段 3 的 Web 侧不创建 Unity 壳：漫游 / 任务的舞台层只放宿主占位（data-roam-host / data-task-host），
+   后续阶段 4 与 Unity 运行时接入时替换为真实画布；占位内容不拦截指针、不提供业务交互。 */
+.stage-layer--host {
+  display: grid;
+  place-items: center;
+}
+
+.host-placeholder {
+  position: relative;
+  z-index: var(--z-scene-ui);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: var(--welcome-max-w);
+  padding: var(--pad);
+  color: var(--c-text-2);
+  text-align: center;
+  pointer-events: none;
+}
+
+.host-placeholder__mark {
+  display: grid;
+  place-items: center;
+  width: var(--state-icon-orbit);
+  height: var(--state-icon-orbit);
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-brand) 34%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--c-surface) 46%, var(--c-transparent));
+  color: var(--c-brand);
+  box-shadow: var(--shadow-1);
+}
+
+.host-placeholder__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.host-placeholder__text {
+  max-width: var(--prose-w);
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}

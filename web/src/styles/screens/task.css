@@ -1,0 +1,17 @@
+/* 屏幕：任务（task / task-paused / task-done）
+   直接取 Rehab 实训会话 HUD 布局：左侧步骤轨 + 左下提示面板 + 右侧读数面板 + 底部字幕条 + 右下操作坞；
+   暂停 / 完成态使用遮罩 + 居中状态卡（state.css）。玻璃与按钮视觉来自 v2_Js 令牌。
+   不绑定步骤判定、条件与业务数据；数字、步骤名与提示均为占位。 */
+
+.mockup--task .hud__rail .panel__head {
+  margin-bottom: 0;
+}
+
+.task__readout {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mockup--task .hud__tips .tips__answer {
+  margin-top: var(--space-1);
+}

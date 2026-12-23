@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace Framework.Runtime.Foundation
 {
-    public sealed class FoundationCameraService : MonoBehaviour, ICameraService
+    public sealed class FoundationCameraService : FoundationServiceBase<ICameraService>, ICameraService
     {
         // 序列化参数
         [SerializeField] private bool enforceUniqueAudioListener = true;
         [SerializeField] private bool createMainCameraIfMissing = true;
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "Camera"; }
+            get { return 40; }
         }
 
         public Camera MainCamera
@@ -28,42 +28,26 @@ namespace Framework.Runtime.Foundation
 
         // 私有参数
         private readonly Dictionary<string, Camera> _registry = new Dictionary<string, Camera>();
-        private IFoundationLogger _logger = new UnityFoundationLogger();
         private Camera _mainCamera;
         private CameraBackground _background;
         private string _activeCameraKey = string.Empty;
-        private bool _initialized;
 
         // 事件
         public event Action<CameraChangedEventArgs> ActiveCameraChanged;
 
-        // 生命周期
-        private void OnDestroy()
-        {
-            Shutdown();
-        }
-
         // 公开方法
         public void SetDependencies(IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
-            if (logger != null)
-            {
-                _logger = logger;
-            }
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnInitialize()
         {
-            if (_initialized)
-            {
-                return;
-            }
-
             Camera preferred = null;
             var listenerCount = 0;
             for (var sceneIndex = 0; sceneIndex < UnityEngine.SceneManagement.SceneManager.sceneCount; sceneIndex++)
@@ -88,7 +72,7 @@ namespace Framework.Runtime.Foundation
                         else
                         {
                             camera.enabled = false;
-                            _logger.Warn("Camera", "duplicate camera disabled: " + camera.name);
+                            Logger.Warn("Camera", "duplicate camera disabled: " + camera.name);
                         }
                     }
 
@@ -104,7 +88,7 @@ namespace Framework.Runtime.Foundation
                         if (listenerCount > 1)
                         {
                             listeners[i].enabled = false;
-                            _logger.Warn("Camera", "duplicate audio listener disabled: " + listeners[i].name);
+                            Logger.Warn("Camera", "duplicate audio listener disabled: " + listeners[i].name);
                         }
                     }
                 }
@@ -115,7 +99,7 @@ namespace Framework.Runtime.Foundation
                 var host = new GameObject("FoundationMainCamera");
                 preferred = host.AddComponent<Camera>();
                 host.AddComponent<AudioListener>();
-                _logger.Warn("Camera", "no camera found; created a minimal main camera");
+                Logger.Warn("Camera", "no camera found; created a minimal main camera");
             }
 
             _mainCamera = preferred;
@@ -128,23 +112,14 @@ namespace Framework.Runtime.Foundation
                     preferred.clearFlags == CameraClearFlags.Skybox);
             }
 
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
-            if (ActiveCameraChanged != null)
-            {
-                foreach (var handler in ActiveCameraChanged.GetInvocationList())
-                {
-                    ActiveCameraChanged -= (Action<CameraChangedEventArgs>)handler;
-                }
-            }
-
+            ActiveCameraChanged = null;
             _registry.Clear();
             _mainCamera = null;
             _activeCameraKey = string.Empty;
-            _initialized = false;
         }
 
         public void RegisterCamera(string cameraKey, Camera camera)
@@ -162,7 +137,7 @@ namespace Framework.Runtime.Foundation
             Camera target;
             if (!_registry.TryGetValue(cameraKey, out target))
             {
-                _logger.Error("Camera", "unknown camera key: " + cameraKey);
+                Logger.Error("Camera", "unknown camera key: " + cameraKey);
                 return;
             }
 

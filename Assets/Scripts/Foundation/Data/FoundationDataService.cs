@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Framework.Runtime.Foundation
 {
-    public sealed class FoundationDataService : MonoBehaviour, IDataService
+    public sealed class FoundationDataService : FoundationServiceBase<IDataService>, IDataService
     {
         // 常量
         public const int SupportedSchemaVersion = 1;
@@ -15,9 +15,9 @@ namespace Framework.Runtime.Foundation
         [SerializeField] private string dataRootOverride = "";
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "Data"; }
+            get { return 10; }
         }
 
         public IUserDataStore UserData
@@ -32,67 +32,48 @@ namespace Framework.Runtime.Foundation
             new Dictionary<string, CoroutineOperation<TextLoadResult>>();
         private ITextDataSource _textSource;
         private IUserDataStore _userData;
-        private IFoundationLogger _logger;
-        private bool _initialized;
-
-        // 生命周期
-        private void OnDestroy()
-        {
-            Shutdown();
-        }
 
         // 公开方法
         public void SetDependencies(ITextDataSource textSource, IUserDataStore userData, IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
             _textSource = textSource;
             _userData = userData;
-            _logger = logger;
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnInitialize()
         {
-            if (_initialized)
-            {
-                return;
-            }
-
             if (_textSource == null)
             {
                 var root = string.IsNullOrEmpty(dataRootOverride)
                     ? Application.streamingAssetsPath + "/Data"
                     : dataRootOverride;
-                _textSource = new FileTextDataSource(root, _logger);
+                _textSource = new FileTextDataSource(root, Logger);
             }
 
             if (_userData == null)
             {
                 _userData = new PlayerPrefsUserDataStore();
             }
-
-            if (_logger == null)
-            {
-                _logger = new UnityFoundationLogger();
-            }
-
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
             _textCache.Clear();
             _parsedCache.Clear();
             _inflight.Clear();
-            _initialized = false;
+            _textSource = null;
+            _userData = null;
         }
 
         public CoroutineOperation<DataResult<T>> LoadAsync<T>(string relativePath) where T : class
         {
-            if (!_initialized)
+            if (LifecycleState != FoundationServiceState.Ready)
             {
                 return CoroutineOperation<DataResult<T>>.Completed(
                     new DataResult<T>(new FoundationError(FoundationErrors.InvalidArgument, "service not initialized")));
@@ -137,7 +118,7 @@ namespace Framework.Runtime.Foundation
                 if (!JsonHeaderValidator.TryValidateSchemaVersion(
                     loaded.Text, SupportedSchemaVersion, out schemaError))
                 {
-                    _logger.Error("Data", schemaError.Message);
+                    Logger.Error("Data", schemaError.Message);
                     result = new DataResult<T>(schemaError);
                     yield break;
                 }
@@ -149,7 +130,7 @@ namespace Framework.Runtime.Foundation
                 }
                 catch (Exception ex)
                 {
-                    _logger.Error("Data", "json bind failed: " + ex.Message);
+                    Logger.Error("Data", "json bind failed: " + ex.Message);
                     result = new DataResult<T>(new FoundationError(
                         FoundationErrors.DataInvalidJson, ex.Message));
                     yield break;
@@ -201,11 +182,8 @@ namespace Framework.Runtime.Foundation
                 var loaded = op.Result;
                 if (!loaded.Ok)
                 {
-                    if (_logger != null)
-                    {
-                        _logger.Warn("Data", "config fallback to cliEnabled=false: " +
-                            (loaded.Errors.Count > 0 ? loaded.Errors[0].ToString() : "unknown error"));
-                    }
+                    Logger.Warn("Data", "config fallback to cliEnabled=false: " +
+                        (loaded.Errors.Count > 0 ? loaded.Errors[0].ToString() : "unknown error"));
 
                     result = new DataResult<WebConfig>(new WebConfig { cliEnabled = false },
                         CopyErrors(loaded.Errors));

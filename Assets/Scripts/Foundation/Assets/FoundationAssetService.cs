@@ -72,67 +72,44 @@ namespace Framework.Runtime.Foundation
         }
     }
 
-    public sealed class FoundationAssetService : MonoBehaviour, IAssetService
+    public sealed class FoundationAssetService : FoundationServiceBase<IAssetService>, IAssetService
     {
         // 序列化参数
         [SerializeField] private bool registerDefaultProvider = true;
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "Asset"; }
+            get { return 60; }
         }
 
         // 私有参数
         private readonly List<IAssetProvider> _providers = new List<IAssetProvider>();
         private readonly Dictionary<string, CacheEntry> _cache = new Dictionary<string, CacheEntry>();
-        private IFoundationLogger _logger;
-        private bool _initialized;
 
         // 事件
         public event Action<AssetEventArgs> AssetChanged;
 
-        // 生命周期
-        private void OnDestroy()
-        {
-            Shutdown();
-        }
-
         // 公开方法
         public void SetDependencies(IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
-            if (logger != null)
-            {
-                _logger = logger;
-            }
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnInitialize()
         {
-            if (_initialized)
-            {
-                return;
-            }
-
-            if (_logger == null)
-            {
-                _logger = new UnityFoundationLogger();
-            }
-
             if (_providers.Count == 0 && registerDefaultProvider)
             {
-                _providers.Add(new StreamingAssetsAssetProvider(Application.streamingAssetsPath, _logger));
+                _providers.Add(new StreamingAssetsAssetProvider(Application.streamingAssetsPath, Logger));
             }
-
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
             var keys = new List<string>(_cache.Keys);
             for (var i = 0; i < keys.Count; i++)
@@ -145,15 +122,7 @@ namespace Framework.Runtime.Foundation
 
             _cache.Clear();
             _providers.Clear();
-            if (AssetChanged != null)
-            {
-                foreach (var handler in AssetChanged.GetInvocationList())
-                {
-                    AssetChanged -= (Action<AssetEventArgs>)handler;
-                }
-            }
-
-            _initialized = false;
+            AssetChanged = null;
         }
 
         public void AddProvider(IAssetProvider provider)
@@ -174,7 +143,7 @@ namespace Framework.Runtime.Foundation
         public CoroutineOperation<AssetResult<TObject>> LoadAsync<TObject>(AssetRequest request)
             where TObject : UnityEngine.Object
         {
-            if (!_initialized || request == null || string.IsNullOrEmpty(request.AssetKey))
+            if (LifecycleState != FoundationServiceState.Ready || request == null || string.IsNullOrEmpty(request.AssetKey))
             {
                 return CoroutineOperation<AssetResult<TObject>>.Completed(
                     new AssetResult<TObject>(new FoundationError(
@@ -268,7 +237,7 @@ namespace Framework.Runtime.Foundation
         {
             if (handle == null || !handle.IsValid || !ReferenceEquals(handle.Owner, this))
             {
-                _logger.Error("Asset", "invalid asset handle on release");
+                Logger.Error("Asset", "invalid asset handle on release");
                 return;
             }
 
@@ -276,7 +245,7 @@ namespace Framework.Runtime.Foundation
             if (!_cache.TryGetValue(handle.AssetKey, out entry) || !ReferenceEquals(entry.Handle, handle))
             {
                 handle.IsValid = false;
-                _logger.Error("Asset", "duplicate or unknown asset handle: " + handle.AssetKey);
+                Logger.Error("Asset", "duplicate or unknown asset handle: " + handle.AssetKey);
                 return;
             }
 

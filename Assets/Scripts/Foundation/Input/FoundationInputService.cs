@@ -107,15 +107,15 @@ namespace Framework.Runtime.Foundation
         }
     }
 
-    public sealed class FoundationInputService : MonoBehaviour, IInputService
+    public sealed class FoundationInputService : FoundationServiceBase<IInputService>, IInputService
     {
         // 序列化参数
         [SerializeField] private bool pollInUpdate = true;
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "Input"; }
+            get { return 50; }
         }
 
         public PointerSnapshot Pointer
@@ -138,12 +138,10 @@ namespace Framework.Runtime.Foundation
             new Dictionary<string, IInteractable>();
         private IInputPollSource _pollSource;
         private IInteractablePicker _picker;
-        private IFoundationLogger _logger;
         private CameraControlSuite _suite = CameraControlSuite.None;
         private PointerSnapshot _pointer = new PointerSnapshot(Vector2.zero, false, false, false);
         private KeyboardSnapshot _keyboard = new KeyboardSnapshot(null, null);
         private string _downTargetId;
-        private bool _initialized;
 
         // 事件
         public event Action<InteractionEvent> Interaction;
@@ -157,52 +155,45 @@ namespace Framework.Runtime.Foundation
             }
         }
 
-        private void OnDestroy()
-        {
-            Shutdown();
-        }
-
         // 公开方法
         public void SetDependencies(IInputPollSource pollSource, IInteractablePicker picker, IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
             _pollSource = pollSource;
             _picker = picker;
-            _logger = logger;
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnBind()
         {
-            if (_initialized)
+            if (_picker == null)
             {
-                return;
+                var camera = FoundationServices.Get<ICameraService>();
+                if (camera != null)
+                {
+                    _picker = new CameraRaycastPicker(camera);
+                }
             }
+        }
 
+        protected override void OnInitialize()
+        {
             if (_pollSource == null)
             {
                 _pollSource = new UnityInputPollSource();
             }
-
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
             _interactables.Clear();
             _suite = CameraControlSuite.None;
-            if (Interaction != null)
-            {
-                foreach (var handler in Interaction.GetInvocationList())
-                {
-                    Interaction -= (Action<InteractionEvent>)handler;
-                }
-            }
-
-            _initialized = false;
+            _downTargetId = null;
+            Interaction = null;
         }
 
         public void RegisterInteractable(IInteractable target)
@@ -271,7 +262,7 @@ namespace Framework.Runtime.Foundation
 
         public void Poll()
         {
-            if (!_initialized)
+            if (LifecycleState != FoundationServiceState.Ready)
             {
                 return;
             }
@@ -304,9 +295,9 @@ namespace Framework.Runtime.Foundation
         // 工具方法
         private void Dispatch(InteractionEvent evt)
         {
-            if (evt.Target != null && _logger != null)
+            if (evt.Target != null)
             {
-                _logger.Info("Input", "interaction " + evt.Kind + " on " + evt.Target.InteractableId);
+                Logger.Info("Input", "interaction " + evt.Kind + " on " + evt.Target.InteractableId);
             }
 
             if (evt.Target != null)

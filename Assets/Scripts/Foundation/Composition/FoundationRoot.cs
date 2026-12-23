@@ -10,6 +10,7 @@ namespace Framework.Runtime.Foundation
         Created,
         Initializing,
         Running,
+        Failed,
         ShuttingDown
     }
 
@@ -17,6 +18,7 @@ namespace Framework.Runtime.Foundation
     {
         // 序列化参数
         [SerializeField] private bool keepAliveAcrossScenes = false;
+        [SerializeField] private bool stopOnServiceFailure = true;
         [SerializeField] private string mainContentSceneKey = "1_MainContent";
 
         // 公开参数
@@ -43,12 +45,7 @@ namespace Framework.Runtime.Foundation
         private FoundationStartupState _state = FoundationStartupState.Created;
         private FoundationError? _startupError;
         private Coroutine _startupCoroutine;
-
-        // 常量
-        private static readonly string[] ServiceOrder =
-        {
-            "Data", "CLI", "Bridge", "Camera", "Input", "Asset", "Audio", "Scene"
-        };
+        private bool _shutDown;
 
         // 生命周期
         private void Awake()
@@ -66,43 +63,30 @@ namespace Framework.Runtime.Foundation
             }
 
             CollectServices();
-            BindDependencies();
         }
 
         private void Start()
         {
-            _startupCoroutine = StartCoroutine(StartupRoutine());
+            if (_state == FoundationStartupState.Created && !_shutDown)
+            {
+                _startupCoroutine = StartCoroutine(StartupRoutine());
+            }
+        }
+
+        private void OnApplicationQuit()
+        {
+            Shutdown();
         }
 
         private void OnDestroy()
         {
-            if (_startupCoroutine != null)
-            {
-                StopCoroutine(_startupCoroutine);
-                _startupCoroutine = null;
-            }
-
-            _state = FoundationStartupState.ShuttingDown;
-            ShutdownInReverseOrder();
-            if (Current == this)
-            {
-                Current = null;
-            }
+            Shutdown();
         }
 
         // 公开方法
         public T GetService<T>() where T : class, IFoundationService
         {
-            for (var i = 0; i < _services.Count; i++)
-            {
-                var typed = _services[i] as T;
-                if (typed != null)
-                {
-                    return typed;
-                }
-            }
-
-            return null;
+            return FoundationServices.Get<T>();
         }
 
         public IEnumerator StartupRoutine()
@@ -110,32 +94,54 @@ namespace Framework.Runtime.Foundation
             if (_services.Count == 0)
             {
                 CollectServices();
-                BindDependencies();
+            }
+
+            if (_state != FoundationStartupState.Created || _shutDown)
+            {
+                yield break;
             }
 
             _state = FoundationStartupState.Initializing;
-            var data = GetService<FoundationDataService>();
-            var cli = GetService<FoundationCliService>();
+            _startupError = null;
 
-            for (var i = 0; i < ServiceOrder.Length; i++)
+            for (var i = 0; i < _services.Count; i++)
             {
-                var service = FindService(ServiceOrder[i]);
-                if (service == null)
+                var service = _services[i];
+                try
                 {
-                    continue;
+                    service.Initialize();
                 }
-
-                service.Initialize();
-                if (ReferenceEquals(service, data) && cli != null)
+                catch (Exception ex)
                 {
-                    var configOp = data.GetWebConfigAsync();
-                    yield return configOp.Routine;
-                    cli.ApplyConfig(configOp.Result);
+                    _startupError = new FoundationError(
+                        FoundationErrors.ServiceInitializeFailed, service.ServiceName + ": " + ex.Message);
+                    _logger.Error("Foundation", "service initialize failed: " + _startupError.Value.Message);
+                    if (stopOnServiceFailure)
+                    {
+                        _state = FoundationStartupState.Failed;
+                        yield break;
+                    }
                 }
             }
 
-            var scene = GetService<FoundationSceneService>();
-            if (scene != null && !string.IsNullOrEmpty(mainContentSceneKey))
+            if (_state == FoundationStartupState.Failed)
+            {
+                yield break;
+            }
+
+            var data = GetService<IDataService>();
+            var cli = GetService<ICliService>();
+            if (data != null && data.LifecycleState == FoundationServiceState.Ready &&
+                cli != null && cli.LifecycleState == FoundationServiceState.Ready)
+            {
+                var configOp = data.GetWebConfigAsync();
+                yield return configOp.Routine;
+                cli.ApplyConfig(configOp.Result);
+            }
+
+            var scene = GetService<ISceneService>();
+            if (scene != null && scene.LifecycleState == FoundationServiceState.Ready &&
+                !string.IsNullOrEmpty(mainContentSceneKey))
             {
                 var contentOp = scene.LoadAsync(mainContentSceneKey, SceneLoadMode.Additive);
                 yield return contentOp.Routine;
@@ -148,7 +154,9 @@ namespace Framework.Runtime.Foundation
                 }
             }
 
-            _state = FoundationStartupState.Running;
+            _state = _startupError.HasValue && stopOnServiceFailure
+                ? FoundationStartupState.Failed
+                : FoundationStartupState.Running;
         }
 
         // 私有方法
@@ -162,64 +170,38 @@ namespace Framework.Runtime.Foundation
             }
 
             _services.Sort((left, right) =>
+                left.InitializationOrder.CompareTo(right.InitializationOrder));
+
+            for (var i = 0; i < _services.Count; i++)
             {
-                var leftIndex = IndexOfService(left.ServiceName);
-                var rightIndex = IndexOfService(right.ServiceName);
-                return leftIndex.CompareTo(rightIndex);
-            });
+                FoundationServices.Register(_services[i]);
+            }
         }
 
-        private void BindDependencies()
+        private void Shutdown()
         {
-            var data = GetService<FoundationDataService>();
-            if (data != null)
+            if (_shutDown)
             {
-                data.SetDependencies(
-                    new FileTextDataSource(Application.streamingAssetsPath + "/Data", _logger),
-                    new PlayerPrefsUserDataStore(), _logger);
+                return;
             }
 
-            var camera = GetService<FoundationCameraService>();
-            var input = GetService<FoundationInputService>();
-            if (camera != null)
+            _shutDown = true;
+            if (_startupCoroutine != null)
             {
-                camera.SetDependencies(_logger);
+                StopCoroutine(_startupCoroutine);
+                _startupCoroutine = null;
             }
 
-            if (input != null)
+            _state = FoundationStartupState.ShuttingDown;
+            ShutdownInReverseOrder();
+            for (var i = 0; i < _services.Count; i++)
             {
-                input.SetDependencies(null,
-                    camera != null ? new CameraRaycastPicker(camera) : null, _logger);
+                FoundationServices.Unregister(_services[i]);
             }
 
-            var asset = GetService<FoundationAssetService>();
-            if (asset != null)
+            if (Current == this)
             {
-                asset.SetDependencies(_logger);
-            }
-
-            var audio = GetService<FoundationAudioService>();
-            if (audio != null)
-            {
-                audio.SetDependencies(null, _logger);
-            }
-
-            var scene = GetService<FoundationSceneService>();
-            if (scene != null)
-            {
-                scene.SetDependencies(null, _logger);
-            }
-
-            var cli = GetService<FoundationCliService>();
-            if (cli != null)
-            {
-                cli.SetDependencies(null, _logger);
-            }
-
-            var bridge = GetService<FoundationBridgeService>();
-            if (bridge != null)
-            {
-                bridge.SetDependencies(null, _logger);
+                Current = null;
             }
         }
 
@@ -236,33 +218,6 @@ namespace Framework.Runtime.Foundation
                     _logger.Error("Foundation", "shutdown failed for " + _services[i].ServiceName + ": " + ex.Message);
                 }
             }
-        }
-
-        // 工具方法
-        private IFoundationService FindService(string name)
-        {
-            for (var i = 0; i < _services.Count; i++)
-            {
-                if (_services[i].ServiceName == name)
-                {
-                    return _services[i];
-                }
-            }
-
-            return null;
-        }
-
-        private static int IndexOfService(string name)
-        {
-            for (var i = 0; i < ServiceOrder.Length; i++)
-            {
-                if (ServiceOrder[i] == name)
-                {
-                    return i;
-                }
-            }
-
-            return ServiceOrder.Length;
         }
     }
 }

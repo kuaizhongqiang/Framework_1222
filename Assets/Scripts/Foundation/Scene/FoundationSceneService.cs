@@ -57,15 +57,15 @@ namespace Framework.Runtime.Foundation
         }
     }
 
-    public sealed class FoundationSceneService : MonoBehaviour, ISceneService
+    public sealed class FoundationSceneService : FoundationServiceBase<ISceneService>, ISceneService
     {
         // 序列化参数
         [SerializeField] private bool registerBuiltInScenes = true;
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "Scene"; }
+            get { return 80; }
         }
 
         public SceneState State
@@ -76,47 +76,29 @@ namespace Framework.Runtime.Foundation
         // 私有参数
         private readonly Dictionary<string, string> _registry = new Dictionary<string, string>();
         private ISceneLoader _loader;
-        private IFoundationLogger _logger;
         private SceneState _state = SceneState.Idle;
         private bool _busy;
-        private bool _initialized;
 
         // 事件
         public event Action<SceneStateChangedEventArgs> StateChanged;
 
-        // 生命周期
-        private void OnDestroy()
-        {
-            Shutdown();
-        }
-
         // 公开方法
         public void SetDependencies(ISceneLoader loader, IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
             _loader = loader;
-            _logger = logger;
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnInitialize()
         {
-            if (_initialized)
-            {
-                return;
-            }
-
             if (_loader == null)
             {
                 _loader = new UnitySceneLoader();
-            }
-
-            if (_logger == null)
-            {
-                _logger = new UnityFoundationLogger();
             }
 
             if (registerBuiltInScenes)
@@ -127,23 +109,15 @@ namespace Framework.Runtime.Foundation
             }
 
             _state = SceneState.Idle;
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
             _busy = false;
             _registry.Clear();
             _state = SceneState.Idle;
-            if (StateChanged != null)
-            {
-                foreach (var handler in StateChanged.GetInvocationList())
-                {
-                    StateChanged -= (Action<SceneStateChangedEventArgs>)handler;
-                }
-            }
-
-            _initialized = false;
+            _loader = null;
+            StateChanged = null;
         }
 
         public IReadOnlyList<string> GetSceneList()
@@ -202,7 +176,7 @@ namespace Framework.Runtime.Foundation
             }
             catch (Exception ex)
             {
-                _logger.Error("Scene", "sync load failed: " + ex.Message);
+                Logger.Error("Scene", "sync load failed: " + ex.Message);
                 SetState(SceneState.Failed, sceneKey);
                 return new SceneOperationResult(new FoundationError(FoundationErrors.SceneLoadFailed, ex.Message));
             }

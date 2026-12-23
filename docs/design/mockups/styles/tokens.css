@@ -244,6 +244,7 @@
   --state-action-w: 132px;
   --float-w: 320px;
   --float-w-compact: 280px;
+  --hud-fold-w: 212px;
   --toast-w: min(420px, calc(100% - var(--pad) * 2));
 
   /* 欢迎页 */

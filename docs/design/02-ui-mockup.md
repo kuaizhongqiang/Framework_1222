@@ -3,7 +3,7 @@
 - 读者：项目负责人、方案审查 agent、阶段 2 实施 agent、阶段 3 业务界面实现者与阶段 4 Web 基线实现者
 - 类型：阶段实施方案（阶段 2：UI Mockup）；编排已拍板口径，给出可执行步骤、目录与令牌约定、验收方法，不预先裁决未拍板项
 - 权威范围：以 [GitHub #19 首轮实施方案（简版）](https://github.com/kuaizhongqiang/Framework_1222/issues/19) 正文及 2026-12-22 Owner 评论为准，上游依据为已关闭决策 issue #4、#6、#7、#12、#13、#18（界面、平台、数据、CLI 相关口径）与 #5、#8–#10、#14–#17；配套 [总体方案](00-overall-plan.md) 与 [审查阶段方案](99-review-stage-plan.md)；原始需求见 [requirement.md](../raw/requirement.md)「界面模块」；协作纪律见根 [AGENTS.md](../../AGENTS.md)、[docs/AGENTS.md](../AGENTS.md)、[docs/design/AGENTS.md](AGENTS.md)。文中「已拍板」表示来自上述 issue 结论；「本方案约定（拟定/执行默认）」表示为使阶段可执行由本方案给出的工作口径，待 R0 方案审查确认，不等同于 issue 拍板；「未决」表示尚未拍板、需登记 `type/decision` issue 或进入阶段后另立 issue 的事项。
-- 状态：2026-12-22，v1.0；仅为阶段 2 方案，阶段 2 尚未进入实施，样张文件尚未产出。
+- 状态：2026-12-23，v1.1；阶段 2 静态样张已产出（`docs/design/mockups/`，12 帧 + 24 张 1920×1080 明暗截图 + 14 张视口抽查截图 + README），R2 退出审查待执行；本次同步状态、§3.3 字体族（#84）、§3.4 竖屏确认（#85）、§3.6–§3.8 实现文件说明、§5.3 测试结果与 §6.1 未决项编号（#84–#86），方案其余口径不变。
 - 依赖：#19 与 #4–#10、#12–#18 的结论；[总体方案](00-overall-plan.md)、[审查阶段方案](99-review-stage-plan.md)；[原始需求](../raw/requirement.md)、[初步调研报告](../research/01-initial-research.md)、[参考项目复用调研](../research/02-reference-reuse.md)。注意：两份调研只记录了 `HumanAnatomyVirtualTraining_2026_v1`，未覆盖 `HumanAnatomyVirtualTraining_2026_v2_Js`；参考项目只读，原始需求是输入而非已定设计。
 - 适用平台：Windows / WebGL（#4/#19 现阶段不做 VR）；界面与运行目标以 WebGL 为准；阶段 2 样张为浏览器可离线打开的静态 HTML/CSS，不依赖 Unity。
 - 不适用范围：VR 的 Unity UI（#4/#19 不在首版）；真实业务逻辑与业务数据、步骤判定、电路解算、漫游碰撞与场景加载、展示模块的三维实现（属阶段 3、5、6、7）；`web/` Vite 工程与 `desktop/` Electron 壳实现（属阶段 4）；CLI 协议/鉴权/端口与开关键名定稿（#7/#12/#19 未决）；Demo 题材与业务模块拆分（#19 明确进入对应阶段再定）；不修改任何参考工程。
@@ -170,7 +170,7 @@
 
 | 令牌组 | 约定令牌/取值（基线） | 来源与处理 |
 | --- | --- | --- |
-| 字体族 | `--font-sans`（界面正文）、`--font-mono`（读数/编号） | 视觉取 v2_Js 角色与字号体系；**改为本地打包字体入口 + 回退栈**（`@font-face` 位置与字体文件待字体决策，§6） |
+| 字体族 | `--font-sans`（界面正文）、`--font-mono`（读数/编号） | 视觉取 v2_Js 角色与字号体系；负责人 2026-12-23 #84 拍板使用黑体：已以黑体字族 + 系统回退落地，`tokens.css` 顶部保留注释形态的 `@font-face` 占位骨架（`FrameworkHei`、`./fonts/FrameworkHei-Regular.woff2`）；静态字体文件本体待取得有明确许可的字体文件后再启用（当前不加载字体文件，§6） |
 | 字号 / 行高 / 字重 | `--fs-11/12/13/14/16/20/28`；`--lh-tight:1.25`、`--lh-base:1.55`、`--lh-loose:1.7`；`--fw-regular:400` 至 `--fw-bold:700` | 原值采用 v2_Js；Rehab 的大号展示字号（22–52、clamp）不引入，保持 v2_Js 单一尺度 |
 | 间距 | `--space-1`、`--space-2`、`--space-3`、`--space-4`、`--space-5`、`--space-6`、`--space-8`、`--space-10` 共 8 个（4/8/12/16/20/24/32/40，无 7、9；与 v2_Js `tokens.css` 实际令牌一致） | 原值采用 v2_Js |
 | 圆角 | `--radius-xs/sm/md/lg/xl/pill`（6/8/10/14/20/999） | 原值采用 v2_Js（面板用 `xl`，控件用 `md`，胶囊用 `pill`） |
@@ -204,7 +204,7 @@
    - 宽高比断点（参考 Rehab）：`max-aspect-ratio: 17/10` 收窄侧栏/面板并压矮舞台；`max-aspect-ratio: 29/20` 把次要侧栏改为底部紧凑条/单列，隐藏次要读数；`max-height: 700px` 优先收装饰。
    - 宽度断点（合并 v2_Js 1280/1080 与 Rehab 1220/1040/860 的意图，统一为 1280 / 1080 / 860 三档，实施时可按实测微调）：按「详情 → 对话/读数 → 侧栏」的顺序逐级隐藏或收窄，主区与主操作不能被挤出视口。
    - 尺寸弹性：舞台高度、面板宽度与内边距使用 `clamp()`/`min()`/`max()` 与令牌，不写死像素导致小视口溢出；参考稿里的页面 `min-height` 在整窗一屏中改为内部滚动或去掉。
-   - **竖屏（portrait）**：两项目均无参考，本方案给出拟定的最低降级规则（待评审，属未决项 §6）：`(orientation: portrait)` 或 `max-aspect-ratio: 1/1` 时，应用壳保持单列、侧栏收起为可展开抽屉/底部面板；沉浸页 HUD 顶部栏只保留返回/标题与一个更多按钮，左右面板默认隐藏，底部保留操作坞与一条可展开的信息条；所有主操作仍可达、不出现横向滚动。样张必须至少在 1080×1920（或 720×1280）竖屏下不破版。
+   - **竖屏（portrait）**：两项目均无参考，本方案给出拟定的最低降级规则（2026-12-23 负责人 #85 已确认按该思路作为基线并已落地到样张，见 §6）：`(orientation: portrait)` 或 `max-aspect-ratio: 1/1` 时，应用壳保持单列、侧栏收起为可展开抽屉/底部面板；沉浸页 HUD 顶部栏只保留返回/标题与一个更多按钮，左右面板默认隐藏，底部保留操作坞与一条可展开的信息条；所有主操作仍可达、不出现横向滚动。样张必须至少在 1080×1920（或 720×1280）竖屏下不破版。
 7. **明暗与舞台**：`data-theme` 只作用于界面层；舞台占位区可用随主题翻转的舞台底色令牌（参考 Rehab `--stage-*`），但真实 3D 画面接入后不套主题滤镜（沿用 Rehab「画面不调色、不加暗角」的规则，作为阶段 3/4 的约束写入样张说明）。
 8. **动效与减少动效**：切屏/面板入场使用令牌时长与 `--ease-out`；样张交互不依赖动画完成才能看到内容；同时响应 `prefers-reduced-motion: reduce` 与 `[data-motion="reduced"]`，把过渡与动画时长归零；不使用 emoji 作为图标或装饰。
 9. **可访问性基线**：保留 `:focus-visible` 可见轮廓、`[hidden]{display:none!important}`、按钮复位与 `cursor:pointer`、表单标签关联、可点击目标不小于约 32px（`--btn` 图标按钮 32px）；滚动条使用令牌着色。
@@ -233,19 +233,19 @@
 
 ### 3.6 组件、命名与代码约定
 
-- **样式分层**（文件顺序即优先级）：`tokens.css` → `base.css` → `layout.css` → `components/*.css` → `screens/*.css`，由 `styles/index.css` 按序 `@import`；只有 `tokens.css` 允许出现字面量，`base.css`、`layout.css`、`components/*.css`、`screens/*.css` 只引用令牌或基于令牌的派生计算（§3.3）。该分层方法取 v2_Js，目录名按本项目 ASCII 小写命名。
+- **样式分层**（文件顺序即优先级）：`tokens.css` → `base.css` → `layout.css` → `components/*.css` → `screens/*.css` → `fallback.css`（不支持 `backdrop-filter` 时的不透明面回退），由 `styles/index.css` 按序 `@import`；只有 `tokens.css` 允许出现字面量，其余产品样式只引用令牌或基于令牌的派生计算（§3.3）。该分层方法取 v2_Js，目录名按本项目 ASCII 小写命名。评审外层 `spec.css` / `overview.css` 不进入 `index.css`，分别只由 `mockups.html` / `index.html` 引用。
 - **命名**：BEM `block` / `block__element` / `block--modifier`，最多两级；类名用通用框架语义（如 `.app`、`.shell`、`.stage-layer`、`.panel`、`.panel--topbar`、`.panel--rail`、`.panel--detail`、`.panel--tips`、`.tree`、`.list-row`、`.field`、`.btn`、`.btn--primary`、`.btn--ghost`、`.seg`、`.tag`、`.toast`、`.dialog`、`.statusbar`、`.state-card`、`.mock-*` 仅样张外壳、`.spec-*` 仅评审标注），不使用解剖/康复业务词；新增或改名类名须在样张 README 的类清单同批登记。
 - **组件清单（最低集）**：面板（玻璃基座与变体）、顶栏/品牌区、按钮（主/次/幽灵/图标/开关态/块级）、分段选择、标签/徽标、表单字段与输入（含错误态）、进度条、列表/树、详情字段、舞台工具胶囊、操作坞、状态卡/对话框、Toast、状态栏；每个组件一文件，按需增补，不预先铺开未用组件。
 - **脚本边界**：只允许 `mockups.js` 一类极小评审脚本，做 URL 参数解析、主题/状态/变体切换、弹窗演示与焦点管理；不得包含 `fetch`、`XMLHttpRequest`、`WebSocket`、桥接、CLI、计时逻辑或业务判定；`localStorage` 仅允许存放主题偏好（如 `theme` 键），不得存业务数据；如某交互不能纯静态表达，用 CSS 状态或直接省略。
-- **文案**：中文占位文案集中在样张页的字典常量或 `data-*` 属性中，样张内注明「占位」；不引入中英双语切换（需求未要求，且参考项目的 i18n 规则属于各自工程，不做移植）。
+- **文案**：实现采用内联静态占位文案直接写在 `mockups.html` 各帧 DOM 中，统一带「占位」字样便于离线评审直读，并由帧级 `data-placeholder` 标注；不引入中英双语切换（需求未要求，且参考项目的 i18n 规则属于各自工程，不做移植）。
 - **占位图形**：允许使用本阶段自绘的最简内联 SVG（几何线条、虚线占位框、刻度环等）与 CSS 渐变/网格；禁止引用参考项目的 PNG/WebP/JPG/MP4/GLB/字体。
 - **数据与状态结构（样张级）**：不引入业务数据文件；状态由 `Frame = { id, state, theme?, variant?, title, source: { style: '原值采用'|'改造'|'新建', layout: ..., ref: string }, placeholder: true }` 这类静态元数据描述，仅用于样张导航与说明展示；不写入 `docs/design/` 以外的目录，不构造成 `StreamingAssets` 或 `schemaVersion` 数据。
 
 ### 3.7 截图与评审说明（条件执行）
 
 - **依据**：#19 允许「按现有调研决定是否截图」。调研事实：v2_Js 有 17 张 1920×1080 预览与无头渲染脚本；Rehab 有 9 页 1600×900 历史截图。两者都把截图作为评审辅助。因此**建议**在阶段 2 产出截图，但不是硬门槛；是否产出及最终帧清单属未决（§6）。
-- **建议范围**：七状态各 1 张主帧 × 明暗两套（共至少 14 张）为基准；建议子态（`loading-failed`、`login-error`、`catalog-empty`、`task-paused`、`task-done`）按评审需要追加；输出 1920×1080 PNG，文件名与帧 ID 一致，写入 `preview/`。
-- **建议方法**：复用 v2_Js 的无头思路但脚本重写：本机 PowerShell 脚本定位 Chrome/Edge（支持环境变量覆盖），逐帧独立临时用户目录（放在仓库外，运行后清理），打开 `mockups.html?shot=<id>&theme=<dark|light>` 截图；不引入 npm 依赖、不下载浏览器；若环境没有可用浏览器，跳过截图并在阶段报告写明「未截图（未验证）」，不得把截图写成已通过。
+- **建议范围**：七状态各 1 张主帧 × 明暗两套（共至少 14 张）为基准；建议子态（`loading-failed`、`login-error`、`catalog-empty`、`task-paused`、`task-done`）按评审需要追加；实产 12 帧 × 2 主题 = 24 张 1920×1080 PNG，文件名 `<帧ID>-<theme>.png`（含帧 ID 与主题），写入 `preview/`；另产出 `preview/viewports/<帧ID>-dark-1024x768.png` 与 `<帧ID>-dark-720x1280.png` 共 14 张视口抽查截图（7 主帧 × 2 视口）。
+- **建议方法**：复用 v2_Js 的无头思路但脚本重写：本机 PowerShell 脚本定位 Chrome/Edge（支持环境变量覆盖），逐帧独立临时用户目录（放在仓库外，运行后清理），打开 `mockups.html?shot=<id>&theme=<dark|light>` 截图；不引入 npm 依赖、不下载浏览器；脚本固定传 `--force-prefers-reduced-motion` 以避开动画中间态（静帧覆盖减少动效分支，正常动效不体现在静帧中）；若环境没有可用浏览器，跳过截图并在阶段报告写明「未截图（未验证）」，不得把截图写成已通过。
 - **评审入口**：`index.html` 用于总览与对照明暗；`mockups.html?state=...&theme=...` 用于逐帧评审；参数口径需在样张 README 记录（参考 Rehab 的 `theme/motion/lang/tab/state/open` 与 v2_Js 的 `?screen=`/`?theme=`/`?shot=` 做法，只保留本项目需要的 `state/theme/shot/only`）。
 
 ### 3.8 目录与文件约定（阶段 2 实施时）
@@ -258,20 +258,26 @@ docs/design/
     index.html               # 样张总览与导航（离线可开）
     mockups.html             # 单帧/分节样张页（?state=&theme=&shot=&only=）
     styles/
-      tokens.css             # 唯一令牌源（明暗两组、尺度、层级、动效、布局、玻璃）
+      tokens.css             # 唯一令牌源（明暗两组、尺度、层级、动效、布局、玻璃、断点）
       base.css               # 复位与标签级排版、焦点、滚动条、减少动效
       layout.css             # 应用壳、全屏舞台、HUD 锚点、响应式与竖屏降级
-      index.css              # 按层 @import
-      components/            # 一组件一文件（panel/topbar/control/tree/detail/stage/dock/state/dialog/toast/statusbar 等）
+      index.css              # 产品层按序 @import（末尾含 fallback.css）
+      fallback.css           # 不支持 backdrop-filter 时全部玻璃/半透明表面回退为不透明面
+      spec.css               # 评审外壳样式（.spec-*），仅 mockups.html 引用，不进入产品层
+      overview.css           # 总览页样式（.overview__*），仅 index.html 引用，不进入产品层
+      components/            # 一组件一文件（panel/topbar/control/tree/detail/stage/dock/state/dialog/toast/statusbar）
       screens/               # 一状态一文件（loading/welcome/login/catalog/roam/task/display）
     mockups.js               # 可选：极小评审脚本（仅参数解析、状态/主题/弹窗演示）
-    scripts/render-previews.ps1  # 可选：无头截图脚本（仅截图时）
-    preview/                 # 可选：1920×1080 PNG（仅截图时）
+    scripts/render-previews.ps1  # 可选：无头截图脚本（支持 -OutDir/-SizeTag 输出视口抽查图）
+    preview/                 # 1920×1080 PNG：<帧ID>-<theme>.png（12 帧 × 明暗两套 = 24 张）
+    preview/viewports/       # 视口抽查 PNG：<帧ID>-dark-1024x768.png 与 <帧ID>-dark-720x1280.png（7 主帧 × 2 = 14 张）
 ```
+
+- 本地复核脚本 `.github/scripts/verify-mockups.mjs` 放在样张目录之外（避免样张目录内出现浏览器自动化/网络 API），仅用于本地验证，不进入产品构建或 CI。
 
 - 不创建 `package.json`、`node_modules`、`vite.config.*`、`dist/` 或任何 `build`/`Build` 命名目录（根手册 §3 第 9 条）；不提交浏览器二进制或临时 profile。
 - 所有文本文件（`.md/.html/.css/.js/.ps1`）保持 UTF-8 无 BOM、LF；中文叙述；内部链接用相对路径；不使用 emoji；样张 README 由 dsh 产出时末尾保留官方徽章。
-- 阶段 2 PR 合并时，在 `docs/design/AGENTS.md` 的索引表补入 `02-ui-mockup.md` 与样张目录位置（由阶段 2 owner 同批完成；本轮方案编写不改动该文件）。样张目录作为 `docs/design/` 的子目录，沿用 `docs/AGENTS.md` 与 `docs/design/AGENTS.md` 的规则，不新增独立手册，除非届时目录规则复杂到需要单独 `AGENTS.md`（如有，再同步根路由）。
+- 阶段 2 实施时已在 `docs/design/AGENTS.md` 索引表补入 `02-ui-mockup.md` 状态与 `mockups/`（见该文件同批 diff）。样张目录作为 `docs/design/` 的子目录，沿用 `docs/AGENTS.md` 与 `docs/design/AGENTS.md` 的规则，不新增独立手册。
 
 ## 4 依赖与接口契约
 
@@ -307,7 +313,7 @@ docs/design/
 
 ## 5 验收标准与验证方法
 
-> 当前状态说明：本方案编写时阶段 2 尚未实施，样张与截图均未产出；以下清单为**阶段 2 实施时**必须执行的验收动作与判据。实施报告中每项须填写「复现动作 + 实际结果 + 证据位置」；未实际执行的项写「未验证」，不得写「通过」。本轮方案编写只完成文档静态门禁（`node .github/scripts/check.mjs`）。
+> 当前状态说明（2026-12-23）：阶段 2 样张、截图与验收检查已执行；§5.3 逐项填写复现动作、实际结果与证据位置。`verify-mockups.mjs` 输出、截图清单与 PR/PlasticSCM 记录以阶段 2 PR 与 issue 评论为准；未完成项（静态字体文件本体）保持「部分完成 / 未打包」标注，不写成通过。
 
 ### 5.1 验收判据（对应 #19「交付物与验收标准」阶段 2）
 
@@ -344,9 +350,11 @@ docs/design/
 
 ```bash
 node .github/scripts/check.mjs
+# 浏览器可复跑验证（Node.js 22+；本机 Chrome/Edge；98 项视口/DOM + 33 项交互/URL/离线 = 131 项，截图写 .plan/vp）
+node .github/scripts/verify-mockups.mjs
 # 样张无外链与无网络/业务调用（排除 README 徽章链接）：
 # 检查 docs/design/mockups 下 html/css/js 是否出现 http(s)、fetch、XMLHttpRequest、WebSocket、@import url
-# 检查 docs/design/mockups/styles 下 base.css、layout.css、components/*、screens/* 是否出现颜色/尺寸/阴影/时长字面量（只允许 tokens.css）
+# 检查 docs/design/mockups/styles 下 base.css、layout.css、components/*、screens/*、fallback.css 等是否出现颜色/尺寸/阴影/时长字面量（只允许 tokens.css）
 ```
 
 （具体检索命令在阶段 2 实施时按实际文件写成可复跑命令；上述为验收动作定义。）
@@ -355,18 +363,18 @@ node .github/scripts/check.mjs
 
 | 编号 | 测试项 | 复现动作 | 预期结果 | 结果 |
 | --- | --- | --- | --- | --- |
-| T-01 | 离线打开总览页 | 断网双击 `index.html` | 页面正常渲染，七状态入口可见，无外部请求与控制台错误 | 待阶段 2 执行 |
-| T-02 | 七状态直达 | 依次访问 `mockups.html?state=<七状态>&theme=dark` | 每状态渲染正确帧，不出现上一状态残留 | 待阶段 2 执行 |
-| T-03 | 明暗切换 | 访问 `?theme=light` / `?theme=dark` 或点击主题切换 | 两套令牌生效，无闪白、无未覆盖的硬编码颜色 | 待阶段 2 执行 |
-| T-04 | 视口矩阵 | 按 §5.2 的五个视口逐状态检查 | 满足 A5 判据 | 待阶段 2 执行 |
-| T-05 | 竖屏降级 | 1080×1920 打开各状态 | 侧栏/次要面板按拟定规则收起，主操作可达，无横向滚动 | 待阶段 2 执行（规则本身待评审确认） |
-| T-06 | 状态变体（若产出） | 打开 `loading-failed`、`login-error`、`task-paused` 等建议子态 | 状态卡/错误态样式与令牌一致；未产出项在 README 明示 | 待阶段 2 执行 |
-| T-07 | 交互仅评审用 | 点击工具胶囊、操作坞、主题切换、打开/关闭演示浮窗 | 只有视觉反馈/轻提示，无数据请求与业务状态变更 | 待阶段 2 执行 |
-| T-08 | 来源标注可核对 | 随机抽查 3 个状态的来源标注 | 每个都能在 README 映射表与参考项目文件中复核；原值采用/改造/新建标注准确（抄取仅指原值采用或结构、布局规则借鉴，不复制源码） | 待阶段 2 执行 |
-| T-09 | 无未知许可素材 | 列文件并检查素材来源 | 无参考项目代码/素材副本；仅有自有 CSS/SVG；字体/图标若存在均有许可记录 | 待阶段 2 执行 |
-| T-10 | 静态字体接口 | 检查令牌与 `@font-face` 说明 | 若字体未批：明确标注未决，不声称已打包静态字体；若已批：字体文件本地随样张打包、无外链、许可可查 | 待阶段 2 执行 |
-| T-11 | 编码与门禁 | 运行 `node .github/scripts/check.mjs` | 通过；所有新增文本文件无 BOM/CRLF | 待阶段 2 执行 |
-| T-12 | 截图复现（若产出） | 执行 `scripts/render-previews.ps1`（指定子集即可） | 产出 PNG 尺寸/命名正确，重复执行结果一致；无临时文件残留 | 待阶段 2 执行 |
+| T-01 | 离线打开总览页 | 断网双击 `index.html` | 页面正常渲染，七状态入口可见，无外部请求与控制台错误 | 通过（`verify-mockups.mjs`：`file://` 无头 Chrome 打开 `index.html`，7 张状态卡、0 项外部请求、无异常/错误日志；缩略图见 `preview/`） |
+| T-02 | 七状态直达 | 依次访问 `mockups.html?state=<七状态>&theme=dark` | 每状态渲染正确帧，不出现上一状态残留 | 通过（`verify-mockups.mjs` 逐项验证 7 个 `?state=` 选择、`?shot=` 12 帧、`&variant=paused` 与 `?only=roam`；未知/缺省回退 `loading-progress`） |
+| T-03 | 明暗切换 | 访问 `?theme=light` / `?theme=dark` 或点击主题切换 | 两套令牌生效，无闪白、无未覆盖的硬编码颜色 | 通过（`verify-mockups.mjs` 验证 `?theme=light/dark` 选择、产品与总览主题切换、`theme` 键持久化；12 帧 × 2 主题 1920×1080 截图；非令牌样式无字面颜色/尺寸/时长） |
+| T-04 | 视口矩阵 | 按 §5.2 的五个视口逐状态检查 | 满足 A5 判据 | 通过（`node .github/scripts/verify-mockups.mjs`：6 视口 × 12 帧 dark + 主题/主帧补充共 98 项视口/DOM 检查，0 项文档溢出、元素越界、点击目标 <30px 或文本裁切；另以 800×600、1024×768、720×1280 专项验证窄屏收起；抽查截图见 `preview/viewports/`） |
+| T-05 | 竖屏降级 | 1080×1920 打开各状态 | 侧栏/次要面板按拟定规则收起，主操作可达，无横向滚动 | 通过（`verify-mockups.mjs` 覆盖 1080×1920 与 720×1280 竖屏 12 帧；抽屉展开/收起（关闭时 `visibility:hidden` 不可聚焦）、信息条/详情条展开与 Esc 收起、焦点归还均通过；规则已由 #85 确认） |
+| T-06 | 状态变体（若产出） | 打开 `loading-failed`、`login-error`、`task-paused` 等建议子态 | 状态卡/错误态样式与令牌一致；未产出项在 README 明示 | 通过（5 个建议子态全部产出并纳入 24 张截图；`verify-mockups.mjs` 验证暂停态遮罩/状态卡焦点与 `inert`、状态卡操作轻提示位于遮罩之上；错误/空态在视口矩阵中检查） |
+| T-07 | 交互仅评审用 | 点击工具胶囊、操作坞、主题切换、打开/关闭演示浮窗 | 只有视觉反馈/轻提示，无数据请求与业务状态变更 | 通过（`verify-mockups.mjs` 33 项交互/URL/离线检查全部通过：轻提示、浮窗/抽屉/信息条开关、主题切换与持久化、Esc 焦点归还、状态卡焦点与 `inert`；0 项外部请求、0 异常、0 error 日志、全部请求为本地 file URL） |
+| T-08 | 来源标注可核对 | 随机抽查 3 个状态的来源标注 | 每个都能在 README 映射表与参考项目文件中复核；原值采用/改造/新建标注准确（抄取仅指原值采用或结构、布局规则借鉴，不复制源码） | 通过（README 状态×来源映射、令牌来源表与帧 `data-source-*` 标注一致；已核对 loading / task / display 等参考路径与处理标签） |
+| T-09 | 无未知许可素材 | 列文件并检查素材来源 | 无参考项目代码/素材副本；仅有自有 CSS/SVG；字体/图标若存在均有许可记录 | 通过（样张目录仅文本文件、CSS/自绘 SVG 与自有截图；无参考项目代码/素材副本、无字体文件、无外链资源） |
+| T-10 | 静态字体接口 | 检查令牌与 `@font-face` 说明 | 若字体未批：明确标注未决，不声称已打包静态字体；若已批：字体文件本地随样张打包、无外链、许可可查 | 部分完成（#84 已拍板使用黑体：`--font-sans` 黑体栈落地，`tokens.css` 顶部保留注释形态 `@font-face` 占位骨架（`FrameworkHei` → `./fonts/FrameworkHei-Regular.woff2`）；字体文件本体待取得明确许可后启用，当前**未打包**，不写成已完成） |
+| T-11 | 编码与门禁 | 运行 `node .github/scripts/check.mjs` | 通过；所有新增文本文件无 BOM/CRLF | 通过（本地 `node .github/scripts/check.mjs` 通过；全部新增文本 UTF-8 无 BOM、LF；PR `static-gate` 以 PR 检查记录为准） |
+| T-12 | 截图复现（若产出） | 执行 `scripts/render-previews.ps1`（指定子集即可） | 产出 PNG 尺寸/命名正确，重复执行结果一致；无临时文件残留 | 通过（脚本默认输出 12 帧 × 2 主题共 24 张 1920×1080 PNG + `-OutDir/-SizeTag` 额外输出 14 张视口抽查 PNG；反复重跑命名/尺寸一致；逐帧独立仓库外临时 profile 已清理；脚本固定 `--force-prefers-reduced-motion` 以稳定静帧） |
 
 ## 6 风险、未决与应对
 
@@ -375,9 +383,9 @@ node .github/scripts/check.mjs
 | 编号 | 未决事项 | 影响 | 当前指向 | 建议处理 |
 | --- | --- | --- | --- | --- |
 | U-01 | **UI 样张的细分页面范围**：七状态为覆盖下限，各状态包含哪些子页面/子态（如错误态、空态、暂停/完成态、弹窗、是否含列表详情二级页）、帧数量与是否截图、截哪些帧 | 决定阶段 2 的工作量与验收勾选项 | #19「2. UI Mockup」与风险与未决段明确：Demo 具体内容、UI 样张的状态范围、业务模块拆分进入对应阶段时另行登记；[总体方案](00-overall-plan.md) §6.3 | 阶段 2 立项 issue 中列出建议帧清单（本方案 §3.5、§3.7），由负责人确认后作为验收范围；未确认前只保证七状态主帧，不把建议子态/截图写成必须 |
-| U-02 | **打包静态字体的字体族、字重、字符集/子集、文件格式、存放位置与许可** | 原始需求「界面模块」要求 Web UI 打包静态字体；两参考项目都只用系统字体栈，无可直接沿用的方案；不知许可字体不得引入 | 原始需求（输入，非拍板）；无既有决策 issue；**需新建 `type/decision` issue**（可由负责人或阶段 2 owner 在立项时登记），立后回填编号到本表 | 本方案先定义字体令牌与 `@font-face` 入口契约，并以回退栈保证可读；字体本体待拍板后加入（带许可文件/说明），未拍板前在样张 README 与阶段报告中标注「静态字体：未决，当前仅接口与回退栈」 |
-| U-03 | **竖屏（portrait）布局规则** | 原始需求要求「适应性考量，横竖屏」；两参考项目都只有横屏/宽度断点；需确定竖屏下壳层、HUD、面板、目录卡片的降级方式 | 无既有决策 issue；**需新建 `type/decision` issue** 登记竖屏规则（立后回填编号），或在阶段 2 立项评审中确认；本方案 §3.4 第 6 条仅为拟定最低规则 | 评审时以 1080×1920 样张确认拟定规则；确认后回写 §3.4 并同步样张 README；确认前不把竖屏细节当作已定设计 |
-| U-04 | **登录态的业务形态**：是否需要登录、账号来源（本地/外部/游客/免登录）、错误与锁定策略 | 决定登录页字段、按钮与后续跳转；两参考项目均无登录页，样张只能新建中性表单 | 原始需求只列「登录」状态，未给业务；#19 不预先编造业务；建议新建 `type/decision` 或阶段 3 立项 issue（立后回填编号） | 样张只交付中性布局与错误态视觉占位，不实现认证、不假定账号体系；业务形态由负责人后续拍板 |
+| U-02 | **打包静态字体的字体族、字重、字符集/子集、文件格式、存放位置与许可** | 原始需求「界面模块」要求 Web UI 打包静态字体；两参考项目都只用系统字体栈，无可直接沿用的方案；不知许可字体不得引入 | **#84**（2026-12-23 负责人结论：使用黑体；静态字体文件待取得有许可的字体文件后经 `@font-face` 打包） | 字体族已按 #84 落为黑体栈（`--font-sans`），`tokens.css` 顶部保留注释形态 `@font-face` 占位骨架；字体文件本体当前未打包，样张 README 与阶段报告标注「静态字体文件未完成」 |
+| U-03 | **竖屏（portrait）布局规则** | 原始需求要求「适应性考量，横竖屏」；两参考项目都只有横屏/宽度断点；需确定竖屏下壳层、HUD、面板、目录卡片的降级方式 | **#85**（2026-12-23 负责人结论：按方案思路执行，即采用 §3.4 第 6 条拟定最低降级规则作为基线） | 已按 #85 回写 §3.4 并落地到样张（1080×1920 / 720×1280）与 README；后续阶段沿用该基线 |
+| U-04 | **登录态的业务形态**：是否需要登录、账号来源（本地/外部/游客/免登录）、错误与锁定策略 | 决定登录页字段、按钮与后续跳转；两参考项目均无登录页，样张只能新建中性表单 | **#86**（2026-12-23 负责人结论：本阶段 UI Mockup 只做静态视觉样张，不需要为登录考虑业务逻辑；业务形态留待阶段 3 按需立项） | 样张已按 #86 只交付中性布局与错误态视觉占位，不实现校验、认证或跳转，不假定账号体系 |
 | U-05 | **展示模块的界面布局**（画中画/全屏、面板位置、与 Unity 主场景的关系）与三维展示行为 | 影响 `display` 状态主帧的形态；展示模块归阶段 3 | #19「3. 除电相关的其余业务」；原始需求展示模块（Three.js、GLB 白模、贴图、FOV 缩放） | 样张只给通用全幅舞台 + 占位视口与工具胶囊，并在标注中写明「画中画/全屏待阶段 3 定」；阶段 2 不引入 three.js 或 GLB |
 | U-06 | **CLI 状态是否/如何在页面显示** | 阶段 4 要求页面侧显示 CLI 开关与链路状态；协议、端口、鉴权与开关键名未定 | #7/#12/#19；[总体方案](00-overall-plan.md) §6.3 | 阶段 2 样张不画 CLI 专属状态、不定义文案与消息；待 #7/#12/#19 定稿后由阶段 4 实现 |
 | U-07 | 品牌色、产品名称与标题文案（样张使用占位） | 影响欢迎/顶栏/状态栏等；不属于阶段 2 可裁决内容 | 原始需求未给定；参考项目品牌不可用 | 样张使用明显占位（如「产品标题占位」），在 README 注明；品牌与命名由负责人另行确定 |

@@ -4,13 +4,14 @@
 
 ## 当前状态
 
-首轮方案阶段（2026-12-22；阶段 1 返工/修正与输入后端接入 2026-12-23，#78、#80、#82）：本目录收录依据 GitHub #19 与 #4–#10、#12–#18 已拍板口径的实施方案文档，不新增技术决策。`docs/raw/requirement.md` 的模块描述和 `docs/research/` 的调研建议都不是设计决定。
+首轮方案阶段（2026-12-22；阶段 1 返工/修正与输入后端接入 2026-12-23，#78、#80、#82；阶段 2 UI Mockup 样张产出 2026-12-23）：本目录收录依据 GitHub #19 与 #4–#10、#12–#18 及 #84–#86 已拍板口径的实施方案与设计文档，不新增技术决策。`docs/raw/requirement.md` 的模块描述和 `docs/research/` 的调研建议都不是设计决定。
 
 | 文档 | 内容 | 状态 |
 | --- | --- | --- |
 | [00-overall-plan.md](00-overall-plan.md) | 总体方案：8 阶段顺序、全局口径、依赖、风险与未决 | 2026-12-22，v1.0 |
 | [01-foundation.md](01-foundation.md) | 阶段 1 底座：八项底座服务契约/核心实现、泛型基类、生命周期状态机、静态服务门面、场景切换（卸载 0_Setup）/常驻结构（MainCamera/EventSystem）、新 Input System 输入适配与最小验证 | 2026-12-23，v1.3（#78 返工、#80 场景修正、#82 Input System 接入） |
-| [02-ui-mockup.md](02-ui-mockup.md) | 阶段 2 UI Mockup：样式参考人体解剖、布局参考康复的静态样张 | 2026-12-22，v1.0 |
+| [02-ui-mockup.md](02-ui-mockup.md) | 阶段 2 UI Mockup：样式参考人体解剖、布局参考康复的静态样张 | 2026-12-23，v1.1（阶段 2 样张已产出，见 mockups/） |
+| [mockups/](mockups/README.md) | 阶段 2 静态样张目录：7 状态主帧 + 5 子态、令牌唯一源、来源映射、覆盖矩阵、类清单与 1920×1080 截图 | 2026-12-23，静态样张 |
 | [03-non-electrical-business.md](03-non-electrical-business.md) | 阶段 3 除电相关其余业务：界面、展示、漫游、机械装配 | 2026-12-22，v1.0 |
 | [04-web-baseline.md](04-web-baseline.md) | 阶段 4 Web 基线：Vite Web、Electron Windows EXE、WebGL 加载与 CLI 开关 | 2026-12-22，v1.0 |
 | [05-step-demo.md](05-step-demo.md) | 阶段 5 步骤 Demo：VRF 底本、首批 8 条件与跳转专题 | 2026-12-22，v1.0 |

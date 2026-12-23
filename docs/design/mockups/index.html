@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阶段 2 UI 样张总览</title>
+  <script>
+    (function () {
+      var query = new URLSearchParams(window.location.search);
+      var theme = query.get('theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        try {
+          theme = window.localStorage.getItem('theme');
+        } catch (error) {
+          theme = null;
+        }
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/overview.css">
+</head>
+<body>
+  <header class="overview__bar">
+    <a class="overview__brand" href="index.html">
+      <span class="overview__brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+      </span>
+      <span>阶段 2 · UI Mockup</span>
+    </a>
+    <div class="overview__bar-actions">
+      <a class="overview__chip" href="README.md">样张说明 README</a>
+      <a class="overview__chip" href="mockups.html?state=loading">单帧评审入口</a>
+      <button type="button" class="overview__chip" data-action="toggle-theme">切换主题：<span data-theme-label>深色</span></button>
+    </div>
+  </header>
+
+  <main class="overview__main">
+    <section class="overview__hero">
+      <p class="overview__eyebrow">Framework_1222 · Phase 2 · Static HTML/CSS Mockups</p>
+      <h1 class="overview__title">阶段 2 UI 样张总览</h1>
+      <p class="overview__lead">本页汇总七状态静态样张的入口、令牌与来源映射。样张用于视觉与布局评审：离线可打开、零第三方依赖、零构建，不绑定真实业务逻辑，不读取业务数据，也不进入产品构建。</p>
+      <div class="overview__meta">
+        <span class="overview__tag">静态 HTML / CSS</span>
+        <span class="overview__tag">明暗两色</span>
+        <span class="overview__tag">横竖屏与多分辨率</span>
+        <span class="overview__tag overview__tag--muted">黑体字族（#84）</span>
+        <span class="overview__tag overview__tag--muted">样式参考 v2_Js · 布局参考 Rehab</span>
+      </div>
+    </section>
+
+    <section class="overview__section" aria-label="状态导航">
+      <div class="overview__section-head">
+        <h2 class="overview__h2">七状态入口</h2>
+        <p class="overview__desc">主帧与建议子态共 12 帧；点击直接打开单帧评审页，可加 <code>&amp;theme=light</code> 或 <code>&amp;theme=dark</code>。</p>
+      </div>
+      <nav class="overview__nav" aria-label="七状态">
+        <a class="overview__chip" href="#state-loading">载入 loading</a>
+        <a class="overview__chip" href="#state-welcome">欢迎 welcome</a>
+        <a class="overview__chip" href="#state-login">登录 login</a>
+        <a class="overview__chip" href="#state-catalog">目录 catalog</a>
+        <a class="overview__chip" href="#state-roam">漫游 roam</a>
+        <a class="overview__chip" href="#state-task">任务 task</a>
+        <a class="overview__chip" href="#state-display">展示 display</a>
+      </nav>
+    </section>
+
+    <section class="overview__section" id="states" aria-label="七状态样张">
+      <div class="overview__section-head">
+        <h2 class="overview__h2">七状态样张</h2>
+        <p class="overview__desc">缩略图为 1920×1080 深色主帧截图；点击可打开对应帧。明暗两套主题由 <code>[data-theme]</code> 令牌切换，不重建页面。</p>
+      </div>
+      <div class="overview__grid">
+        <article class="overview__card" id="state-loading">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">载入</h3>
+            <span class="overview__card-id">loading</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=loading-progress">
+            <img src="preview/loading-progress-dark.png" alt="载入主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">全屏舞台 + 居中玻璃卡（圆环 / 进度条 / 状态）+ 底部页脚元信息。主帧展示 64% 静态进度与流动高光。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=loading-progress">主帧 loading-progress</a>
+            <a class="overview__chip" href="mockups.html?shot=loading-failed">子态 loading-failed</a>
+          </div>
+        </article>
+
+        <article class="overview__card" id="state-welcome">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">欢迎</h3>
+            <span class="overview__card-id">welcome</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=welcome">
+            <img src="preview/welcome-dark.png" alt="欢迎主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">全屏舞台 + 居中占位标题与进入按钮 + 底部闪烁提示 + 右上角小控件；按边界去掉开场视频与白色遮罩。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=welcome">主帧 welcome</a>
+          </div>
+        </article>
+
+        <article class="overview__card" id="state-login">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">登录</h3>
+            <span class="overview__card-id">login</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=login">
+            <img src="preview/login-dark.png" alt="登录主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">整屏无应用壳（无顶栏 / 状态栏），居中玻璃卡 + 两个字段 + 主 / 次按钮 + 页脚；只做中性视觉占位。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=login">主帧 login</a>
+            <a class="overview__chip" href="mockups.html?shot=login-error">子态 login-error</a>
+          </div>
+        </article>
+
+        <article class="overview__card" id="state-catalog">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">目录</h3>
+            <span class="overview__card-id">catalog</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=catalog">
+            <img src="preview/catalog-dark.png" alt="目录主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">应用壳：顶栏 / 内容区 / 状态栏；左侧分类列表 + 主区卡片网格 + 右侧详情面板。含空态子帧。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=catalog">主帧 catalog</a>
+            <a class="overview__chip" href="mockups.html?shot=catalog-empty">子态 catalog-empty</a>
+          </div>
+        </article>
+
+        <article class="overview__card" id="state-roam">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">漫游</h3>
+            <span class="overview__card-id">roam</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=roam">
+            <img src="preview/roam-dark.png" alt="漫游主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">沉浸 HUD：顶部两栏玻璃条 + 工具胶囊 + 左侧位置列表 + 右侧信息面板 + 左下提示 + 底部提示 + 右下操作坞；含可关闭浮窗演示。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=roam">主帧 roam</a>
+          </div>
+        </article>
+
+        <article class="overview__card" id="state-task">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">任务</h3>
+            <span class="overview__card-id">task</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=task">
+            <img src="preview/task-dark.png" alt="任务主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">沉浸 HUD：左侧步骤轨 + 左下提示 + 右侧读数 + 底部字幕条 + 右下操作坞；暂停 / 完成为遮罩 + 居中状态卡。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=task">主帧 task</a>
+            <a class="overview__chip" href="mockups.html?shot=task-paused">子态 task-paused</a>
+            <a class="overview__chip" href="mockups.html?shot=task-done">子态 task-done</a>
+          </div>
+        </article>
+
+        <article class="overview__card" id="state-display">
+          <div class="overview__card-head">
+            <h3 class="overview__card-title">展示</h3>
+            <span class="overview__card-id">display</span>
+          </div>
+          <a class="overview__preview" href="mockups.html?shot=display">
+            <img src="preview/display-dark.png" alt="展示主帧样张缩略图" loading="lazy">
+          </a>
+          <p class="overview__card-text">舞台占位视口 + 工具胶囊 + 徽标 + 右侧模型信息面板 + 底部提示 + 操作坞；不引入 three.js / GLB。</p>
+          <div class="overview__links">
+            <a class="overview__chip" href="mockups.html?shot=display">主帧 display</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="overview__section" aria-label="明暗令牌速览">
+      <div class="overview__section-head">
+        <h2 class="overview__h2">明暗令牌速览</h2>
+        <p class="overview__desc">同一组语义令牌在 <code>data-theme="light"</code> 与 <code>data-theme="dark"</code> 子树下分别求值；样张仅使用 <code>tokens.css</code> 定义的变量。</p>
+      </div>
+      <div class="overview__swatches">
+        <div class="overview__theme-demo" data-theme="light">
+          <h3 class="overview__theme-demo-title">浅色主题（light）</h3>
+          <div class="overview__swatch-grid">
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--bg"></span>bg</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--deep"></span>deep</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--surface"></span>surface</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--text1"></span>text-1</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--text2"></span>text-2</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--brand"></span>brand</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--brandsoft"></span>brand-soft</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--danger"></span>danger</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--line"></span>line</div>
+          </div>
+          <div class="overview__sample">
+            <span class="overview__sample-panel">玻璃面板占位</span>
+            <span class="overview__sample-btn">主按钮占位</span>
+          </div>
+        </div>
+        <div class="overview__theme-demo" data-theme="dark">
+          <h3 class="overview__theme-demo-title">深色主题（dark）</h3>
+          <div class="overview__swatch-grid">
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--bg"></span>bg</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--deep"></span>deep</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--surface"></span>surface</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--text1"></span>text-1</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--text2"></span>text-2</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--brand"></span>brand</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--brandsoft"></span>brand-soft</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--danger"></span>danger</div>
+            <div class="overview__swatch"><span class="overview__swatch-chip overview__swatch-chip--line"></span>line</div>
+          </div>
+          <div class="overview__sample">
+            <span class="overview__sample-panel">玻璃面板占位</span>
+            <span class="overview__sample-btn">主按钮占位</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview__section" aria-label="状态与来源映射">
+      <div class="overview__section-head">
+        <h2 class="overview__h2">状态 × 来源映射（摘要）</h2>
+        <p class="overview__desc">完整映射、令牌来源表与类清单见 <a href="README.md">README.md</a>。以下为每状态的视觉（v2_Js）与布局（Rehab）处理摘要。</p>
+      </div>
+      <div class="overview__table-wrap">
+        <table class="overview__table">
+          <thead>
+            <tr><th>状态</th><th>视觉来源（v2_Js）</th><th>布局来源（Rehab）</th><th>新建 / 占位</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>载入</td><td>玻璃面板、圆环、进度条、提示块令牌与样式（改造）</td><td>全屏舞台 + 居中卡片 / 页脚多态（改造）</td><td>标题、进度读数、失败卡按钮（新建占位）</td></tr>
+            <tr><td>欢迎</td><td>主按钮、闪烁提示、右上角小控件（改造）</td><td>全屏舞台骨架，去视频与白遮罩（改造）</td><td>占位文案、纯 CSS 装饰环（新建）</td></tr>
+            <tr><td>登录</td><td>玻璃面板对话框与控件皮肤（原值采用令牌）</td><td>无壳居中卡 + 页脚；字段布局参考 Rehab .field（新建）</td><td>登录骨架、字段与错误提示位（新建）</td></tr>
+            <tr><td>目录</td><td>玻璃、控件、标签、卡片皮肤（原值采用令牌）</td><td>应用壳三行 + 左索引 / 主区 / 右详情（改造）</td><td>条目卡片、选中态、空态与窄屏主操作（新建）</td></tr>
+            <tr><td>漫游</td><td>工具胶囊、徽标、提示与面板皮肤（原值采用令牌）</td><td>沉浸 HUD 锚点：顶栏 / 左列表 / 右信息 / 左下提示 / 操作坞（改造）</td><td>CSS 视口占位、浮窗演示（新建）</td></tr>
+            <tr><td>任务</td><td>玻璃、控件、标签、进度条（原值采用令牌）</td><td>实训会话 HUD：步骤轨 / 提示 / 读数 / 字幕 / 操作坞（改造）</td><td>占位步骤与读数、状态卡文案（新建占位）</td></tr>
+            <tr><td>展示</td><td>工具胶囊、徽标、详情字段与面板皮肤（原值采用令牌）</td><td>舞台 + 单侧详情面板（改造）</td><td>视口占位、模型信息面板（新建；形态待阶段 3）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="overview__section" aria-label="覆盖矩阵">
+      <div class="overview__section-head">
+        <h2 class="overview__h2">覆盖矩阵</h2>
+        <p class="overview__desc">七状态为覆盖下限；本批同时交付 5 个建议子态，共 12 帧。全部帧均可在 <code>mockups.html</code> 以 <code>?shot=&lt;帧ID&gt;</code> 直达。</p>
+      </div>
+      <div class="overview__table-wrap">
+        <table class="overview__table">
+          <thead>
+            <tr><th>状态</th><th>主帧</th><th>建议子态</th><th>帧数</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>载入 loading</td><td><a href="mockups.html?shot=loading-progress">loading-progress</a></td><td><a href="mockups.html?shot=loading-failed">loading-failed</a></td><td>2</td></tr>
+            <tr><td>欢迎 welcome</td><td><a href="mockups.html?shot=welcome">welcome</a></td><td>—</td><td>1</td></tr>
+            <tr><td>登录 login</td><td><a href="mockups.html?shot=login">login</a></td><td><a href="mockups.html?shot=login-error">login-error</a></td><td>2</td></tr>
+            <tr><td>目录 catalog</td><td><a href="mockups.html?shot=catalog">catalog</a></td><td><a href="mockups.html?shot=catalog-empty">catalog-empty</a></td><td>2</td></tr>
+            <tr><td>漫游 roam</td><td><a href="mockups.html?shot=roam">roam</a></td><td>—</td><td>1</td></tr>
+            <tr><td>任务 task</td><td><a href="mockups.html?shot=task">task</a></td><td><a href="mockups.html?shot=task-paused">task-paused</a>、<a href="mockups.html?shot=task-done">task-done</a></td><td>3</td></tr>
+            <tr><td>展示 display</td><td><a href="mockups.html?shot=display">display</a></td><td>—</td><td>1</td></tr>
+            <tr><td>合计</td><td>7 主帧</td><td>5 子态</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="overview__section" aria-label="未决项与已知限制">
+      <div class="overview__section-head">
+        <h2 class="overview__h2">未决项与已知限制</h2>
+        <p class="overview__desc">以下边界按 GitHub issue 与方案标注，样张不自行裁决；详细说明见 README。</p>
+      </div>
+      <ul class="overview__list">
+        <li>字体：负责人已拍板使用黑体（#84）；当前以黑体字族 + 系统回退落地，静态字体文件本体待取得明确许可的字体文件后经 <code>@font-face</code> 打包，未声称已完成字体文件打包。</li>
+        <li>竖屏：按 #85 拍板采用方案 §3.4 第 6 条的拟定最低降级规则作为基线；样张提供 1080×1920 竖屏布局，后续复审按实际样张复核。</li>
+        <li>登录：按 #86 结论，本阶段只做中性视觉占位与错误态样式，不考虑登录业务逻辑、校验、认证或跳转。</li>
+        <li>展示：画中画 / 全屏形态、Three.js 与 GLB 展示行为属阶段 3；本样张只给占位视口与控件位置。</li>
+        <li>素材：未复制参考项目任何 CSS / HTML / 图片 / 视频 / 模型 / 字体；图形仅为本项目 CSS 绘制或自绘最简内联 SVG。</li>
+        <li>性能与离线：未做性能实测；样张不写网络请求、不建第二套前端、不建构建产物。</li>
+      </ul>
+    </section>
+
+    <footer class="overview__foot">
+      阶段 2 UI Mockup 静态样张 · 唯一令牌源 <code>styles/tokens.css</code> · 评审脚本 <code>mockups.js</code> · 样张不进入产品构建，不绑定真实业务逻辑。
+    </footer>
+  </main>
+
+  <script src="mockups.js"></script>
+</body>
+</html>

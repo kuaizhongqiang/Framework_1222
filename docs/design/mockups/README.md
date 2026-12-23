@@ -1,0 +1,238 @@
+# 阶段 2 UI Mockup 样张说明
+
+- 读者：阶段 2 评审人、阶段 3 业务界面实现者、阶段 4 Web 基线实现者、项目负责人
+- 状态：2026-12-23，阶段 2 静态样张已产出（7 状态主帧 + 5 个建议子态，共 12 帧；1920×1080 明暗截图）
+- 权威方案：[02-ui-mockup.md](../02-ui-mockup.md)；协作手册：[根 AGENTS.md](../../../AGENTS.md)、[docs/AGENTS.md](../../AGENTS.md)、[docs/design/AGENTS.md](../AGENTS.md)
+- 边界：样张只做视觉与布局评审；**不绑定真实业务逻辑**，不发起网络请求，不读取 `Assets/StreamingAssets/Data/`，不调用桥 / CLI / Unity，不进入产品构建，不是第二套前端或第二份数据源。
+
+## 1 打开方式
+
+离线可打开、零第三方依赖、零构建；双击即可，不需要 `package.json` / `node_modules` / Vite。
+
+- 总览与导航：[index.html](index.html)：七状态卡片、明暗令牌速览、来源映射摘要、覆盖矩阵、未决与限制。
+- 单帧评审页：[mockups.html](mockups.html)：默认带评审条与底部来源标注；使用 `?shot=` 时只渲染样张本体（供截图）。
+- 样式与脚本入口：`styles/index.css`（唯一产品样式入口，按层 `@import`）、`styles/tokens.css`（唯一令牌源）、`mockups.js`（极小评审脚本）。
+
+### URL 参数
+
+| 参数 | 取值 | 说明 |
+| --- | --- | --- |
+| `state` | `loading` / `welcome` / `login` / `catalog` / `roam` / `task` / `display` | 选择状态主帧；未知或缺失时回退到 `loading-progress` |
+| `variant` | `progress` / `failed` / `default` / `error` / `empty` / `running` / `paused` / `done` | 配合 `state` 选择子态（如 `?state=task&variant=paused`） |
+| `shot` | 帧 ID（见覆盖矩阵） | 精确选择帧并进入单帧模式，隐藏评审外壳；只渲染样张本体 |
+| `only` | 状态名 | 只看某一状态：隐藏其它状态页签；与 `shot` 同时出现时以 `shot` 为准 |
+| `theme` | `light` / `dark` | 首帧主题；优先级：`?theme=` → `localStorage` 的 `theme` 键 → `prefers-color-scheme` → 默认 `dark`；URL 指定不落盘，产品内切换才写入 `theme` 键 |
+
+示例：`mockups.html?state=task&variant=paused&theme=light`、`mockups.html?shot=catalog-empty&theme=dark`。
+
+## 2 目录与文件
+
+```text
+docs/design/mockups/
+  README.md                     # 本文件：打开方式、来源与提炼、令牌来源表、状态×来源映射、覆盖矩阵、类清单、限制与未决
+  index.html                    # 总览与导航（评审/索引页，离线可开）
+  mockups.html                  # 7 状态主帧 + 5 建议子态的静态 HTML 骨架（?state=&variant=&shot=&only=&theme=）
+  mockups.js                    # 极小评审脚本：参数解析、帧/主题切换、轻提示、浮窗、抽屉、信息条
+  styles/
+    tokens.css                  # 唯一令牌源（明暗两组、尺度、层级、动效、布局、玻璃、断点与减少动效）
+    base.css                    # 复位、标签级排版、焦点、滚动条、减少动效
+    layout.css                  # 应用壳、全屏舞台、HUD 锚点、宽高比/宽度/高度断点、竖屏降级
+    index.css                   # 产品样式入口：tokens → base → layout → components → screens
+    fallback.css                # 不支持 backdrop-filter 时全部玻璃/半透明表面回退为不透明面（产品入口末尾）
+    spec.css                    # 评审外壳（.spec-*、.mock-viewport），仅 mockups.html 引用，不进入产品层
+    overview.css                # 总览页样式（.overview__*），仅 index.html 引用，不进入产品层
+    components/                 # 一组件一文件：panel / control / topbar / tree / detail / stage / dock / state / dialog / toast / statusbar
+    screens/                    # 一状态一文件：loading / welcome / login / catalog / roam / task / display
+  scripts/
+    render-previews.ps1         # 可选无头截图脚本：Chrome/Edge 逐帧独立仓库外临时 profile，输出 1920×1080 PNG
+  preview/                      # 1920×1080 PNG：<帧ID>-<theme>.png（12 帧 × 明暗两套，共 24 张）
+  preview/viewports/            # 视口抽查 PNG（7 主帧 × dark）：<帧ID>-dark-1024x768.png 与 <帧ID>-dark-720x1280.png（共 14 张）
+```
+
+- 本地复核脚本位于 `.github/scripts/verify-mockups.mjs`（在样张目录之外，避免样张目录内出现浏览器自动化/网络 API）；需要 Node.js 22+ 与本机 Chrome/Edge，仅本地验证使用，不参与产品构建或 CI。
+
+- 不创建 `package.json`、`node_modules`、`vite.config.*`、`dist/` 或任何 `build`/`Build` 命名目录；不提交浏览器二进制或临时 profile。
+- 截图脚本只依赖本机 Chromium 浏览器（可按 `-Browser` 或环境变量 `MOCKUP_BROWSER` 指定），不下载浏览器、不安装 npm 依赖；临时 profile 在系统临时目录中创建并在每帧后清理。
+
+## 3 来源与提炼（只读）
+
+- 抽样/复核日期：2026-12-23（方案原抽样 2026-12-22，本次逐项复核一致）。两个参考工程只读，未修改、未安装依赖、未构建、未复制其源码或素材。
+- 视觉样式参考：`HumanAnatomyVirtualTraining_2026_v2_Js`（Web 技术栈 Vite + TS + three.js，HTML/CSS 界面）。
+- 布局参考：`RehabilitationProject_TK_2027`（团结工程 + 独立 `web/` 壳 + `docs/ui-mockups/` 静态稿）。
+- 两项目根目录均**未发现 LICENSE**；因此只提炼令牌数值、分层方法、骨架关系与布局规则，CSS/HTML/JS 全部重写，素材仅为自有 CSS 绘制或本阶段自绘的最简内联 SVG。
+- `HumanAnatomyVirtualTraining_2026_v2_Js` 在既有调研（`docs/research/01-initial-research.md`、`02-reference-reuse.md`）中没有结论；本样张**不引用 v1 评价**，只采用本次对 v2_Js 的只读复核结果。
+- 「原值采用 / 改造 / 新建」三档对应 #19 验收的「抄取 / 改造」口径；其中「抄取」仅指令牌原值采用或结构、布局规则借鉴，不复制参考项目源码与素材。
+
+### 3.1 视觉样式提炼（v2_Js）
+
+| 维度 | 参考事实与路径 | 本项目处理 |
+| --- | --- | --- |
+| 样式分层 | `src/styles/README.md`、`index.css`：`tokens.css` → `base.css` → `layout.css` → `components/*.css`；只有 `tokens.css` 可写字面量 | 原值采用分层方法；本项目拆为 `components/` + `screens/` 并新增 `layout.css` 壳层规则 |
+| 令牌组 | `src/styles/tokens.css`：字体族、字号 11–28、行高 1.25/1.55/1.7、字重 400–700、间距 8 项（4–40，无 7/9）、圆角 6/8/10/14/20/999、动效 120/220/360ms 与 `cubic-bezier(0.22,0.61,0.36,1)`、层级 0/1/2/3/20/30、布局 16/56/288/360、玻璃 22px/175%/1.08 | 原值采用数值与令牌名（值为统一后的一组） |
+| 明暗两色 | `tokens.css` `[data-theme='light']` / `[data-theme='dark']`：浅色 `#e9f1fb/#ffffff/#1f7ae0/#16202d`，深色 `#0c1420/#131f2d/#3f9bf0/#e7eef8`；选择器不绑定 `:root` | 原值采用；补充 `--c-overlay/--c-highlight/--c-shade/--c-danger-soft` 等改造项 |
+| 玻璃材质 | `components/panel.css`：半透明玻璃 + `backdrop-filter`（blur/saturate/brightness）+ 135° 斜面高光 + 径向镜面高光 + 多层内阴影 + ±1px 色散边 + `@supports not (backdrop-filter)` 不透明回退 | 原值采用材质配方与方法；类名与面板变体按本项目重写（改造） |
+| 控件皮肤 | `components/control.css`：主按钮品牌实心、次按钮玻璃描边 / 幽灵态、图标按钮 32px、分段选择、标签、字段、表单控件 | 原值采用令牌与交互态；以本项目 `.btn` / `.seg` / `.tag` / `.field` / `.input` 重写（改造） |
+| 载入/开始骨架 | `components/screen-start.css`、`screen-loading.css`：全屏舞台 + 开始页居中进入按钮 / 闪烁提示 / 右上角小控件；加载页提示块 + 底部 500×20 进度条；无 `@font-face`，字体走系统栈 | 改造：去掉未授权的开场视频、背景图与白色遮罩；加载页改为居中玻璃卡 + 圆环 + 进度条 + 页脚（结合 Rehab `.boot` 多态）；提示与装饰全为占位/自绘 |
+| 舞台组件 | `components/stage.css`：`pointer-events:none` 的舞台浮层、顶部工具胶囊（`left: calc(50% - 36px)`）、右上角徽标、底部提示 | 原值采用令牌与指针事件规则；类名改为本项目 `.tools` / `.stage-badge` / `.stage-hint`；舞台浮层与占位视口拆开（改造） |
+| 明暗切换脚本 | `index.html` 内联首帧脚本按 `?theme=` → `localStorage` → `prefers-color-scheme` 定 `data-theme`；`src/ui/theme.ts` | 原值采用思路，重写为本项目首帧脚本（`theme` 键只保存主题） |
+| 不采用项 | 人体解剖业务语义、AI 对话面板、开场视频、临床素材图片、中英 i18n 规则 | 不采用（不复制、不带入本项目视觉/业务语汇） |
+
+### 3.2 布局规则提炼（Rehab）
+
+| 维度 | 参考事实与路径 | 本项目处理 |
+| --- | --- | --- |
+| 单窗口壳 | `web/src/styles/shell.css`：`html, body` 锁 100% 且 `overflow:hidden`；`.app` 为 `auto minmax(0,1fr) auto` 三行网格并显式 `grid-row`，整窗一屏、文档不滚动、长内容只在面板内部滚动 | 原值采用壳层不变量；`.app` / `.app__body` / `.app__statusbar` 重写为本项目类名；状态栏高度用令牌（改造） |
+| 尺寸令牌 | `web/src/styles/tokens.css`：`--h-hud:60px`、`--h-ctl:26/34/42px`、`--w-panel:360px`、`--w-aside:288px`、`--z-*`、`--blur-*`、`--dur-*`、`--focus-w:2px`；`docs/ui-mockups/tokens.css` 同名变量 | 合并为单套：采用 HUD/控件尺寸与焦点、动效语义；按统一令牌组重命名为 `--hud-*` / `--ctl-h*` / `--btn-icon`（改造）；不保留 Rehab 第二套层级与绿色/衬线品牌语汇 |
+| 会话 HUD | `web/src/styles/screens.css` §实训会话：顶部左右玻璃栏、左步骤轨（距顶 92、距左 16、宽 272）、右读数（宽 252）、左下提示（宽 396）、底部字幕、右下操作坞（图 36 / 主 46）；`data-state` 遮罩 + 居中状态卡 | 改造：锚点与尺寸进入本项目 `.hud__*` 与令牌；顶部条高统一为 `--topbar-h:56px`；`.state-layer` / `.state-card` 采用遮罩 + 单一卡片规则 |
+| 宽高比断点 | `shell.css` / `screens.css`：`max-aspect-ratio:17/10` 收窄右栏/压矮舞台，`29/20` 改单列/紧凑并隐藏次要读数；`max-height:700px` 收装饰 | 改造：断点值采用，变量覆写集中在 `tokens.css`，隐藏顺序写入 `layout.css`；`--viewport-h` 随高度收缩 |
+| 宽度断点 | 参考稿有 1220/1040/860 与 v2_Js 1280/1080 两套；意图为逐级收起右栏/侧栏 | 合并统一为 1280 / 1080 / 860：≤1080 隐藏详情/读数/字幕与底部提示并启用紧凑主操作，≤860 隐藏侧栏/步骤轨/工具胶囊与顶部搜索（改造） |
+| 竖屏降级 | 两参考项目均无竖屏规则 | 新建：按方案 §3.4 第 6 条拟定最低规则实现，负责人 2026-12-23 拍板（#85）作为基线；样张覆盖 1080×1920 与 720×1280（改造/确认后成为基线） |
+| 浮窗 / 模态边界 | `docs/ui-mockups/README.md` §5.2：无遮罩可关闭为浮窗，有遮罩阻塞为一屏一个的模态 | 采用判定标准：`.float-window`（无遮罩、Esc/关闭按钮可关、焦点进入与归还）与 `.state-layer`（遮罩 + 状态卡）分别实现；不引入业务弹窗（改造） |
+| 减少动效 | `docs/ui-mockups/README.md` §5.3、`[data-motion="reduced"]` 与 `prefers-reduced-motion`：时长归零但保留状态色与内容 | 采用：令牌时长在媒体/属性下归零，`base.css` 停用动画与过渡（改造） |
+| 可用性基线 | 焦点可见、`[hidden]` 生效、滚动条令牌化、点击目标约 32px、文本截断与内部滚动 | 采用并落地：`base.css` 焦点与滚动条；按钮/分段/工具按钮最小高度 32px；长文本省略或面板内滚动（改造） |
+| 不采用项 | 康复业务页面（答题/结果表/知识阅读/记录）、暗绿品牌色、宋体大标题、诊室底图、教学提示语义 | 不采用（不带入本项目视觉与业务） |
+
+### 3.3 两项目统一时的取舍
+
+- 同名角色取值统一：顶栏/HUD 条高统一为 `--topbar-h:56px`（不混用 56 与 60）；层级使用 v2_Js 一套（scene 0 → scene-ui 1 → panel 2 → float 3 → toast 20 → overlay 30），不并行保留 Rehab 编号；间距只保留 `--space-1..10` 八个（4–40，无 7/9）。
+- 视觉语言取 v2_Js（玻璃材质、蓝色品牌、黑体系统字族、圆角 20/14），不把 Rehab 的绿/宋体带入；布局骨架取 Rehab（整窗一屏、壳层三行、HUD 锚点、断点降级、状态遮罩）。
+- 参考项目缺失项按方案新建并在样张标注：静态字体接口（字体族已按 #84 采用黑体；`@font-face` 占位骨架写在 `tokens.css` 注释中，字体文件待许可后打包）、竖屏最低规则（#85 已确认）、登录页骨架与错误态（#86 只做视觉占位）、展示视口占位（形态待阶段 3）。
+- **真实 3D 画面与主题边界（阶段 3/4 约束）**：`data-theme` 只作用于界面层。当前样张的 `.stage-layer`（网格/柔光）只是占位底色，可用主题令牌翻转；真实 3D 画面（Unity WebGL 画布或 Three.js 视口）接入后始终位于最底层，**不套主题滤镜、不调色、不加暗角或主题遮罩**。任务暂停/完成态的 `.state-layer` 压暗与遮罩属于交互状态表达，不是主题层，不得推广为对真实画面套主题滤镜。
+
+## 4 令牌来源表
+
+规则：**`styles/tokens.css` 是阶段 2 样张唯一令牌源**；`base.css`、`layout.css`、`components/*.css`、`screens/*.css`（以及评审层 `spec.css` / `overview.css`）只引用 `var(--*)` 或基于令牌的派生计算（`calc()` / `color-mix()` / 渐变角度与断点等结构值），不出现字面颜色、尺寸、阴影或时长。明暗差异只写在 `[data-theme='light']` 与 `[data-theme='dark']` 两组变量中。
+
+| 令牌组 | 令牌 / 取值基线 | 来源（参考路径） | 处理 |
+| --- | --- | --- | --- |
+| 字体族 | `--font-sans` 黑体栈（Microsoft YaHei / Heiti SC / PingFang SC / Noto Sans CJK SC / SimHei / Segoe UI / system-ui）、`--font-mono` 等宽栈 | v2_Js `src/styles/tokens.css` 字体角色与字号体系；负责人 2026-12-23 拍板 #84 使用黑体 | 改造（角色与命名沿用，字族改为黑体栈）；`tokens.css` 顶部以注释保留 `@font-face` 占位骨架（`FrameworkHei` → `./fonts/FrameworkHei-Regular.woff2`）；静态字体**文件**待取得明确许可后启用，当前不加载字体文件、不声称已打包 |
+| 字号 / 行高 / 字重 | `--fs-11/12/13/14/16/20/28`、`--lh-tight/base/loose`、`--fw-regular/medium/semibold/bold` | v2_Js `src/styles/tokens.css:6-22` | 原值采用 |
+| 字距 | `--ls-tight/normal/wide/caps` | Rehab `web/src/styles/tokens.css` 的 `--ls-*` 语义 | 改造（收敛为 4 个） |
+| 间距 | `--space-1/2/3/4/5/6/8/10` = 4/8/12/16/20/24/32/40，无 7/9 | v2_Js `src/styles/tokens.css:24-32` | 原值采用 |
+| 圆角 | `--radius-xs/sm/md/lg/xl/pill` = 6/8/10/14/20/999 | v2_Js `src/styles/tokens.css:34-40` | 原值采用 |
+| 边框宽度 | `--bw-1/2/3` = 1/2/3px | Rehab `tokens.css` `--bw-*` | 改造（统一命名） |
+| 动效时长 / 缓动 | `--dur-fast/base/slow` = 120/220/360ms、`--ease-out`；新增 `--dur-dialog/page/long/pulse` = 320/560/900/1400ms、`--ease-standard/ease-in/ease-spring`、`--dur-zero` | 前三条 v2_Js `tokens.css:42-46` 原值采用；其余时长与缓动语义参考 Rehab `tokens.css`（320/560/900ms 与缓动） | 原值采用 + 改造 |
+| 层级 | `--z-scene/scene-ui/panel/float/toast/overlay` = 0/1/2/3/20/30；`--z-panel-content:1`（面板内容抬升层）、`--z-spec-bar:40`（评审条） | 0/1/2/3/20/30 取 v2_Js `tokens.css:48-54`；`--z-panel-content` 为本项目新增的内部层号；`--z-spec-bar` 仅评审外层 | 原值采用 + 改造（内部层）/新建（评审层） |
+| 布局尺寸 | `--pad:16px`、`--topbar-h:56px`、`--sidebar-w:288px`、`--detail-w:360px`；`--statusbar-h:32px`、`--hud-rail-w:272px`、`--hud-readout-w:252px`、`--hud-tips-w:396px`、`--hud-detail-w:320px` | 前四项 v2_Js `tokens.css:56-60`；后五项 Rehab `web/src/styles/tokens.css`、`screens.css` §实训会话（32/272/252/396）并延伸出展示侧栏 320 | 原值采用 + 改造（统一命名、单套） |
+| 玻璃与光学 | `--glass-blur:22px`、`--glass-sat:175%`、`--glass-brightness:1.08/1.03`、面板高光/色散/边框令牌；`--glass-blur-soft:16px`、`--glass-blur-xs:10px`、`--overlay-blur:4px` | v2_Js `tokens.css:62-65, 83-134`、`panel.css`；软/轻量模糊参考 Rehab `--blur-*` | 原值采用 + 改造；不支持 `backdrop-filter` 时由 `fallback.css` 覆盖全部玻璃/半透明表面并回退为不透明 `--c-surface`（遮罩层去模糊），评审外层 `spec.css`/`overview.css` 各自提供同名回退 |
+| 明暗语义色 | 浅色/深色两组 `--c-bg/deep/surface/text-1/2/3/line/brand/brand-ink/brand-soft/danger`、`--glass*`、`--specular`、`--chroma-*`、`--edge-dark`、`--shadow-1/2/3`、`--inner-glow`、`--glow-a/b`、`--scene-grid`、`--scene-bg`、`--track` | v2_Js `tokens.css:69-143` | 原值采用；补充 `--c-overlay`、`--c-highlight`、`--c-shade`、`--c-mask`、`--c-danger-soft`、`--shadow-small`、`--inner-glow-soft` 为改造项 |
+| 场景与舞台 | `--scene-grid-size:46px`、`--scene-mask-inner/outer`、`--scene-glow-blur/bleed`；占位视口 `--viewport-w:min(64%,760px)`、`--viewport-h:clamp(260px,54vh,560px)`、`--stage-grid-size:64px`、`--stage-art-size` | 场景网格/柔光取 v2_Js `layout.css` `.scene::before/::after`（原值/改造）；占位视口与舞台图形为本项目新建 | 原值采用 + 新建 |
+| 控件尺度 | `--btn-icon:32px`、`--ctl-h:34px`、`--ctl-h-sm:26px`、`--ctl-h-lg:42px`、`--focus-w:2px`、`--focus-offset:2px`、`--input-h:44px`、`--progress-h/thin`、`--ring-*`、`--step-dot:24px` | v2_Js 图标按钮 32px；Rehab `--h-ctl*`、`--focus-w/offset`；输入/进度/圆环/步骤点为本项目新建 | 改造 + 新建 |
+| 舞台 HUD 浮件 | `--tools-offset:36px`、`--dock-size:46px`、`--dock-btn:36px`、`--caption-w`、`--hint-max-w`、`--hud-rail-clear:196px` | v2_Js `.stage__tools` 偏左 36px；Rehab 操作坞 36/46、字幕宽度语义 | 改造（字幕宽度改为按可用空间与令牌计算） |
+| 浮窗 / 卡片宽度 | `--dialog-w:min(560px,92vw)`、`--state-card-w:min(440px,calc(100% - var(--pad)*2))`、`--float-w:320px`、`--toast-w`、`--state-icon:40px` | v2_Js `.panel--dialog` 尺寸；Rehab `.session__state-card` 遮罩卡片边界 | 原值采用（对话框）+ 改造 |
+| 断点 | 宽高比 `17/10`、`29/20`；宽度 `1280/1080/860`；高度 `700px`；竖屏 `orientation: portrait` / `max-aspect-ratio: 1/1` | 宽高比/宽度/高度合并自 v2_Js `layout.css` 与 Rehab `shell.css`、`screens.css`；竖屏为新建，负责人 2026-12-23 拍板 #85 | 改造 + 新建（竖屏按 #85 确认） |
+| 减少动效 | `@media (prefers-reduced-motion: reduce)` 与 `[data-motion='reduced']` 将时长令牌归零，保留状态色与内容 | Rehab `tokens.css` / `README.md` 减少动效口径；v2_Js `prefers-reduced-motion` | 改造 |
+| 可选覆盖变量 | `--tint`、`--progress-value`、`--ring-value`、`--light-x/--light-y` | v2_Js `--tint` 与指针高光变量（静态样张仅允许内联静态演示值） | 原值采用思路 + 改造（给出默认值） |
+| 评审/总览外层 | `--doc-*`、`--spec-*`、`--mockup-thumb-h` 等 | 本项目新建 | 新建（只服务 `spec.css` / `overview.css`，不进入产品层与后续 `web/` 移植） |
+
+## 5 状态 × 来源映射
+
+说明：下表「视觉（v2_Js）」「布局（Rehab）」列中的标签表示该维度的主要处理：**原值采用**（令牌原值或结构/规则借鉴）、**改造**（取骨架/方法后按本项目重写）、**新建**（参考项目缺失或本项目占位）。全部样张文案均为占位，不含真实课程、项目、解剖或电路内容。
+
+| 帧 ID | 状态 / 子态 | 视觉（v2_Js）来源与处理 | 布局（Rehab）来源与处理 | 新建部分 | 占位与不绑定说明 |
+| --- | --- | --- | --- | --- | --- |
+| `loading-progress` | 载入 / 主帧 | 改造：玻璃面板、圆环、进度条、令牌（`tokens.css`、`panel.css`、`screen-loading.css`） | 改造：v2_Js 全屏舞台 + 提示/进度条位置；结合 Rehab `.boot` 居中卡片与页脚元信息（`boot-v3.css`、`screens.css` §启动） | 新建：标题/说明、圆环与阶段读数的占位排版 | 64% 进度、阶段 2/3、版本与构建信息均为静态占位；不接真实加载器 |
+| `loading-failed` | 载入 / 建议子态（失败） | 改造：同载入主帧 + 危险色令牌与错误图标 | 改造：Rehab `.boot` 失败卡结构（图标 / 标题 / 正文 / 重试主按钮 / 次按钮）+ v2_Js 舞台 | 新建：错误码样式与重试 / 二维回退按钮占位 | `ERR-0000`、错误文案与按钮均为占位；不执行重试/回退/诊断 |
+| `welcome` | 欢迎 / 主帧 | 改造：v2_Js `.screen--start` 的进入按钮、底部闪烁提示、右上角小控件骨架与令牌（`screen-start.css`、`control.css`） | 改造：v2_Js 全屏舞台；就绪/提示语义参考 Rehab `.boot.is-ready`；去掉开场视频与白色遮罩 | 新建：占位产品标题、副标题、纯 CSS 装饰环 | 无真实品牌名、无视频/背景素材；按钮与提示为占位 |
+| `login` | 登录 / 主帧 | 新建：复用 v2_Js `.panel--dialog`（`min(560px,92vw)`、`--shadow-3`）与 `control.css` 控件皮肤 | 新建：无应用壳（无顶栏/状态栏），整屏居中玻璃卡 + 页脚；字段布局参考 Rehab `components.css` `.field` | 新建：登录页骨架、字段、按钮、页脚 | 中性账号/口令表单占位；#86：不实现校验、认证或跳转 |
+| `login-error` | 登录 / 建议子态（错误） | 新建：同登录主帧 + 危险色错误提示令牌 | 新建：同登录主帧 + 顶部错误提示条与字段级错误位 | 新建：`.login__alert` 与 `.field__error` 错误态样式 | 错误提示与字段值均为占位；不实现真实校验逻辑 |
+| `catalog` | 目录 / 主帧 | 原值采用令牌 + 新建：玻璃、控件、标签与面板皮肤用 v2_Js 令牌；条目卡片与卡片内样式为本项目新建 | 改造：Rehab 单窗壳（顶栏 / 内容区 / 状态栏）+ 左侧分类索引 / 主区卡片网格 / 右侧详情（`shell.css`、`screens.css`） | 新建：条目卡片、选中态、紧凑主操作（≤1080 时显示） | 分类、条目、数量、字段均为占位；不读取真实目录数据 |
+| `catalog-empty` | 目录 / 建议子态（空态） | 原值采用令牌：同目录主帧 | 改造：同目录应用壳；主区为空态占位块，详情切为空态 | 新建：空态自绘 SVG、空态文案与刷新按钮布局 | 空态说明、0 项、禁用按钮均为占位 |
+| `roam` | 漫游 / 主帧 | 原值采用令牌：v2_Js 玻璃、工具胶囊、徽标、提示与面板皮肤（`stage.css`、`panel.css`、`control.css`） | 改造：Rehab `.session` HUD 锚点——顶部左右玻璃栏、左列表面板、右信息面板、左下提示、底部提示、右下操作坞（`screens.css` §实训会话） | 新建：纯 CSS 3D 视口占位、位置枚举占位与无遮罩浮窗演示 | 地点、字段、操作提示均为占位；不实现相机、碰撞、大场景加载 |
+| `task` | 任务 / 主帧 | 原值采用令牌：v2_Js 玻璃、控件、标签、进度条 | 改造：Rehab 实训会话 HUD——左侧步骤轨、左下提示、右侧读数、底部字幕条、右下操作坞（`screens.css` §实训会话） | 新建：步骤与读数占位布局（占位步骤 01–03、读数 00.0、计时 00:00） | 不绑定步骤判定、条件、跳转、计分或真实数据 |
+| `task-paused` | 任务 / 建议子态（暂停） | 改造：同任务主帧 + 品牌色暂停图标与状态卡令牌 | 改造：Rehab `data-state` 遮罩 + 居中状态卡结构（`screens.css` §会话状态） | 新建：暂停文案与「继续 / 退出」按钮占位 | 不实现暂停恢复逻辑或计时；状态卡仅演示遮罩与按钮布局 |
+| `task-done` | 任务 / 建议子态（完成） | 改造：同任务主帧 + 完成图标 | 改造：Rehab `data-state=done` 遮罩与状态卡结构 | 新建：完成文案与「查看结果 / 返回目录」按钮占位 | 不绑定完成判定、评分或结果数据 |
+| `display` | 展示 / 主帧 | 原值采用令牌：v2_Js 工具胶囊、徽标、详情字段与面板皮肤（`stage.css`、`detail.css`） | 改造：Rehab 舞台 + 单侧详情面板；工具胶囊/徽标/提示沿用本项目 HUD 锚点 | 新建：纯 CSS 视口占位、模型信息面板与占位操作（画中画 / 全屏形态待阶段 3） | 不引入 three.js / GLB / 贴图；展示布局与三维行为属阶段 3 |
+
+## 6 覆盖矩阵
+
+| 状态（#19 / 需求原文） | 主帧 | 建议子态 | 帧数 | 覆盖说明 |
+| --- | --- | --- | --- | --- |
+| 载入 `loading` | `loading-progress` | `loading-failed` | 2 | 全屏舞台、进度条（确定进度 + 流动高光）、提示块、页脚元信息、失败卡与重试/回退按钮 |
+| 欢迎 `welcome` | `welcome` | — | 1 | 舞台、标题占位、进入主按钮、底部闪烁提示、右上角主题/版本小控件；无视频 |
+| 登录 `login` | `login` | `login-error` | 2 | 无壳居中玻璃卡、2 个字段、主/次按钮、页脚、错误提示条与字段错误态 |
+| 目录 `catalog` | `catalog` | `catalog-empty` | 2 | 顶栏/内容区/状态栏、左侧分类、卡片网格（选中态）、右侧详情、空态 |
+| 漫游 `roam` | `roam` | — | 1 | 舞台占位、顶部左右栏、工具胶囊、徽标、左侧位置列表、右侧信息、左下提示、底部提示、操作坞、浮窗演示 |
+| 任务 `task` | `task` | `task-paused`、`task-done` | 3 | 步骤轨（完成/当前/待办）、提示面板、读数面板、字幕条、操作坞、暂停/完成遮罩状态卡 |
+| 展示 `display` | `display` | — | 1 | 视口占位、工具胶囊、徽标、右侧模型信息面板、底部提示、操作坞 |
+| **合计** | **7 主帧** | **5 子态** | **12** | 七状态覆盖下限全部满足；建议子态全部产出 |
+
+- 每帧入口：`mockups.html?shot=<帧 ID>`；每个状态可用 `mockups.html?state=<状态>` 打开主帧，用 `&variant=` 打开子态。
+- 截图：`preview/<帧 ID>-dark.png` 与 `preview/<帧 ID>-light.png`，均为 1920×1080；共 12 帧 × 2 主题 = 24 张，可由 `scripts/render-previews.ps1` 重跑。
+- 视口抽查截图：`preview/viewports/<帧 ID>-dark-1024x768.png` 与 `<帧 ID>-dark-720x1280.png`（7 个主帧 × 2 个视口 = 14 张），由同一脚本以 `-Width/-Height/-OutDir/-SizeTag` 生成；其余视口与交互由 `verify-mockups.mjs` 实测并记录在 PR/issue。
+- 各视口（1920×1080、1440×900、1280×800、1024×768、1080×1920、720×1280）与交互走查结果见阶段 2 实现 PR / issue 记录，不写入本仓库作为过程台账。
+
+## 7 类清单
+
+类名统一 BEM 两级（`block` / `block__element` / `block--modifier`），业务无关；新增、改名或删除类名须与样张同批更新本清单。
+
+### 7.1 产品样式类（`styles/index.css` 及其引用的组件/屏幕文件）
+
+- 根与布局：`mockup`、`mockup--loading`、`mockup--welcome`、`mockup--login`、`mockup--catalog`、`mockup--roam`、`mockup--task`、`mockup--display`、`screen`、`stage-layer`、`app`、`app__topbar`、`app__body`、`app__main`、`app__sidebar`、`app__detail`、`app__statusbar`、`hud`、`hud__bars`、`hud__bar--left`、`hud__bar--right`、`hud__rail`、`hud__readout`、`hud__detail`、`hud__tips`、`hud-action--secondary`、`hud-action--more`、`hud-mobile-bar`、`hud-mobile-bar__text`、`tools`、`stage-badge`、`stage-hint`、`caption`、`caption__text`、`deco`、`sprite`
+- 面板：`panel`、`panel--dialog`、`panel--topbar`、`panel--hud-bar`、`panel--rail`、`panel--detail`、`panel--readout`、`panel--tips`、`panel--float`、`panel__head`、`panel__title`、`panel__hint`、`panel__foot`
+- 控件与图标：`icon`、`icon--sm`、`icon--lg`、`icon--xl`、`icon--thick`、`btn`、`btn--primary`、`btn--ghost`、`btn--quiet`、`btn--icon`、`btn--round`、`btn--small`、`btn--large`、`seg`、`seg__item`、`seg__item--active`、`tag`、`tag--muted`、`watermark`、`form`、`field`、`field__label`、`field__control`、`field__icon`、`field__hint`、`field__error`、`input`、`input--with-icon`、`check`、`check__box`、`divider`、`progress`、`progress--thin`、`progress--flow`、`progress__fill`、`ring`、`ring__content`、`ring__value`、`ring__label`、`avatar`
+- 顶栏与品牌：`brand-mark`、`brand-mark--lg`、`brand-text`、`brand-text__title`、`brand-text__sub`、`topbar__brand`、`topbar__actions`、`topbar__search`、`topbar__drawer-btn`、`sidebar__close`、`hud-bar__titles`、`hud-bar__title`、`hud-bar__sub`、`hud-bar__actions`、`hud-bar__timer`
+- 目录树 / 步骤轨：`tree`、`tree__group`、`tree__group-title`、`tree__item`、`tree__item--active`、`tree__index`、`tree__label`、`tree__meta`、`rail__progress`、`rail__progress-meta`、`steps`、`step`、`step__dot`、`step__body`、`step__title`、`step__meta`、`step--done`、`step--current`、`step--todo`
+- 详情 / 读数 / 提示 / 浮窗：`detail__head`、`detail__title`、`detail__sub`、`detail__text`、`detail__tags`、`detail__section`、`detail__section-title`、`detail__list`、`detail__row`、`detail__label`、`detail__value`、`detail__value--text`、`detail__note`、`detail__actions`、`readout__arc`、`readout__value-row`、`readout__number`、`readout__unit`、`readout__range`、`readout__legend`、`readout__swatch`、`readout__swatch--muted`、`tips__head`、`tips__kind`、`tips__title`、`tips__text`、`tips__answer`、`tips__actions`、`float-window`、`float-window__head`、`float-window__title`、`float-window__body`、`float-window__text`、`float-window__actions`
+- 舞台 / 操作坞 / 状态 / 提示 / 状态栏：`stage-viewport`、`stage-viewport__label`、`stage-art`、`tools__btn`、`is-active`、`dock`、`dock__btn`、`dock__primary`、`dock__divider`、`state-layer`、`state-card`、`state-card__icon`、`state-card__title`、`state-card__text`、`state-card__meta`、`state-card__actions`、`toast`、`toast__icon`、`toast__text`、`statusbar`、`statusbar__group`、`statusbar__item`、`statusbar__item--optional`、`statusbar__dot`
+- 屏幕：`loading__content`、`loading__card`、`loading__icon`、`loading__eyebrow`、`loading__title`、`loading__text`、`loading__progress-wrap`、`loading__status`、`loading__status-value`、`loading__actions`、`loading__code`、`loading__foot`、`loading__foot-group`、`loading__orbit`、`welcome__content`、`welcome__orbit`、`welcome__corner`、`welcome__eyebrow`、`welcome__title`、`welcome__subtitle`、`welcome__enter`、`welcome__hint`、`login__wrap`、`login__card`、`login__head`、`login__brand`、`login__title`、`login__text`、`login__row`、`login__actions`、`login__alert`、`login__foot`、`catalog__main`、`catalog__head`、`catalog__heading`、`catalog__title`、`catalog__sub`、`catalog__toolbar`、`catalog__compact-action`、`catalog__grid`、`catalog-card`、`catalog-card--selected`、`catalog-card__thumb`、`catalog-card__name`、`catalog-card__meta`、`catalog-card__tags`、`catalog-card__check`、`catalog-empty`、`catalog-empty__art`、`catalog-empty__title`、`catalog-empty__text`、`task__readout`
+
+### 7.2 评审外壳类（仅 `mockups.html` / `spec.css`）
+
+`frame`、`mock-body`、`mock-viewport`、`spec-bar`、`spec-bar__brand`、`spec-tabs`、`spec-tab`、`spec-bar__tools`、`spec-theme-label`、`spec-note`、`spec-note__item`、`spec-note__k`、`spec-note__v`、`is-active`（页签激活态）。这些类使用 `.spec-` / `.mock-` 前缀，不进入产品 CSS，不供后续阶段移植。
+
+### 7.3 总览页类（仅 `index.html` / `overview.css`）
+
+`overview__bar`、`overview__brand`、`overview__brand-mark`、`overview__bar-actions`、`overview__main`、`overview__hero`、`overview__eyebrow`、`overview__title`、`overview__lead`、`overview__meta`、`overview__section`、`overview__section-head`、`overview__h2`、`overview__desc`、`overview__nav`、`overview__chip`、`overview__grid`、`overview__card`、`overview__card-head`、`overview__card-title`、`overview__card-id`、`overview__preview`、`overview__card-text`、`overview__links`、`overview__tag`、`overview__tag--muted`、`overview__swatches`、`overview__theme-demo`、`overview__theme-demo-title`、`overview__swatch-grid`、`overview__swatch`、`overview__swatch-chip`、`overview__swatch-chip--bg`、`overview__swatch-chip--deep`、`overview__swatch-chip--surface`、`overview__swatch-chip--text1`、`overview__swatch-chip--text2`、`overview__swatch-chip--brand`、`overview__swatch-chip--brandsoft`、`overview__swatch-chip--danger`、`overview__swatch-chip--line`、`overview__sample`、`overview__sample-panel`、`overview__sample-btn`、`overview__table-wrap`、`overview__table`、`overview__list`、`overview__foot`
+
+## 8 评审脚本边界（`mockups.js`）
+
+- 只做：URL 参数解析（`state` / `variant` / `shot` / `only` / `theme`）、帧选择与页签同步、主题切换与 `theme` 键持久化、轻提示显示/关闭、浮窗开关（焦点进入与归还、Esc 关闭）、目录抽屉开关（焦点进入与归还、Esc 关闭）、竖屏信息条/详情条展开（Esc 收起）。
+- 不做：任何网络请求、任何业务数据读写、任何步骤/计时/判定/计分逻辑、任何桥/CLI/Unity 调用、第二份数据源；不使用自动计时器或延迟回调。
+- 轻提示 Toast 无自动消失计时，仅通过关闭按钮收起；再次触发轻提示会更新文本；浮窗与抽屉用 `aria-expanded` 同步展开状态；`localStorage` 只允许 `theme` 键。
+- 焦点与模态：浮窗打开时焦点进入浮窗、Esc/关闭后归还触发按钮；竖屏抽屉关闭时 `visibility: hidden` 不可聚焦、打开时焦点进入、Esc 后归还；任务暂停/完成帧切入时初始焦点进入 `.state-card` 主按钮，背景 `.hud` 标记 `inert`；竖屏信息条展开/收起同步 `aria-expanded`。
+- 动效与减少动效：`base.css` 在 `prefers-reduced-motion: reduce` 或 `[data-motion='reduced']` 下停用动画与过渡，令牌时长同步归零；内容与状态色保留。
+
+## 9 本地复核命令
+
+```powershell
+# 仓库静态门禁（编码 / CRLF / 相对链接 / 必需文件 / 禁止入库项等）
+node .github/scripts/check.mjs
+
+# 浏览器复核（Node.js 22+，本机 Chrome/Edge；98 项视口/DOM 检查 + 33 项交互/URL/离线检查；
+# 截图与结果写到已忽略的 .plan/vp/；不发起外部网络请求）
+node .github/scripts/verify-mockups.mjs
+
+# 重跑 1920×1080 截图（默认 12 帧 × 明暗两套，输出到 preview/，可用 -Frames / -Themes 取子集）
+powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1
+
+# 示例：只重跑一个帧的深色截图
+powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -Frames catalog -Themes dark
+
+# 重跑视口抽查截图（1024×768 与 720×1280 的 7 个主帧，dark）
+powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -OutDir preview/viewports -SizeTag '-1024x768' -Width 1024 -Height 768 -Themes dark -Frames @('loading-progress','welcome','login','catalog','roam','task','display')
+powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -OutDir preview/viewports -SizeTag '-720x1280' -Width 720 -Height 1280 -Themes dark -Frames @('loading-progress','welcome','login','catalog','roam','task','display')
+```
+
+- `render-previews.ps1` 固定传入 `--force-prefers-reduced-motion`，让静帧避开动画中间态、提高可复现性；它覆盖的是 `prefers-reduced-motion: reduce` 分支，正常动效不体现在静帧中。
+- `verify-mockups.mjs` 与样张目录分离，使用本机调试端口与 Chrome DevTools Protocol 做本地验证；它是工具脚本而非样张代码，不进入 `styles/index.css` 或产品构建。
+- 断网或用 `file://` 直接打开 `index.html` / `mockups.html`；页面无 CDN、无外链字体、无外部图片、无控制台报错。
+- 样张目录下检索 `fetch` / `XMLHttpRequest` / `WebSocket` / 外部 `http` 引用应无命中（README 徽章链接除外）；`tokens.css` 以外样式不应出现字面颜色、尺寸、阴影或时长。
+- 视口矩阵建议：1920×1080、1440×900、1280×800、1024×768、1080×1920、720×1280；主题矩阵：每个主帧 × `light` / `dark`。本次走查证据记录在阶段 2 PR / issue 中。
+
+## 10 已知限制与未决项
+
+- **静态字体文件打包（#84 已拍板字体族，文件待许可）**：负责人 2026-12-23 拍板使用黑体（#84）；样张已以黑体字族 + 系统回退落地（`--font-sans`）；`tokens.css` 顶部以 CSS 注释保留 `@font-face` 占位骨架（`FrameworkHei`、`./fonts/FrameworkHei-Regular.woff2`、`font-display: swap`）。**尚未打包任何静态字体文件**；取得有明确许可的字体文件后，将文件放入 `styles/fonts/`、取消该注释并把 `'FrameworkHei'` 放到栈首即可。当前不声称已完成「打包静态字体文件」。
+- **竖屏规则（#85 已确认）**：按负责人 2026-12-23 结论采用 `02-ui-mockup.md` §3.4 第 6 条拟定最低降级规则作为基线；样张按此实现 1080×1920 与 720×1280 竖屏布局（单列应用壳 + 可展开底部抽屉；沉浸页左右面板/工具/徽标/提示隐藏，保留标题栏、操作坞与可展开信息条）。后续评审如调整规则，按新结论同批更新方案与样张。
+- **登录业务形态（#86 已关闭）**：本阶段 UI Mockup 只做静态视觉占位与错误态样式，不需要为登录考虑业务逻辑；是否需要登录、账号来源、错误与锁定策略不在样张内，不实现校验、认证或跳转。
+- **展示模块布局（待阶段 3）**：画中画 / 全屏形态、Three.js / GLB / 贴图展示行为与面板位置属阶段 3；当前 `display` 只提供占位视口、工具胶囊与模型信息面板占位。
+- **真实 3D 画面不套主题滤镜（阶段 3/4 约束）**：`data-theme` 只作用于界面层；真实 3D 画面接入后不调色、不加暗角或主题遮罩。当前 `.stage-layer` 的网格/柔光仅为占位底色；任务暂停/完成态的 `.state-layer` 遮罩属于交互状态，不是主题滤镜。
+- **CLI 状态（U-06）**：协议、端口、鉴权与开关键名未定；样张不画 CLI 专属状态，不定义协议或字段。
+- **品牌与 Demo 内容（U-07）与 i18n（U-08）**：产品名、标题、品牌色终值、课程/项目/解剖/电路内容均为待定；样张只用占位文案，不做中英切换。
+- **视觉与性能**：未做性能实测；浅色主题玻璃质感弱于深色（已通过面板描边、阴影与文字对比补齐可读性）。不支持 `backdrop-filter` 时，`fallback.css` 把全部玻璃/半透明表面（`.panel`、`.tools`、`.stage-badge`、`.caption`、`.dock`、`.toast`、`.hud-mobile-bar`、`.welcome__corner`）回退为不透明 `--c-surface`，`.state-layer` 去掉模糊并改用更实的遮罩底色；评审外层 `spec.css`/`overview.css` 各自提供同名回退。
+- **截图范围与动效**：`preview/` 的 24 张主/子态截图为 1920×1080 静帧，`preview/viewports/` 的 14 张为 1024×768 / 720×1280 抽查静帧；脚本以 `--force-prefers-reduced-motion` 生成，覆盖减少动效分支，正常动效未体现在静帧中。其余视口、交互与网络/异常记录由 `verify-mockups.mjs` 实测并记录在阶段 2 PR / issue。
+- **不涉及**：不修改 `Assets/`、`Packages/`、`ProjectSettings/` 或任何 Unity 资产；不创建 Vite/Electron 工程或 `package.json`；样张只服务阶段 2 评审，后续移植以阶段 4 的 `web/src/styles/` 为唯一真源。
+
+---
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

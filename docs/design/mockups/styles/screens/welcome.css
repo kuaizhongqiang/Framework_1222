@@ -1,0 +1,138 @@
+/* 屏幕：欢迎（welcome）
+   骨架取 v2_Js .screen--start（全屏舞台 + 居中主按钮 + 底部闪烁提示 + 右上角小控件）；
+   按阶段 2 边界去掉开场视频与白色收尾遮罩；整体为改造，标题/按钮文案为占位。 */
+
+.welcome__content {
+  position: relative;
+  z-index: var(--z-scene-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--welcome-max-w);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.welcome__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  transform: translate(-50%, -50%);
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-brand) 26%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  opacity: var(--op-art-soft);
+}
+
+.welcome__orbit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-inner);
+  height: var(--orbit-inner);
+  transform: translate(-50%, -50%);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 14%, var(--c-transparent));
+  border-radius: inherit;
+}
+
+.welcome__corner {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-scene-ui);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-bg-deep) 42%, var(--c-transparent));
+  backdrop-filter: blur(var(--glass-blur-xs));
+  -webkit-backdrop-filter: blur(var(--glass-blur-xs));
+}
+
+.welcome__eyebrow {
+  color: var(--c-brand);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.welcome__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  text-shadow: 0 var(--bw-1) var(--space-2) color-mix(in srgb, var(--c-bg) 50%, var(--c-transparent));
+}
+
+.welcome__subtitle {
+  max-width: var(--prose-w);
+  color: var(--c-text-2);
+  font-size: var(--fs-14);
+  line-height: var(--lh-loose);
+}
+
+.welcome__enter {
+  min-width: var(--welcome-btn-w);
+  margin-top: var(--space-4);
+}
+
+.welcome__hint {
+  position: absolute;
+  bottom: var(--welcome-hint-bottom);
+  left: 50%;
+  z-index: var(--z-scene-ui);
+  width: var(--welcome-hint-w);
+  transform: translateX(-50%);
+  color: var(--c-text-2);
+  font-size: var(--fs-14);
+  letter-spacing: var(--ls-wide);
+  text-align: center;
+  text-shadow: 0 var(--bw-1) var(--space-3) color-mix(in srgb, var(--c-bg) 70%, var(--c-transparent));
+  animation: hint-pulse var(--dur-pulse) var(--ease-standard) infinite;
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: var(--hint-pulse-min);
+  }
+}
+
+@media (max-height: 700px) {
+  .welcome__hint {
+    bottom: var(--space-4);
+  }
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .mockup--welcome .screen {
+    flex-direction: column;
+    padding: var(--pad);
+  }
+
+  .welcome__content {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 0;
+    padding: var(--space-6) 0 0;
+  }
+
+  .welcome__hint {
+    position: static;
+    width: 100%;
+    max-width: var(--welcome-max-w);
+    margin-top: var(--space-4);
+    transform: none;
+  }
+}

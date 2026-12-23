@@ -1,0 +1,16 @@
+/* 屏幕：漫游（roam）
+   沉浸骨架取 Rehab .session（全幅舞台 + 顶部左右玻璃栏 + 左侧列表面板 + 右侧信息面板 + 左下提示 + 底部操作坞）；
+   舞台工具胶囊、徽标与提示样式取 v2_Js .stage 组件的令牌方法（原值采用令牌，结构与类名重写）。
+   不实现相机运动、碰撞或大场景包加载；视口仅为占位。 */
+
+.mockup--roam .hud__tips {
+  gap: var(--space-2);
+}
+
+.mockup--roam .hud__tips .tips__text {
+  font-size: var(--fs-12);
+}
+
+.mockup--roam .hud__readout .detail__row:last-child {
+  border-bottom: 0;
+}

@@ -1,0 +1,121 @@
+/* 屏幕：登录（login / login-error）
+   两个参考项目均无登录页，本状态为新建：整屏无应用壳（无顶栏/状态栏），居中玻璃卡用 v2_Js .panel--dialog 尺寸，
+   表单字段与错误提示布局参考 Rehab components.css 的 .field / .field__error 规则。
+   #86 结论：本阶段只做中性视觉占位与错误态样式，不实现校验、认证或跳转。 */
+
+.login__wrap {
+  position: relative;
+  z-index: var(--z-scene-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-height: 100%;
+  padding: var(--pad);
+}
+
+.login__card {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+}
+
+.login__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.login__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.login__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.login__text {
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+.login__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.login__actions .btn--primary {
+  flex: 1 1 auto;
+}
+
+.login__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-danger) 30%, var(--c-transparent));
+  border-radius: var(--radius-md);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+  font-size: var(--fs-12);
+  line-height: var(--lh-base);
+}
+
+.login__alert .icon {
+  flex: none;
+  margin-top: calc(var(--space-1) / 2);
+}
+
+.login__foot {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  z-index: var(--z-scene-ui);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .mockup--login .screen {
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--pad);
+  }
+
+  .login__wrap {
+    flex: 1 1 auto;
+    justify-content: center;
+    max-height: none;
+    padding: 0;
+  }
+
+  .login__foot {
+    position: static;
+    justify-content: space-between;
+    width: 100%;
+  }
+}

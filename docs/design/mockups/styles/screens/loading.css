@@ -1,0 +1,170 @@
+/* 屏幕：载入（loading-progress / loading-failed）
+   视觉：全屏舞台 + 居中进度/提示玻璃卡 + 底部进度条（v2_Js .screen--loading / .loading__slider 改造）
+   布局：卡片居中与页脚元信息参考 Rehab .boot 的多态结构；失败卡与重试/回退按钮为本项目新建占位。 */
+
+.loading__content {
+  position: relative;
+  z-index: var(--z-scene-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  padding: var(--pad);
+}
+
+.loading__card {
+  width: var(--loading-card-w);
+  max-width: 100%;
+  padding: var(--space-8) var(--space-6);
+  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
+}
+
+.loading__icon {
+  display: grid;
+  place-items: center;
+  width: var(--state-icon);
+  height: var(--state-icon);
+  border-radius: var(--radius-pill);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+.loading__eyebrow {
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.loading__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.loading__text {
+  max-width: var(--prose-w);
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+.loading__progress-wrap {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--loading-progress-w);
+}
+
+.loading__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+.loading__status-value {
+  color: var(--c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.loading__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.loading__code {
+  padding: calc(var(--space-1) / 2) var(--space-2);
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-text-1) 16%, var(--c-transparent));
+  border-radius: var(--radius-sm);
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+.loading__foot {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  z-index: var(--z-scene-ui);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+.loading__foot-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* 舞台装饰环：纯 CSS 绘制，低高度时由 layout.css 的 .deco 收起 */
+.loading__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  transform: translate(-50%, -50%);
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-brand) 22%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  opacity: var(--op-art-soft);
+}
+
+.loading__orbit::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-8);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 12%, var(--c-transparent));
+  border-radius: inherit;
+}
+
+@media (max-height: 700px) {
+  .loading__foot {
+    display: none;
+  }
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .mockup--loading .screen {
+    flex-direction: column;
+    padding: var(--pad);
+  }
+
+  .loading__content {
+    flex: 1 1 auto;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .loading__foot {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+  }
+}

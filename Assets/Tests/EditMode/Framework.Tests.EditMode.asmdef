@@ -1,0 +1,22 @@
+{
+  "autoReferenced": false,
+  "includePlatforms": [
+    "Editor"
+  ],
+  "references": [
+    "Framework.Runtime",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "excludePlatforms": [],
+  "overrideReferences": true,
+  "allowUnsafeCode": false,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "name": "Framework.Tests.EditMode",
+  "rootNamespace": "",
+  "versionDefines": [],
+  "defineConstraints": [],
+  "noEngineReferences": false
+}

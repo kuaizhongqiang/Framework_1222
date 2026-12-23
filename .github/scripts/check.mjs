@@ -271,6 +271,46 @@ if (exists('docs/research/02-reference-reuse.md')) {
   check(report.length <= 20000, 'reference reuse report must stay concise');
 }
 
+const protocolCs = exists('Assets/Scripts/Foundation/Bridge/IBridgeService.cs')
+  ? readText('Assets/Scripts/Foundation/Bridge/IBridgeService.cs')
+  : '';
+const bridgeJslib = exists('Assets/Plugins/WebGL/FrameworkBridge.jslib')
+  ? readText('Assets/Plugins/WebGL/FrameworkBridge.jslib')
+  : '';
+if (protocolCs && bridgeJslib) {
+  for (const name of ['FrameworkBridgeEmit', 'FrameworkBridge', 'onMessage']) {
+    check(protocolCs.includes(name) && bridgeJslib.includes(name),
+      'bridge contract name mismatch for ' + name);
+  }
+  check(bridgeJslib.includes('FrameworkBridgeEmit: function') &&
+    bridgeJslib.includes('window.FrameworkBridge') &&
+    bridgeJslib.includes('host.onMessage(text)'),
+  'bridge jslib must export FrameworkBridgeEmit and invoke window.FrameworkBridge.onMessage');
+}
+
+function walkScriptFiles(dir) {
+  const result = [];
+  if (!existsSync(dir)) return result;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      result.push(...walkScriptFiles(full));
+    } else if (entry.name.endsWith('.cs')) {
+      result.push(full);
+    }
+  }
+  return result;
+}
+const runtimeScripts = walkScriptFiles(join(root, 'Assets', 'Scripts'));
+for (const full of runtimeScripts) {
+  const rel = norm(relative(root, full));
+  const value = readText(rel);
+  check(!/\bTask\b|\basync\b|\bawait\b|\bCancellationToken\b/.test(value),
+    'Unity runtime script must use coroutines, not Task/async-await: ' + rel);
+  check(!/\bProcess\.Start\b/.test(value),
+    'Unity runtime script must not start local processes: ' + rel);
+}
+
 if (errors.length > 0) {
   for (const message of errors) console.error('[FAIL] ' + message);
   console.error('[FAIL] gate: ' + errors.length + ' failure(s), ' + passed + ' passed');

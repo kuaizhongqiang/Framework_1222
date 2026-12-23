@@ -1,0 +1,338 @@
+{
+  "source": "lucide",
+  "version": "1.94.0",
+  "license": "ISC (portions derived from Feather, MIT)",
+  "package": "https://www.npmjs.com/package/lucide/v/1.94.0",
+  "repository": "https://github.com/lucide-icons/lucide",
+  "note": "SVG geometry extracted unchanged from lucide@1.94.0 dist/esm/icons/*.mjs and inlined as <symbol> elements. No hand-drawn icon geometry.",
+  "icons": [
+    {
+      "id": "i-back",
+      "lucide": "arrow-left"
+    },
+    {
+      "id": "i-x",
+      "lucide": "x"
+    },
+    {
+      "id": "i-menu",
+      "lucide": "menu"
+    },
+    {
+      "id": "i-more",
+      "lucide": "ellipsis"
+    },
+    {
+      "id": "i-sun",
+      "lucide": "sun"
+    },
+    {
+      "id": "i-rotate",
+      "lucide": "rotate-cw"
+    },
+    {
+      "id": "i-reset",
+      "lucide": "rotate-ccw"
+    },
+    {
+      "id": "i-focus",
+      "lucide": "scan"
+    },
+    {
+      "id": "i-fullscreen",
+      "lucide": "maximize"
+    },
+    {
+      "id": "i-help",
+      "lucide": "circle-question-mark"
+    },
+    {
+      "id": "i-settings",
+      "lucide": "settings"
+    },
+    {
+      "id": "i-pause",
+      "lucide": "pause"
+    },
+    {
+      "id": "i-play",
+      "lucide": "play"
+    },
+    {
+      "id": "i-check",
+      "lucide": "check"
+    },
+    {
+      "id": "i-chevron-down",
+      "lucide": "chevron-down"
+    },
+    {
+      "id": "i-chevron-left",
+      "lucide": "chevron-left"
+    },
+    {
+      "id": "i-chevron-right",
+      "lucide": "chevron-right"
+    },
+    {
+      "id": "i-search",
+      "lucide": "search"
+    },
+    {
+      "id": "i-home",
+      "lucide": "house"
+    },
+    {
+      "id": "i-layers",
+      "lucide": "layers"
+    },
+    {
+      "id": "i-info",
+      "lucide": "info"
+    },
+    {
+      "id": "i-alert",
+      "lucide": "triangle-exclamation-point"
+    },
+    {
+      "id": "i-lock",
+      "lucide": "lock"
+    },
+    {
+      "id": "i-user",
+      "lucide": "user-round"
+    },
+    {
+      "id": "i-eye",
+      "lucide": "eye"
+    },
+    {
+      "id": "i-image",
+      "lucide": "image"
+    },
+    {
+      "id": "i-book",
+      "lucide": "book-open"
+    },
+    {
+      "id": "i-orbit",
+      "lucide": "orbit"
+    },
+    {
+      "id": "i-sparkles",
+      "lucide": "sparkles"
+    },
+    {
+      "id": "i-shield",
+      "lucide": "shield-check"
+    },
+    {
+      "id": "i-key",
+      "lucide": "key-round"
+    },
+    {
+      "id": "i-login",
+      "lucide": "log-in"
+    },
+    {
+      "id": "i-refresh",
+      "lucide": "refresh-cw"
+    },
+    {
+      "id": "i-database",
+      "lucide": "database"
+    },
+    {
+      "id": "i-cpu",
+      "lucide": "cpu"
+    },
+    {
+      "id": "i-radar",
+      "lucide": "radar"
+    },
+    {
+      "id": "i-target",
+      "lucide": "target"
+    },
+    {
+      "id": "i-compass",
+      "lucide": "compass"
+    },
+    {
+      "id": "i-map",
+      "lucide": "map"
+    },
+    {
+      "id": "i-monitor",
+      "lucide": "monitor-play"
+    },
+    {
+      "id": "i-cube",
+      "lucide": "box"
+    },
+    {
+      "id": "i-cubes",
+      "lucide": "boxes"
+    },
+    {
+      "id": "i-cuboid",
+      "lucide": "cuboid"
+    },
+    {
+      "id": "i-component",
+      "lucide": "component"
+    },
+    {
+      "id": "i-workflow",
+      "lucide": "workflow"
+    },
+    {
+      "id": "i-grid",
+      "lucide": "layout-grid"
+    },
+    {
+      "id": "i-gauge",
+      "lucide": "gauge"
+    },
+    {
+      "id": "i-scroll",
+      "lucide": "scroll-text"
+    },
+    {
+      "id": "i-grad",
+      "lucide": "graduation-cap"
+    },
+    {
+      "id": "i-microscope",
+      "lucide": "microscope"
+    },
+    {
+      "id": "i-clipboard",
+      "lucide": "clipboard-check"
+    },
+    {
+      "id": "i-blocks",
+      "lucide": "blocks"
+    },
+    {
+      "id": "i-check-circle",
+      "lucide": "circle-check"
+    },
+    {
+      "id": "i-badge-check",
+      "lucide": "badge-check"
+    },
+    {
+      "id": "i-keyboard",
+      "lucide": "keyboard"
+    },
+    {
+      "id": "i-mouse",
+      "lucide": "mouse-pointer-2"
+    },
+    {
+      "id": "i-hand",
+      "lucide": "hand"
+    },
+    {
+      "id": "i-arrow-up-right",
+      "lucide": "arrow-up-right"
+    },
+    {
+      "id": "i-loader",
+      "lucide": "loader-circle"
+    },
+    {
+      "id": "i-command",
+      "lucide": "command"
+    },
+    {
+      "id": "i-camera",
+      "lucide": "camera"
+    },
+    {
+      "id": "i-route",
+      "lucide": "route"
+    },
+    {
+      "id": "i-hexagon",
+      "lucide": "hexagon"
+    },
+    {
+      "id": "i-circle",
+      "lucide": "circle"
+    },
+    {
+      "id": "i-dot",
+      "lucide": "circle-dot"
+    },
+    {
+      "id": "i-moon",
+      "lucide": "moon"
+    },
+    {
+      "id": "i-shield-lock",
+      "lucide": "shield-lock"
+    },
+    {
+      "id": "i-panel-left",
+      "lucide": "panel-left"
+    },
+    {
+      "id": "i-award",
+      "lucide": "award"
+    },
+    {
+      "id": "i-globe",
+      "lucide": "globe"
+    },
+    {
+      "id": "i-activity",
+      "lucide": "activity"
+    },
+    {
+      "id": "i-lightbulb",
+      "lucide": "lightbulb"
+    },
+    {
+      "id": "i-presentation",
+      "lucide": "presentation"
+    },
+    {
+      "id": "i-grip",
+      "lucide": "grip-horizontal"
+    },
+    {
+      "id": "i-move",
+      "lucide": "move"
+    },
+    {
+      "id": "i-zoom",
+      "lucide": "zoom-in"
+    },
+    {
+      "id": "i-panel-right",
+      "lucide": "panel-right"
+    },
+    {
+      "id": "i-circle-play",
+      "lucide": "circle-play"
+    },
+    {
+      "id": "i-bell",
+      "lucide": "bell"
+    },
+    {
+      "id": "i-clock",
+      "lucide": "clock"
+    },
+    {
+      "id": "i-map-pin",
+      "lucide": "map-pin"
+    },
+    {
+      "id": "i-flag",
+      "lucide": "flag"
+    }
+  ]
+}

@@ -168,6 +168,52 @@
   --brand-mark: 32px;
   --brand-mark-lg: 40px;
 
+  /* 2026-12-23 视觉修订（#90）：主菜单伪三维卡片、装饰轨道、图标徽章与登录分栏 */
+  --brand-mark-xl: 64px;
+  --icon-badge: 34px;
+  --icon-badge-lg: 46px;
+  --menu-rail-w: 232px;
+  --menu-rail-row: 30px;
+  --menu-deck-w: clamp(300px, 25vw, 392px);
+  --menu-deck-h: clamp(340px, 62vh, 500px);
+  --menu-no-size: clamp(84px, 8.8vw, 148px);
+  --menu-title-size: clamp(var(--fs-20), 2.2vw, var(--fs-28));
+  --menu-deck-persp: 1500px;
+  --menu-floor-persp: 640px;
+  --menu-floor-tilt: 67deg;
+  --menu-floor-cell: 54px;
+  --menu-floor-height: 56%;
+  --menu-tick-w: 6px;
+  --menu-tick-active: 22px;
+  --menu-tick-h: 2px;
+  --menu-card-lift: -6px;
+  --menu-card-scale: 1.012;
+  --menu-near-op: 0.68;
+  --menu-far-op: 0.36;
+  --menu-ghost-op: 0.14;
+  --menu-near-blur: 1.4px;
+  --menu-far-blur: 3.2px;
+  --deco-orbit-size: clamp(360px, 44vw, 680px);
+  --menu-empty-orbit-size: clamp(300px, 38vw, 540px);
+  --deco-orbit-inner-inset: 14%;
+  --deco-node-size: 38px;
+  --deco-float: calc(var(--space-1) * -1);
+  --welcome-emblem: 96px;
+  --welcome-emblem-ring: 144px;
+  --welcome-emblem-ring-inner: 118px;
+  --login-card-w: min(960px, 94vw);
+  --login-aside-w: min(41%, 360px);
+  --login-orbit-size: clamp(150px, 15vw, 214px);
+  --login-orbit-node: 32px;
+  --loading-orbit-size: clamp(320px, 35vw, 560px);
+  --loading-ring-badge: 34px;
+  --state-icon-orbit: 88px;
+  --stage-marker: 42px;
+  --stage-frame-length: 58px;
+  --stage-frame-thick: 2px;
+  --stage-frame-inset: 20px;
+  --stage-marker-icon: 18px;
+
   /* 表单 / 控件 / 进度 */
   --btn-icon: 32px;
   --ctl-h: 34px;
@@ -251,6 +297,9 @@
   --c-brand: #1f7ae0;
   --c-brand-ink: #ffffff;
   --c-brand-soft: #e7f1fd;
+  --c-accent: #0f8b82;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #e1f5f1;
   --c-danger: #d9544a;
   --c-danger-soft: rgb(217 84 74 / 12%);
   --c-highlight: #ffffff;
@@ -287,6 +336,8 @@
   --track: rgb(22 32 45 / 10%);
 
   --glass-brightness: 1.08;
+  --menu-near-op: 0.84;
+  --menu-far-op: 0.56;
 }
 
 [data-theme='dark'] {
@@ -300,6 +351,9 @@
   --c-brand: #3f9bf0;
   --c-brand-ink: #06101c;
   --c-brand-soft: #17334d;
+  --c-accent: #64d8c8;
+  --c-accent-ink: #04201d;
+  --c-accent-soft: #143c3a;
   --c-danger: #ef6a5f;
   --c-danger-soft: rgb(239 106 95 / 14%);
   --c-highlight: #c8e6ff;
@@ -341,6 +395,9 @@
     --hud-readout-w: 232px;
     --hud-tips-w: 348px;
     --viewport-w: min(70%, 720px);
+    --menu-rail-w: 216px;
+    --menu-deck-w: clamp(280px, 24vw, 352px);
+    --menu-deck-h: clamp(320px, 60vh, 460px);
   }
 }
 
@@ -353,6 +410,9 @@
     --viewport-w: min(78%, 640px);
     --viewport-h: clamp(220px, 46vh, 440px);
     --card-min-w: 168px;
+    --menu-rail-w: 204px;
+    --menu-deck-w: clamp(260px, 27vw, 320px);
+    --menu-deck-h: clamp(300px, 56vh, 400px);
   }
 }
 
@@ -363,6 +423,8 @@
     --hud-readout-w: 232px;
     --hud-tips-w: 348px;
     --card-min-w: 180px;
+    --menu-rail-w: 214px;
+    --menu-deck-w: clamp(260px, 24vw, 340px);
   }
 }
 
@@ -373,6 +435,8 @@
     --hud-tips-w: 320px;
     --card-min-w: 170px;
     --caption-w: min(460px, 44vw);
+    --menu-rail-w: 204px;
+    --menu-deck-w: clamp(240px, 27vw, 310px);
   }
 }
 
@@ -383,6 +447,7 @@
     --hud-readout-w: 208px;
     --caption-w: 42vw;
     --welcome-btn-w: 160px;
+    --menu-deck-w: clamp(260px, 44vw, 360px);
   }
 }
 
@@ -392,6 +457,10 @@
     --thumb-h: clamp(56px, 10vh, 88px);
     --orbit-size: clamp(220px, 30vw, 360px);
     --orbit-inner: clamp(140px, 20vw, 240px);
+    --menu-deck-h: clamp(240px, 50vh, 320px);
+    --welcome-emblem: 64px;
+    --welcome-emblem-ring: 96px;
+    --welcome-emblem-ring-inner: 78px;
   }
 }
 
@@ -402,6 +471,9 @@
     --viewport-h: clamp(280px, 44vh, 680px);
     --sidebar-w: 280px;
     --card-min-w: 220px;
+    --menu-rail-w: 280px;
+    --menu-deck-w: clamp(240px, 56vw, 360px);
+    --menu-deck-h: clamp(300px, 48vh, 460px);
   }
 }
 

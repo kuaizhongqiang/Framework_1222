@@ -26,35 +26,89 @@
 </head>
 <body class="mock-body" data-mode="review">
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
-    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
-    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17h.01"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
-    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h13"/></symbol>
-    <symbol id="art-roam" viewBox="0 0 120 120"><circle cx="60" cy="60" r="38"/><path d="M60 38l10 22-10 22-10-22z"/><path d="M60 14v10M60 96v10M14 60h10M96 60h10"/></symbol>
-    <symbol id="art-task" viewBox="0 0 120 120"><rect x="30" y="24" width="60" height="76" rx="8"/><path d="M48 24v-6h24v6"/><path d="M44 52l6 6 12-14"/><path d="M68 52h10M44 76l6 6 12-14"/><path d="M68 76h10"/></symbol>
-    <symbol id="art-display" viewBox="0 0 120 120"><path d="M60 14l38 22v48L60 106 22 84V36z"/><path d="M22 36l38 22 38-22M60 58v48"/></symbol>
-    <symbol id="art-empty" viewBox="0 0 120 120"><path d="M24 42l36-18 36 18v42L60 102 24 84z"/><path d="M24 42l36 18 36-18M60 60v42M48 70h24"/></symbol>
+    <!-- Lucide 1.94.0 图标符号：几何路径由 lucide 包原样提取，许可见 assets/licenses/Lucide-ISC.txt；映射见 assets/icons/lucide-icons.json -->
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"/><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"/><path d="M12 18h.01"/><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"/><path d="M12 17v4"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-cubes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol>
+    <symbol id="i-cuboid" viewBox="0 0 24 24"><path d="M10 22v-8"/><path d="M2.336 8.89 10 14l11.715-7.029"/><path d="M22 14a2 2 0 0 1-.971 1.715l-10 6a2 2 0 0 1-2.138-.05l-6-4A2 2 0 0 1 2 16v-6a2 2 0 0 1 .971-1.715l10-6a2 2 0 0 1 2.138.05l6 4A2 2 0 0 1 22 8z"/></symbol>
+    <symbol id="i-component" viewBox="0 0 24 24"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></symbol>
+    <symbol id="i-hexagon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-shield-lock" viewBox="0 0 24 24"><path d="M20 9.807V6a1 1 0 0 0-1-1c-2 0-4.49-1.19-6.24-2.72a1.17 1.17 0 0 0-1.52 0C9.5 3.8 7 5 5 5a1 1 0 0 0-1 1v7c0 3.88 2.107 6.254 5 7.796"/><path d="M19 17v-2a2 2 0 0 0-4 0v2"/><rect x="13" y="17" width="8" height="5" rx="1"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="12" cy="9" r="1"/><circle cx="19" cy="9" r="1"/><circle cx="5" cy="9" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="5" cy="15" r="1"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="i-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
   </svg>
 
   <header class="spec-bar">
@@ -81,25 +135,47 @@
 
     <!-- 载入 · 进度（主帧） -->
     <section class="frame mockup mockup--loading" data-frame="loading-progress" data-state="loading" data-variant="progress" data-title="载入 · 进度"
-      data-source-style="改造：v2_Js 玻璃面板 / 进度条 / 圆环令牌"
+      data-source-style="改造：v2_Js 玻璃面板 / 进度条 / 圆环令牌 + Lucide 开源矢量图标（ISC）"
       data-source-layout="改造：v2_Js 全屏舞台 + Rehab .boot 居中卡片与页脚"
-      data-source-new="新建：项目标题、进度读数与阶段元信息占位"
-      data-source-ref="v2_Js panel.css·screen-loading.css；Rehab boot-v3.css·screens.css §启动"
+      data-source-new="新建：图标节点轨道、载入阶段胶囊与精简文案"
+      data-source-ref="v2_Js panel.css·screen-loading.css；Rehab boot-v3.css·screens.css §启动；Lucide 1.94.0"
       data-placeholder="阶段名 / 数值 / 版本均为占位；不接真实加载器">
       <div class="screen">
         <div class="stage-layer" aria-hidden="true"></div>
-        <div class="loading__orbit deco" aria-hidden="true"></div>
+        <div class="deco-orbit deco-orbit--backdrop loading__orbit deco" aria-hidden="true">
+          <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+          <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+          <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon"><use href="#i-database"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon"><use href="#i-shield"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+        </div>
+        <div class="loading__brandline">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-orbit"></use></svg></span>
+          <div class="brand-text">
+            <span class="brand-text__title">Framework Runtime</span>
+            <span class="brand-text__sub">PHASE 2 · LOADING PLACEHOLDER</span>
+          </div>
+        </div>
         <div class="loading__content">
           <div class="panel loading__card">
-            <div class="ring" style="--ring-value: 64%" aria-hidden="true">
-              <div class="ring__content">
-                <span class="ring__value">64%</span>
-                <span class="ring__label">载入进度占位</span>
+            <div class="loading__ring-wrap">
+              <div class="ring" style="--ring-value: 64%" aria-hidden="true">
+                <div class="ring__content">
+                  <span class="ring__value">64%</span>
+                  <span class="ring__label">载入进度占位</span>
+                </div>
               </div>
+              <span class="loading__ring-badge" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-loader"></use></svg></span>
             </div>
-            <p class="loading__eyebrow">Stage 2 · Loading Placeholder</p>
+            <p class="loading__eyebrow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>Stage 2 · Loading Placeholder</p>
             <h1 class="loading__title">资源载入中（占位）</h1>
-            <p class="loading__text">说明文本占位：此处展示载入提示与等待说明，不连接真实加载器、不读取业务数据。</p>
+            <p class="loading__text">同步运行资源与场景预览（占位）</p>
+            <div class="feature-row loading__features" aria-label="载入阶段占位">
+              <span class="feature-chip"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-database"></use></svg>资源载入</span>
+              <span class="feature-chip feature-chip--accent"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"></use></svg>完整性校验</span>
+              <span class="feature-chip"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"></use></svg>场景准备</span>
+            </div>
             <div class="loading__progress-wrap">
               <div class="progress progress--flow" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="载入进度占位">
                 <div class="progress__fill" style="--progress-value: 64%"></div>
@@ -112,8 +188,14 @@
           </div>
         </div>
         <footer class="loading__foot">
-          <div class="loading__foot-group"><span>版本 0.0.0 · 占位</span><span>构建信息占位</span></div>
-          <div class="loading__foot-group"><span>画质档位占位</span><span>载入状态：示例</span></div>
+          <div class="loading__foot-group">
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cube"></use></svg>版本 0.0.0 · 占位</span>
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-command"></use></svg>构建信息占位</span>
+          </div>
+          <div class="loading__foot-group">
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-gauge"></use></svg>画质档位占位</span>
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-activity"></use></svg>状态：示例</span>
+          </div>
         </footer>
       </div>
       <div class="toast" role="status" aria-live="polite" hidden>
@@ -125,30 +207,52 @@
 
     <!-- 载入 · 失败（建议子态） -->
     <section class="frame mockup mockup--loading" data-frame="loading-failed" data-state="loading" data-variant="failed" data-title="载入 · 失败" hidden
-      data-source-style="改造：v2_Js 令牌与舞台 + 危险色 / 圆环样式"
+      data-source-style="改造：v2_Js 令牌与舞台 + 危险色 / 圆环样式 + Lucide 开源矢量图标（ISC）"
       data-source-layout="改造：Rehab .boot 失败卡结构 + v2_Js 全屏舞台"
-      data-source-new="新建：重试 / 二维回退按钮与错误码占位"
-      data-source-ref="v2_Js tokens.css·panel.css；Rehab boot-v3.css·screens.css §启动失败态"
+      data-source-new="新建：错误图标轨道、重试 / 二维回退按钮图标与精简文案"
+      data-source-ref="v2_Js tokens.css·panel.css；Rehab boot-v3.css·screens.css §启动失败态；Lucide 1.94.0"
       data-placeholder="错误码与文案均为占位；不执行重试或回退逻辑">
       <div class="screen">
         <div class="stage-layer" aria-hidden="true"></div>
-        <div class="loading__orbit deco" aria-hidden="true"></div>
+        <div class="deco-orbit deco-orbit--backdrop loading__orbit deco" aria-hidden="true">
+          <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+          <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+          <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon"><use href="#i-alert"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon"><use href="#i-refresh"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon"><use href="#i-monitor"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon"><use href="#i-shield-lock"></use></svg></span>
+        </div>
+        <div class="loading__brandline">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-orbit"></use></svg></span>
+          <div class="brand-text">
+            <span class="brand-text__title">Framework Runtime</span>
+            <span class="brand-text__sub">PHASE 2 · LOADING FAILED PLACEHOLDER</span>
+          </div>
+        </div>
         <div class="loading__content">
-          <div class="panel loading__card">
-            <span class="loading__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-alert"></use></svg></span>
-            <p class="loading__eyebrow">Stage 2 · Loading Failed Placeholder</p>
+          <div class="panel loading__card loading__card--error">
+            <div class="loading__icon-orbit" aria-hidden="true">
+              <span class="loading__icon"><svg class="icon icon--lg"><use href="#i-alert"></use></svg></span>
+            </div>
+            <p class="loading__eyebrow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>Stage 2 · Loading Failed Placeholder</p>
             <h1 class="loading__title">载入未完成（占位）</h1>
-            <p class="loading__text">说明文本占位：资源载入失败时的错误说明与后续提示；此处不执行真实重试、网络请求或诊断。</p>
-            <span class="loading__code">ERR-0000 · 示例错误码占位</span>
+            <p class="loading__text">资源校验未通过，可重试或切换简化模式（占位）。</p>
+            <span class="loading__code"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-command"></use></svg>ERR-0000 · 示例错误码占位</span>
             <div class="loading__actions">
-              <button type="button" class="btn btn--primary" data-action="toast" data-toast="重试操作（占位）">重试（占位）</button>
-              <button type="button" class="btn btn--ghost" data-action="toast" data-toast="二维回退占位操作">二维回退（占位）</button>
+              <button type="button" class="btn btn--primary" data-action="toast" data-toast="重试操作（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-refresh"></use></svg>重试（占位）</button>
+              <button type="button" class="btn btn--ghost" data-action="toast" data-toast="二维回退占位操作"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-monitor"></use></svg>二维回退（占位）</button>
             </div>
           </div>
         </div>
         <footer class="loading__foot">
-          <div class="loading__foot-group"><span>版本 0.0.0 · 占位</span><span>构建信息占位</span></div>
-          <div class="loading__foot-group"><span>错误代码占位</span><span>状态：失败示例</span></div>
+          <div class="loading__foot-group">
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cube"></use></svg>版本 0.0.0 · 占位</span>
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-command"></use></svg>构建信息占位</span>
+          </div>
+          <div class="loading__foot-group">
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg>错误代码占位</span>
+            <span class="loading__foot-item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-activity"></use></svg>状态：失败示例</span>
+          </div>
         </footer>
       </div>
       <div class="toast" role="status" aria-live="polite" hidden>
@@ -160,25 +264,47 @@
 
     <!-- 欢迎（主帧） -->
     <section class="frame mockup mockup--welcome" data-frame="welcome" data-state="welcome" data-variant="default" data-title="欢迎" hidden
-      data-source-style="改造：v2_Js .screen--start 的主按钮 / 闪烁提示 / 右上角小控件"
+      data-source-style="改造：v2_Js .screen--start 的主按钮 / 闪烁提示 / 右上角小控件 + Lucide 开源矢量图标（ISC）"
       data-source-layout="改造：v2_Js 全屏舞台骨架，去掉开场视频与白色收尾遮罩"
-      data-source-new="新建：项目标题占位文案与纯 CSS 装饰环"
-      data-source-ref="v2_Js screen-start.css·control.css；Rehab boot-v3.css 就绪态提示语义"
+      data-source-new="新建：品牌徽章、轨道节点、特性胶囊与精简文案"
+      data-source-ref="v2_Js screen-start.css·control.css；Rehab boot-v3.css 就绪态提示语义；Lucide 1.94.0"
       data-placeholder="产品名、版本与提示均为占位；无视频 / 品牌素材">
+      <div class="welcome__brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-orbit"></use></svg></span>
+        <div class="brand-text">
+          <span class="brand-text__title">Framework Showcase</span>
+          <span class="brand-text__sub">PRODUCT PLACEHOLDER</span>
+        </div>
+      </div>
       <div class="welcome__corner">
         <span class="watermark">版本占位</span>
         <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
       </div>
       <div class="screen">
         <div class="stage-layer" aria-hidden="true"></div>
-        <div class="welcome__orbit deco" aria-hidden="true"></div>
-        <div class="welcome__content">
-          <p class="welcome__eyebrow">Framework Showcase · Placeholder</p>
-          <h1 class="welcome__title">产品标题占位</h1>
-          <p class="welcome__subtitle">说明文本占位：欢迎页用于呈现产品标题、进入入口与简短说明；不包含开场视频、真实品牌名或登录业务。</p>
-          <button type="button" class="btn btn--primary btn--large welcome__enter" data-action="toast" data-toast="进入操作（占位）">进入（占位）</button>
+        <div class="deco-orbit deco-orbit--backdrop welcome__orbit deco" aria-hidden="true">
+          <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+          <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+          <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon"><use href="#i-cube"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon"><use href="#i-monitor"></use></svg></span>
+          <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
         </div>
-        <p class="welcome__hint">提示文本占位 · 按下主按钮进入（占位）</p>
+        <div class="welcome__content">
+          <div class="welcome__emblem" aria-hidden="true">
+            <span class="brand-mark brand-mark--xl"><svg class="icon icon--xl"><use href="#i-orbit"></use></svg></span>
+          </div>
+          <p class="welcome__eyebrow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>Framework Showcase · Placeholder</p>
+          <h1 class="welcome__title">产品标题占位</h1>
+          <p class="welcome__subtitle">在一个界面里预览、体验与展示（占位说明）。</p>
+          <button type="button" class="btn btn--primary btn--large welcome__enter" data-action="toast" data-toast="进入操作（占位）"><span>进入（占位）</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+          <div class="feature-row welcome__features" aria-label="入口特性占位">
+            <span class="feature-chip"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cube"></use></svg>三维视口</span>
+            <span class="feature-chip"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"></use></svg>统一界面</span>
+            <span class="feature-chip feature-chip--accent"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-monitor"></use></svg>多端运行</span>
+          </div>
+        </div>
+        <p class="welcome__hint"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mouse"></use></svg>按主按钮进入 · 占位提示</p>
       </div>
       <div class="toast" role="status" aria-live="polite" hidden>
         <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
@@ -189,54 +315,72 @@
 
     <!-- 登录（主帧） -->
     <section class="frame mockup mockup--login" data-frame="login" data-state="login" data-variant="default" data-title="登录" hidden
-      data-source-style="新建：复用 v2_Js .panel--dialog 与 control.css 控件皮肤"
-      data-source-layout="新建：整屏无壳居中玻璃卡 + 页脚；字段布局参考 Rehab .field"
-      data-source-new="新建：登录页骨架、字段与错误提示位"
-      data-source-ref="v2_Js panel.css·control.css；Rehab components.css .field 规则；方案 §3.5 登录行"
+      data-source-style="新建：复用 v2_Js .panel--dialog 与 control.css 控件皮肤 + Lucide 开源矢量图标（ISC）"
+      data-source-layout="新建：整屏无壳居中玻璃卡；#90 改为左品牌轨道 / 右表单分栏，窄屏折叠"
+      data-source-new="新建：登录分栏卡、轨道节点、图标徽章与精简文案"
+      data-source-ref="v2_Js panel.css·control.css；Rehab components.css .field 规则；方案 §3.5 登录行；Lucide 1.94.0"
       data-placeholder="中性登录表单占位；#86：不实现校验 / 认证 / 跳转">
       <div class="screen">
         <div class="stage-layer" aria-hidden="true"></div>
         <div class="login__wrap">
-          <div class="panel panel--dialog login__card">
-            <div class="login__brand">
-              <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-layers"></use></svg></span>
-              <div class="brand-text">
-                <span class="brand-text__title">产品标题占位</span>
-                <span class="brand-text__sub">LOGIN PLACEHOLDER</span>
-              </div>
-            </div>
-            <div class="login__head">
-              <h1 class="login__title">登录（占位）</h1>
-              <p class="login__text">说明文本占位：此处为中性登录表单视觉占位，不实现认证、校验或真实账号体系。</p>
-            </div>
-            <div class="form" role="group" aria-label="登录表单占位">
-              <div class="field">
-                <label class="field__label" for="login-user">账号占位</label>
-                <div class="field__control">
-                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"></use></svg>
-                  <input class="input input--with-icon" id="login-user" name="login-user" type="text" autocomplete="off" placeholder="请输入账号占位">
+          <div class="panel login__card">
+            <aside class="login__aside" aria-label="产品标识与登录特性占位">
+              <div class="login__brand">
+                <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-orbit"></use></svg></span>
+                <div class="brand-text">
+                  <span class="brand-text__title">产品标题占位</span>
+                  <span class="brand-text__sub">LOGIN PLACEHOLDER</span>
                 </div>
               </div>
-              <div class="field">
-                <label class="field__label" for="login-pass">口令占位</label>
-                <div class="field__control">
-                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-                  <input class="input input--with-icon" id="login-pass" name="login-pass" type="password" autocomplete="off" placeholder="请输入口令占位">
+              <div class="deco-orbit login__aside-orbit deco" aria-hidden="true">
+                <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+                <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+                <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon icon--sm"><use href="#i-shield"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-key"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon icon--sm"><use href="#i-layers"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
+              </div>
+              <p class="login__aside-lead">统一入口 · 专注体验（占位）</p>
+              <ul class="login__features" aria-label="登录特性占位">
+                <li class="login__feature"><span class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span><span class="login__feature-text"><span class="login__feature-title">安全访问</span><span class="login__feature-sub">身份占位</span></span></li>
+                <li class="login__feature"><span class="icon-badge icon-badge--accent" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span><span class="login__feature-text"><span class="login__feature-title">统一入口</span><span class="login__feature-sub">单点进入占位</span></span></li>
+                <li class="login__feature"><span class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-monitor"></use></svg></span><span class="login__feature-text"><span class="login__feature-title">多端同步</span><span class="login__feature-sub">桌面 / Web 占位</span></span></li>
+              </ul>
+            </aside>
+            <div class="login__form-col">
+              <div class="login__head">
+                <h1 class="login__title">登录（占位）</h1>
+                <p class="login__text">中性登录入口 · 不接入认证（占位）。</p>
+              </div>
+              <div class="form" role="group" aria-label="登录表单占位">
+                <div class="field">
+                  <label class="field__label" for="login-user">账号占位</label>
+                  <div class="field__control">
+                    <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                    <input class="input input--with-icon" id="login-user" name="login-user" type="text" autocomplete="off" placeholder="请输入账号占位">
+                  </div>
                 </div>
-              </div>
-              <div class="login__row">
-                <label class="check"><input class="check__box" type="checkbox"> 记住选项（占位）</label>
-                <span class="field__hint">帮助链接占位</span>
-              </div>
-              <div class="login__actions">
-                <button type="button" class="btn btn--primary btn--large" data-action="toast" data-toast="登录操作（占位）">登录（占位）</button>
-                <button type="button" class="btn btn--ghost btn--large" data-action="toast" data-toast="返回操作（占位）">返回（占位）</button>
+                <div class="field">
+                  <label class="field__label" for="login-pass">口令占位</label>
+                  <div class="field__control">
+                    <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                    <input class="input input--with-icon" id="login-pass" name="login-pass" type="password" autocomplete="off" placeholder="请输入口令占位">
+                  </div>
+                </div>
+                <div class="login__row">
+                  <label class="check"><input class="check__box" type="checkbox"> 记住选项（占位）</label>
+                  <button type="button" class="btn btn--quiet btn--small" data-action="toast" data-toast="帮助操作（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-key"></use></svg>帮助占位</button>
+                </div>
+                <div class="login__actions">
+                  <button type="button" class="btn btn--primary btn--large" data-action="toast" data-toast="登录操作（占位）"><svg class="icon" aria-hidden="true"><use href="#i-login"></use></svg>登录（占位）</button>
+                  <button type="button" class="btn btn--ghost btn--large" data-action="toast" data-toast="返回操作（占位）"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>返回（占位）</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
         <footer class="login__foot">
-          <span>版本 0.0.0 · 版权信息占位</span>
+          <span class="login__foot-group"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield-lock"></use></svg>版本 0.0.0 · 版权信息占位</span>
           <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
         </footer>
       </div>
@@ -249,59 +393,77 @@
 
     <!-- 登录 · 错误态（建议子态） -->
     <section class="frame mockup mockup--login" data-frame="login-error" data-state="login" data-variant="error" data-title="登录 · 错误态" hidden
-      data-source-style="新建：同登录主帧 + 危险色错误提示（令牌）"
+      data-source-style="新建：同登录分栏卡 + 危险色错误提示（令牌）+ Lucide 开源矢量图标（ISC）"
       data-source-layout="新建：同登录主帧 + 顶部提示条与字段级错误位"
-      data-source-new="新建：错误提示样式（.login__alert / .field__error）"
-      data-source-ref="v2_Js tokens.css 危险色；Rehab components.css .field__error"
+      data-source-new="新建：错误提示样式（.login__alert / .field__error）与重试图标"
+      data-source-ref="v2_Js tokens.css 危险色；Rehab components.css .field__error；Lucide 1.94.0"
       data-placeholder="错误文案为占位；不实现真实校验或认证逻辑">
       <div class="screen">
         <div class="stage-layer" aria-hidden="true"></div>
         <div class="login__wrap">
-          <div class="panel panel--dialog login__card">
-            <div class="login__brand">
-              <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-layers"></use></svg></span>
-              <div class="brand-text">
-                <span class="brand-text__title">产品标题占位</span>
-                <span class="brand-text__sub">LOGIN ERROR PLACEHOLDER</span>
-              </div>
-            </div>
-            <div class="login__head">
-              <h1 class="login__title">登录（占位）</h1>
-              <p class="login__text">说明文本占位：演示错误提示位与字段错误态的中性样式。</p>
-            </div>
-            <div class="login__alert" role="alert">
-              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
-              <span>示例错误提示：账号或口令无效（占位）。</span>
-            </div>
-            <div class="form" role="group" aria-label="登录表单占位（错误态）">
-              <div class="field">
-                <label class="field__label" for="login-error-user">账号占位</label>
-                <div class="field__control">
-                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"></use></svg>
-                  <input class="input input--with-icon" id="login-error-user" name="login-error-user" type="text" autocomplete="off" placeholder="请输入账号占位" aria-invalid="true" aria-describedby="login-error-field-msg">
+          <div class="panel login__card login__card--error">
+            <aside class="login__aside" aria-label="产品标识与登录特性占位">
+              <div class="login__brand">
+                <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-orbit"></use></svg></span>
+                <div class="brand-text">
+                  <span class="brand-text__title">产品标题占位</span>
+                  <span class="brand-text__sub">LOGIN ERROR PLACEHOLDER</span>
                 </div>
               </div>
-              <div class="field">
-                <label class="field__label" for="login-error-pass">口令占位</label>
-                <div class="field__control">
-                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-                  <input class="input input--with-icon" id="login-error-pass" name="login-error-pass" type="password" autocomplete="off" placeholder="请输入口令占位" aria-invalid="true" aria-describedby="login-error-field-msg">
+              <div class="deco-orbit login__aside-orbit deco" aria-hidden="true">
+                <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+                <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+                <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon icon--sm"><use href="#i-shield"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-key"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon icon--sm"><use href="#i-alert"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg></span>
+              </div>
+              <p class="login__aside-lead">统一入口 · 专注体验（占位）</p>
+              <ul class="login__features" aria-label="登录特性占位">
+                <li class="login__feature"><span class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span><span class="login__feature-text"><span class="login__feature-title">安全访问</span><span class="login__feature-sub">身份占位</span></span></li>
+                <li class="login__feature"><span class="icon-badge icon-badge--accent" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span><span class="login__feature-text"><span class="login__feature-title">统一入口</span><span class="login__feature-sub">单点进入占位</span></span></li>
+                <li class="login__feature"><span class="icon-badge" aria-hidden="true"><svg class="icon"><use href="#i-monitor"></use></svg></span><span class="login__feature-text"><span class="login__feature-title">多端同步</span><span class="login__feature-sub">桌面 / Web 占位</span></span></li>
+              </ul>
+            </aside>
+            <div class="login__form-col">
+              <div class="login__head">
+                <h1 class="login__title">登录（占位）</h1>
+                <p class="login__text">演示错误提示位与字段错误态。</p>
+              </div>
+              <div class="login__alert" role="alert">
+                <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <span>示例错误提示：账号或口令无效（占位）。</span>
+              </div>
+              <div class="form" role="group" aria-label="登录表单占位（错误态）">
+                <div class="field">
+                  <label class="field__label" for="login-error-user">账号占位</label>
+                  <div class="field__control">
+                    <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                    <input class="input input--with-icon" id="login-error-user" name="login-error-user" type="text" autocomplete="off" placeholder="请输入账号占位" aria-invalid="true" aria-describedby="login-error-field-msg">
+                  </div>
                 </div>
-                <p class="field__error" id="login-error-field-msg"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg>字段错误提示占位</p>
-              </div>
-              <div class="login__row">
-                <label class="check"><input class="check__box" type="checkbox"> 记住选项（占位）</label>
-                <span class="field__hint">帮助链接占位</span>
-              </div>
-              <div class="login__actions">
-                <button type="button" class="btn btn--primary btn--large" data-action="toast" data-toast="重试登录（占位）">重试（占位）</button>
-                <button type="button" class="btn btn--ghost btn--large" data-action="toast" data-toast="返回操作（占位）">返回（占位）</button>
+                <div class="field">
+                  <label class="field__label" for="login-error-pass">口令占位</label>
+                  <div class="field__control">
+                    <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                    <input class="input input--with-icon" id="login-error-pass" name="login-error-pass" type="password" autocomplete="off" placeholder="请输入口令占位" aria-invalid="true" aria-describedby="login-error-field-msg">
+                  </div>
+                  <p class="field__error" id="login-error-field-msg"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg>字段错误提示占位</p>
+                </div>
+                <div class="login__row">
+                  <label class="check"><input class="check__box" type="checkbox"> 记住选项（占位）</label>
+                  <button type="button" class="btn btn--quiet btn--small" data-action="toast" data-toast="帮助操作（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-key"></use></svg>帮助占位</button>
+                </div>
+                <div class="login__actions">
+                  <button type="button" class="btn btn--primary btn--large" data-action="toast" data-toast="重试登录（占位）"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>重试（占位）</button>
+                  <button type="button" class="btn btn--ghost btn--large" data-action="toast" data-toast="返回操作（占位）"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>返回（占位）</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
         <footer class="login__foot">
-          <span>版本 0.0.0 · 版权信息占位</span>
+          <span class="login__foot-group"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield-lock"></use></svg>版本 0.0.0 · 版权信息占位</span>
           <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
         </footer>
       </div>
@@ -312,27 +474,27 @@
       </div>
     </section>
 
-    <!-- 目录（主帧） -->
-    <section class="frame mockup mockup--catalog" data-frame="catalog" data-state="catalog" data-variant="default" data-title="目录" hidden
-      data-source-style="原值采用令牌：v2_Js 玻璃 / 控件 / 标签 + 项目重写卡片"
-      data-source-layout="改造：Rehab 应用壳（顶栏 / 内容区 / 状态栏）+ 左索引 / 主区 / 右详情"
-      data-source-new="新建：条目卡片、选中态、紧凑主操作（窄屏）"
-      data-source-ref="v2_Js tokens.css·panel.css·control.css；Rehab shell.css·screens.css §主菜单 / 应用壳"
-      data-placeholder="分类、条目、数量与字段均为占位；无真实目录数据">
-      <div class="app">
+    <!-- 目录 / 主菜单（主帧，catalog） -->
+    <section class="frame mockup mockup--catalog" data-frame="catalog" data-state="catalog" data-variant="default" data-title="主菜单" hidden
+      data-source-style="改造：v2_Js 玻璃 / 控件 / 令牌 + Lucide 开源矢量图标（ISC）"
+      data-source-layout="改造：Rehab 主菜单伪三维卡片轮转 + 单窗口应用壳；代码、样式与文案按本项目重写"
+      data-source-new="新建：12 卡环形轮转、左侧索引轨、底部刻度与键盘 / 指针切换"
+      data-source-ref="Rehab docs/ui-mockups/app.html·app-v2.css·app-v2.js（只读借鉴结构与交互）；v2_Js tokens.css；Lucide 1.94.0"
+      data-placeholder="模块、数量与图标语义均为占位；不绑定真实目录数据或路由">
+      <div class="app app--menu">
         <header class="panel panel--topbar app__topbar">
           <div class="topbar__brand">
-            <button type="button" class="btn btn--icon btn--quiet btn--round topbar__drawer-btn" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-sidebar" aria-label="展开分类抽屉"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
-            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round topbar__drawer-btn" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-sidebar" aria-label="展开主菜单索引"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-orbit"></use></svg></span>
             <div class="brand-text">
-              <span class="brand-text__title">应用标题占位 · 目录</span>
-              <span class="brand-text__sub">CATALOG PLACEHOLDER</span>
+              <span class="brand-text__title">主菜单占位</span>
+              <span class="brand-text__sub">MAIN MENU PLACEHOLDER</span>
             </div>
           </div>
           <div class="topbar__actions">
             <label class="topbar__search" aria-label="搜索占位">
               <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-              <input class="input" type="search" id="catalog-search" placeholder="搜索占位">
+              <input class="input" type="search" id="catalog-search" placeholder="搜索模块占位">
             </label>
             <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
             <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
@@ -340,117 +502,328 @@
           </div>
         </header>
         <div class="app__body">
-          <aside class="panel panel--rail app__sidebar" id="catalog-sidebar" aria-label="目录分类占位">
+          <aside class="panel panel--rail app__sidebar menu__rail" id="catalog-sidebar" aria-label="主菜单索引占位">
             <div class="panel__head">
-              <span class="panel__title">目录分类占位</span>
+              <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"></use></svg>主菜单索引占位</span>
               <div class="hud-bar__actions">
-                <span class="panel__hint">[ 00 ]</span>
-                <button type="button" class="btn btn--icon btn--quiet btn--round sidebar__close" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-sidebar" aria-label="收起分类抽屉"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                <span class="panel__hint">12</span>
+                <button type="button" class="btn btn--icon btn--quiet btn--round sidebar__close" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-sidebar" aria-label="收起主菜单索引"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
               </div>
             </div>
-            <div class="tree">
-              <div class="tree__group">
-                <span class="tree__group-title">分组一 · 占位</span>
-                <button type="button" class="tree__item tree__item--active" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">01</span><span class="tree__label">分类名称占位 01</span><span class="tree__meta">06</span></button>
-                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">02</span><span class="tree__label">分类名称占位 02</span><span class="tree__meta">04</span></button>
-                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">03</span><span class="tree__label">分类名称占位 03</span><span class="tree__meta">03</span></button>
-              </div>
-              <div class="tree__group">
-                <span class="tree__group-title">分组二 · 占位</span>
-                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">04</span><span class="tree__label">分类名称占位 04</span><span class="tree__meta">02</span></button>
-                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">05</span><span class="tree__label">分类名称占位 05</span><span class="tree__meta">01</span></button>
+            <div class="menu-rail">
+              <div class="menu-rail__track" aria-hidden="true"><span class="menu-rail__fill" data-menu-rail-fill></span></div>
+              <div class="menu-rail__list" role="group" aria-label="主菜单索引">
+                <button type="button" class="menu-rail__item" data-deck-jump="0" aria-current="true">
+                  <span class="menu-rail__no">01</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-compass"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 01</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="1">
+                  <span class="menu-rail__no">02</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-gauge"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 02</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="2">
+                  <span class="menu-rail__no">03</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-radar"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 03</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="3">
+                  <span class="menu-rail__no">04</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-target"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 04</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="4">
+                  <span class="menu-rail__no">05</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-cuboid"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 05</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="5">
+                  <span class="menu-rail__no">06</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-cubes"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 06</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="6">
+                  <span class="menu-rail__no">07</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-workflow"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 07</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="7">
+                  <span class="menu-rail__no">08</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-blocks"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 08</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="8">
+                  <span class="menu-rail__no">09</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-presentation"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 09</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="9">
+                  <span class="menu-rail__no">10</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 10</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="10">
+                  <span class="menu-rail__no">11</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-scroll"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 11</span>
+                </button>
+                <button type="button" class="menu-rail__item" data-deck-jump="11">
+                  <span class="menu-rail__no">12</span>
+                  <span class="menu-rail__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
+                  <span class="menu-rail__name">模块名称占位 12</span>
+                </button>
               </div>
             </div>
-            <div class="panel__foot">
+            <div class="panel__foot menu__rail-foot">
               <div class="rail__progress">
-                <div class="rail__progress-meta"><span>进度占位</span><span>40%</span></div>
-                <div class="progress progress--thin"><div class="progress__fill" style="--progress-value: 40%"></div></div>
+                <div class="rail__progress-meta"><span>当前位置</span><span data-menu-position>01 / 12</span></div>
+                <div class="progress progress--thin"><div class="progress__fill" data-menu-progress style="--progress-value: 8.33%"></div></div>
               </div>
             </div>
           </aside>
-          <main class="panel app__main catalog__main">
-            <div class="catalog__head">
-              <div class="catalog__heading">
-                <h1 class="catalog__title">条目列表占位</h1>
-                <span class="catalog__sub">共 6 项 · 示例数据占位</span>
+          <main class="panel app__main menu__main">
+            <div class="menu__head">
+              <div class="menu__heading">
+                <p class="menu__eyebrow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>Phase 2 · Menu Deck</p>
+                <h1 class="menu__title">主菜单占位</h1>
               </div>
-              <div class="catalog__toolbar">
-                <div class="seg" role="group" aria-label="列表筛选占位">
-                  <button type="button" class="seg__item seg__item--active" aria-pressed="true">全部占位</button>
-                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">分类占位</button>
-                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">状态占位</button>
-                </div>
-                <button type="button" class="btn btn--primary btn--small catalog__compact-action" data-action="toast" data-toast="打开条目（占位）">打开条目（占位）</button>
+              <div class="menu__controls">
+                <button type="button" class="btn btn--icon btn--ghost btn--round" data-action="deck-prev" aria-label="上一张卡片"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                <span class="menu__counter" aria-live="polite"><span data-deck-current>01</span><span class="menu__counter-sep">/</span><span>12</span></span>
+                <button type="button" class="btn btn--icon btn--ghost btn--round" data-action="deck-next" aria-label="下一张卡片"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
               </div>
             </div>
-            <div class="catalog__grid">
-              <button type="button" class="catalog-card catalog-card--selected" data-action="toast" data-toast="条目卡片占位 01">
-                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
-                <span class="catalog-card__name">条目名称占位 01</span>
-                <span class="catalog-card__meta">编号 00-01 · 占位</span>
-                <span class="catalog-card__tags"><span class="tag">标签占位</span><span class="tag tag--muted">分类占位</span></span>
-                <span class="catalog-card__check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
+            <div class="deck" id="deck-viewport" data-deck-viewport>
+              <div class="deck__glow" aria-hidden="true"></div>
+              <div class="deck__floor" aria-hidden="true"></div>
+              <div class="deco-orbit deco-orbit--backdrop deck__orbit deco" aria-hidden="true">
+                <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+                <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+                <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon icon--sm"><use href="#i-compass"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-cube"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon icon--sm"><use href="#i-cubes"></use></svg></span>
+                <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
+              </div>
+              <div class="deck__stage" id="deck-stage" data-deck-stage>
+              <button type="button" class="deck-card is-active" data-deck-index="0" data-action="deck-open" data-toast="打开模块名称占位 01（占位）" aria-hidden="false">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">01</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-compass"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 01</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
               </button>
-              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 02">
-                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
-                <span class="catalog-card__name">条目名称占位 02</span>
-                <span class="catalog-card__meta">编号 00-02 · 占位</span>
-                <span class="catalog-card__tags"><span class="tag tag--muted">分类占位</span></span>
+              <button type="button" class="deck-card" data-deck-index="1" data-action="deck-open" data-toast="打开模块名称占位 02（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">02</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-gauge"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 02</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
               </button>
-              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 03">
-                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
-                <span class="catalog-card__name">条目名称占位 03</span>
-                <span class="catalog-card__meta">编号 00-03 · 占位</span>
-                <span class="catalog-card__tags"><span class="tag">标签占位</span></span>
+              <button type="button" class="deck-card" data-deck-index="2" data-action="deck-open" data-toast="打开模块名称占位 03（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">03</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-radar"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 03</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
               </button>
-              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 04">
-                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
-                <span class="catalog-card__name">条目名称占位 04</span>
-                <span class="catalog-card__meta">编号 00-04 · 占位</span>
-                <span class="catalog-card__tags"><span class="tag tag--muted">分类占位</span><span class="tag tag--muted">标签占位</span></span>
+              <button type="button" class="deck-card" data-deck-index="3" data-action="deck-open" data-toast="打开模块名称占位 04（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">04</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-target"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 04</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
               </button>
-              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 05">
-                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
-                <span class="catalog-card__name">条目名称占位 05</span>
-                <span class="catalog-card__meta">编号 00-05 · 占位</span>
-                <span class="catalog-card__tags"><span class="tag">标签占位</span></span>
+              <button type="button" class="deck-card" data-deck-index="4" data-action="deck-open" data-toast="打开模块名称占位 05（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">05</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-cuboid"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 05</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
               </button>
-              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 06">
-                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
-                <span class="catalog-card__name">条目名称占位 06</span>
-                <span class="catalog-card__meta">编号 00-06 · 占位</span>
-                <span class="catalog-card__tags"><span class="tag tag--muted">分类占位</span></span>
+              <button type="button" class="deck-card" data-deck-index="5" data-action="deck-open" data-toast="打开模块名称占位 06（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">06</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-cubes"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 06</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
               </button>
+              <button type="button" class="deck-card" data-deck-index="6" data-action="deck-open" data-toast="打开模块名称占位 07（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">07</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-workflow"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 07</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
+              </button>
+              <button type="button" class="deck-card" data-deck-index="7" data-action="deck-open" data-toast="打开模块名称占位 08（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">08</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-blocks"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 08</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
+              </button>
+              <button type="button" class="deck-card" data-deck-index="8" data-action="deck-open" data-toast="打开模块名称占位 09（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">09</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-presentation"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 09</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
+              </button>
+              <button type="button" class="deck-card" data-deck-index="9" data-action="deck-open" data-toast="打开模块名称占位 10（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">10</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-monitor"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 10</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
+              </button>
+              <button type="button" class="deck-card" data-deck-index="10" data-action="deck-open" data-toast="打开模块名称占位 11（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">11</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-scroll"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 11</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
+              </button>
+              <button type="button" class="deck-card" data-deck-index="11" data-action="deck-open" data-toast="打开模块名称占位 12（占位）" tabindex="-1" aria-hidden="true">
+                <span class="deck-card__inner">
+                  <span class="deck-card__top">
+                    <span class="deck-card__no" aria-hidden="true">12</span>
+                    <span class="deck-card__signature">
+                      <span class="deck-card__kind">模块占位</span>
+                      <span class="deck-card__glyph" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-sparkles"></use></svg></span>
+                    </span>
+                  </span>
+                  <span class="deck-card__body">
+                    <span class="deck-card__title">模块名称占位 12</span>
+                    <span class="deck-card__meta">3 单元 / 36 项目 · 占位</span>
+                    <span class="deck-card__enter">进入模块<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                  </span>
+                </span>
+              </button>
+              </div>
+              <div class="deck__ticks" aria-hidden="true">
+            <span class="deck__tick is-on" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+            <span class="deck__tick" data-deck-tick></span>
+              </div>
             </div>
+            <p class="menu__hint">
+              <span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-hand"></use></svg>拖拽 / 滚动</span>
+              <span><kbd class="menu__key">←</kbd><kbd class="menu__key">→</kbd> 切换</span>
+              <span class="menu__hint-opt"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mouse"></use></svg>点击侧卡聚焦</span>
+            </p>
           </main>
-          <aside class="panel panel--detail app__detail" aria-label="条目详情占位">
-            <div class="detail__head">
-              <div class="detail__section">
-                <h2 class="detail__title">条目详情占位 01</h2>
-                <span class="detail__sub">编号 00-01 · 详情占位</span>
-              </div>
-              <span class="tag">选中占位</span>
-            </div>
-            <p class="detail__text">详情说明文本占位：此处展示选中条目的说明、标签与字段，不读取真实数据。</p>
-            <div class="detail__tags"><span class="tag">标签占位</span><span class="tag tag--muted">分类占位</span><span class="tag tag--muted">状态占位</span></div>
-            <div class="detail__section">
-              <span class="detail__section-title">字段占位</span>
-              <div class="detail__list">
-                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
-                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
-                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
-              </div>
-            </div>
-            <div class="detail__note">占位说明：详情字段为视觉占位，不读取真实数据，也不代表真实目录结构。</div>
-            <div class="detail__actions">
-              <button type="button" class="btn btn--primary" data-action="toast" data-toast="打开条目（占位）">打开条目（占位）</button>
-              <button type="button" class="btn btn--ghost" data-action="toast" data-toast="次要操作（占位）">次要操作（占位）</button>
-            </div>
-          </aside>
         </div>
         <footer class="statusbar app__statusbar">
-          <div class="statusbar__group"><span class="statusbar__dot" aria-hidden="true"></span><span class="statusbar__item">版本 0.0.0 占位</span></div>
-          <div class="statusbar__group"><span class="statusbar__item statusbar__item--optional">数据源：静态占位</span><span class="statusbar__item">状态：示例占位</span></div>
+          <div class="statusbar__group"><span class="statusbar__dot" aria-hidden="true"></span><span class="statusbar__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-activity"></use></svg><span>版本 0.0.0 占位</span></span></div>
+          <div class="statusbar__group"><span class="statusbar__item statusbar__item--optional"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-database"></use></svg><span>数据源：静态占位</span></span><span class="statusbar__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cpu"></use></svg><span>状态：示例占位</span></span></div>
         </footer>
       </div>
       <div class="toast" role="status" aria-live="polite" hidden>
@@ -460,27 +833,26 @@
       </div>
     </section>
 
-    <!-- 目录 · 空态（建议子态） -->
-    <section class="frame mockup mockup--catalog" data-frame="catalog-empty" data-state="catalog" data-variant="empty" data-title="目录 · 空态" hidden
-      data-source-style="原值采用令牌：同目录主帧（玻璃 / 控件 / 标签）"
-      data-source-layout="改造：同目录应用壳；主区为空态占位块"
-      data-source-new="新建：空态图形占位与刷新按钮样式"
-      data-source-ref="v2_Js tokens.css·control.css；Rehab shell.css；方案 §3.5 目录空态"
+    <!-- 目录 / 主菜单 · 空态（建议子态，catalog-empty） -->
+    <section class="frame mockup mockup--catalog" data-frame="catalog-empty" data-state="catalog" data-variant="empty" data-title="主菜单 · 空态" hidden
+      data-source-style="改造：同主菜单应用壳 + Lucide 开源矢量图标（ISC）"
+      data-source-layout="改造：同主菜单应用壳；主区为空态轨道 + 图标占位"
+      data-source-new="新建：空态核心图标、轨道节点与刷新 / 筛选操作图标"
+      data-source-ref="v2_Js tokens.css·control.css；Rehab app 壳；Lucide 1.94.0"
       data-placeholder="空态文案与按钮均为占位；不读取真实空列表">
-      <div class="app">
+      <div class="app app--menu app--menu-empty">
         <header class="panel panel--topbar app__topbar">
           <div class="topbar__brand">
-            <button type="button" class="btn btn--icon btn--quiet btn--round topbar__drawer-btn" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-empty-sidebar" aria-label="展开分类抽屉"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
-            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></span>
+            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-orbit"></use></svg></span>
             <div class="brand-text">
-              <span class="brand-text__title">应用标题占位 · 目录</span>
-              <span class="brand-text__sub">CATALOG EMPTY PLACEHOLDER</span>
+              <span class="brand-text__title">主菜单占位</span>
+              <span class="brand-text__sub">MAIN MENU EMPTY PLACEHOLDER</span>
             </div>
           </div>
           <div class="topbar__actions">
             <label class="topbar__search" aria-label="搜索占位">
               <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-              <input class="input" type="search" id="catalog-empty-search" placeholder="搜索占位">
+              <input class="input" type="search" id="catalog-empty-search" placeholder="搜索模块占位">
             </label>
             <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
             <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
@@ -488,76 +860,33 @@
           </div>
         </header>
         <div class="app__body">
-          <aside class="panel panel--rail app__sidebar" id="catalog-empty-sidebar" aria-label="目录分类占位">
-            <div class="panel__head">
-              <span class="panel__title">目录分类占位</span>
-              <div class="hud-bar__actions">
-                <span class="panel__hint">[ 00 ]</span>
-                <button type="button" class="btn btn--icon btn--quiet btn--round sidebar__close" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-empty-sidebar" aria-label="收起分类抽屉"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
-              </div>
+          <main class="panel app__main menu-empty">
+            <div class="deco-orbit deco-orbit--backdrop menu-empty__orbit deco" aria-hidden="true">
+              <span class="deco-orbit__ring deco-orbit__ring--outer"></span>
+              <span class="deco-orbit__ring deco-orbit__ring--inner"></span>
+              <span class="deco-orbit__node deco-orbit__node--1"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg></span>
+              <span class="deco-orbit__node deco-orbit__node--2 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-search"></use></svg></span>
+              <span class="deco-orbit__node deco-orbit__node--3"><svg class="icon icon--sm"><use href="#i-cubes"></use></svg></span>
+              <span class="deco-orbit__node deco-orbit__node--4 deco-orbit__node--accent"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
             </div>
-            <div class="tree">
-              <div class="tree__group">
-                <span class="tree__group-title">分组一 · 占位</span>
-                <button type="button" class="tree__item tree__item--active" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">01</span><span class="tree__label">分类名称占位 01</span><span class="tree__meta">00</span></button>
-                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">02</span><span class="tree__label">分类名称占位 02</span><span class="tree__meta">00</span></button>
-                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">03</span><span class="tree__label">分类名称占位 03</span><span class="tree__meta">00</span></button>
-              </div>
+            <span class="menu-empty__core" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-cubes"></use></svg></span>
+            <p class="menu-empty__eyebrow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-radar"></use></svg>Empty Deck · Placeholder</p>
+            <h1 class="menu-empty__title">暂无可展示的模块（占位）</h1>
+            <p class="menu-empty__text">调整筛选或刷新后重试（占位）。</p>
+            <div class="menu-empty__actions">
+              <button type="button" class="btn btn--primary" data-action="toast" data-toast="刷新列表（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新列表（占位）</button>
+              <button type="button" class="btn btn--ghost" data-action="toast" data-toast="调整筛选（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>调整筛选（占位）</button>
             </div>
-            <div class="panel__foot">
-              <div class="rail__progress">
-                <div class="rail__progress-meta"><span>进度占位</span><span>0%</span></div>
-                <div class="progress progress--thin"><div class="progress__fill" style="--progress-value: 0%"></div></div>
-              </div>
-            </div>
-          </aside>
-          <main class="panel app__main catalog__main">
-            <div class="catalog__head">
-              <div class="catalog__heading">
-                <h1 class="catalog__title">条目列表占位</h1>
-                <span class="catalog__sub">共 0 项 · 空态示例占位</span>
-              </div>
-              <div class="catalog__toolbar">
-                <div class="seg" role="group" aria-label="列表筛选占位">
-                  <button type="button" class="seg__item seg__item--active" aria-pressed="true">全部占位</button>
-                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">分类占位</button>
-                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">状态占位</button>
-                </div>
-                <button type="button" class="btn btn--primary btn--small catalog__compact-action" data-action="toast" data-toast="刷新列表（占位）">刷新列表（占位）</button>
-              </div>
-            </div>
-            <div class="catalog-empty">
-              <svg class="catalog-empty__art" aria-hidden="true"><use href="#art-empty"></use></svg>
-              <h2 class="catalog-empty__title">暂无条目（占位）</h2>
-              <p class="catalog-empty__text">空态说明文本占位：此处展示空列表时的说明与主操作入口，不读取真实数据。</p>
-              <button type="button" class="btn btn--primary" data-action="toast" data-toast="刷新列表（占位）">刷新列表（占位）</button>
+            <div class="feature-row menu-empty__features" aria-label="空态提示占位">
+              <span class="feature-chip"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-layers"></use></svg>模块占位</span>
+              <span class="feature-chip feature-chip--accent"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-database"></use></svg>数据占位</span>
+              <span class="feature-chip"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>示例占位</span>
             </div>
           </main>
-          <aside class="panel panel--detail app__detail" aria-label="条目详情占位">
-            <div class="detail__head">
-              <div class="detail__section">
-                <h2 class="detail__title">未选择条目（占位）</h2>
-                <span class="detail__sub">详情占位 · 空态</span>
-              </div>
-              <span class="tag tag--muted">空态</span>
-            </div>
-            <p class="detail__text">详情说明文本占位：当前没有选中条目时的详情占位。</p>
-            <div class="detail__section">
-              <span class="detail__section-title">字段占位</span>
-              <div class="detail__list">
-                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">—</span></div>
-                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">—</span></div>
-              </div>
-            </div>
-            <div class="detail__actions">
-              <button type="button" class="btn btn--primary" disabled>打开条目（占位）</button>
-              <button type="button" class="btn btn--ghost" disabled>次要操作（占位）</button>
-            </div>
-          </aside>
         </div>
         <footer class="statusbar app__statusbar">
-          <div class="statusbar__group"><span class="statusbar__dot" aria-hidden="true"></span><span class="statusbar__item">版本 0.0.0 占位</span></div>
-          <div class="statusbar__group"><span class="statusbar__item statusbar__item--optional">数据源：静态占位</span><span class="statusbar__item">状态：空态示例</span></div>
+          <div class="statusbar__group"><span class="statusbar__dot" aria-hidden="true"></span><span class="statusbar__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-activity"></use></svg><span>版本 0.0.0 占位</span></span></div>
+          <div class="statusbar__group"><span class="statusbar__item statusbar__item--optional"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-database"></use></svg><span>数据源：静态占位</span></span><span class="statusbar__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cpu"></use></svg><span>状态：示例占位</span></span></div>
         </footer>
       </div>
       <div class="toast" role="status" aria-live="polite" hidden>
@@ -571,13 +900,22 @@
     <section class="frame mockup mockup--roam" data-frame="roam" data-state="roam" data-variant="default" data-title="漫游" hidden
       data-source-style="原值采用令牌：v2_Js 玻璃 / 工具胶囊 / 徽标 / 提示样式"
       data-source-layout="改造：Rehab .session HUD 锚点（顶栏 / 左列表 / 右信息 / 左下提示 / 底部提示 / 右下操作坞）"
-      data-source-new="新建：纯 CSS 视口占位、枚举占位与浮窗演示"
-      data-source-ref="v2_Js stage.css·panel.css·control.css；Rehab screens.css §实训会话 HUD"
-      data-placeholder="地点、说明、工具按钮均为占位；不实现相机 / 碰撞 / 场景加载">
-      <div class="stage-layer" aria-hidden="true">
-        <div class="stage-viewport">
-          <svg class="stage-art" aria-hidden="true"><use href="#art-roam"></use></svg>
-          <span class="stage-viewport__label">3D 视口占位 · 漫游场景待阶段 3 接入</span>
+      data-source-new="新建：#90 指定 start-dark/light 作 Unity 实例示意；Lucide 图标节点与标记装饰；浮窗演示"
+      data-source-ref="v2_Js stage.css·panel.css·control.css；Rehab screens.css §实训会话 HUD；recreate-grand-view-garden MIT 图；Lucide 1.94.0"
+      data-placeholder="地点、说明、按钮均为占位；指定图片为实例示意，不实现相机 / 碰撞 / 场景加载">
+      <div class="stage-layer stage-layer--instance" aria-hidden="true">
+        <img class="instance-photo instance-photo--dark" src="assets/images/start-dark.webp" alt="" width="2200" height="1238">
+        <img class="instance-photo instance-photo--light" src="assets/images/start-light.webp" alt="" width="2200" height="1238">
+          <div class="instance-frame deco" aria-hidden="true">
+            <span class="instance-frame__corner instance-frame__corner--tl"></span>
+            <span class="instance-frame__corner instance-frame__corner--tr"></span>
+            <span class="instance-frame__corner instance-frame__corner--bl"></span>
+            <span class="instance-frame__corner instance-frame__corner--br"></span>
+          </div>
+        <div class="stage-markers deco" aria-hidden="true">
+          <span class="stage-marker stage-marker--a"><svg class="icon"><use href="#i-map-pin"></use></svg></span>
+          <span class="stage-marker stage-marker--b stage-marker--accent"><svg class="icon"><use href="#i-camera"></use></svg></span>
+          <span class="stage-marker stage-marker--c"><svg class="icon"><use href="#i-flag"></use></svg></span>
         </div>
       </div>
       <div class="hud">
@@ -587,7 +925,7 @@
             <span class="divider" aria-hidden="true"></span>
             <div class="hud-bar__titles">
               <span class="hud-bar__title">场景标题占位</span>
-              <span class="hud-bar__sub">漫游 · 位置标题占位</span>
+              <span class="hud-bar__sub">Unity 实例 · 漫游占位</span>
             </div>
           </div>
           <div class="panel panel--hud-bar hud__bar--right">
@@ -604,10 +942,10 @@
           <button type="button" class="tools__btn" data-action="toast" data-toast="聚焦视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-focus"></use></svg>聚焦占位</button>
           <button type="button" class="tools__btn is-active" data-action="toast" data-toast="全屏切换（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-fullscreen"></use></svg>全屏占位</button>
         </div>
-        <span class="stage-badge">漫游 · 占位徽标</span>
+        <span class="stage-badge"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cube"></use></svg>Unity WebGL · 示意</span>
         <aside class="panel panel--rail hud__rail" aria-label="位置列表占位">
           <div class="panel__head">
-            <span class="panel__title">位置列表占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-map-pin"></use></svg>位置列表占位</span>
             <span class="panel__hint">[ 04 ]</span>
           </div>
           <div class="tree">
@@ -628,26 +966,26 @@
         </aside>
         <aside class="panel panel--readout hud__readout" aria-label="信息面板占位">
           <div class="panel__head">
-            <span class="panel__title">信息面板占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>信息面板占位</span>
             <span class="panel__hint">INFO</span>
           </div>
           <div class="detail__list">
-            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
-            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
-            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
+            <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value">值占位 01</span></div>
+            <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value">值占位 02</span></div>
+            <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
           </div>
-          <p class="detail__text">说明文本占位：右侧展示当前点位或展品的占位信息，不绑定真实内容。</p>
+          <p class="detail__text">当前点位的说明占位。</p>
         </aside>
         <aside class="panel panel--tips hud__tips" id="roam-info-panel" aria-label="提示面板占位">
           <div class="tips__head">
-            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lightbulb"></use></svg>提示类型占位</span>
             <span class="tag tag--muted">01 / 04</span>
           </div>
           <h2 class="tips__title">提示标题占位</h2>
-          <p class="tips__text">提示说明文本占位：此处展示漫游界面的操作提示或说明，不绑定业务内容。</p>
-          <div class="tips__actions"><button type="button" class="btn btn--ghost btn--small" data-action="toast" data-toast="提示操作（占位）">操作占位</button></div>
+          <p class="tips__text">拖拽视角或点击点位查看信息（占位）。</p>
+          <div class="tips__actions"><button type="button" class="btn btn--ghost btn--small" data-action="toast" data-toast="提示操作（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>操作占位</button></div>
         </aside>
-        <p class="stage-hint">操作提示占位：拖拽旋转视角 · 点击点位查看信息（占位）</p>
+        <p class="stage-hint"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mouse"></use></svg>拖拽旋转 · 点击点位查看信息（占位）</p>
         <div class="dock" role="group" aria-label="操作坞占位">
           <button type="button" class="dock__btn" data-action="toast" data-toast="概览操作（占位）" aria-label="概览占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
           <button type="button" class="dock__btn" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
@@ -681,13 +1019,22 @@
     <section class="frame mockup mockup--task" data-frame="task" data-state="task" data-variant="running" data-task-state="running" data-title="任务" hidden
       data-source-style="原值采用令牌：v2_Js 玻璃 / 控件 / 标签 / 进度条"
       data-source-layout="改造：Rehab 实训会话 HUD（步骤轨 / 提示 / 读数 / 字幕条 / 操作坞）"
-      data-source-new="新建：步骤与读数占位文案（不绑定判定 / 条件 / 跳转）"
-      data-source-ref="v2_Js tokens.css·panel.css·control.css；Rehab screens.css §实训会话"
+      data-source-new="新建：#90 指定 start-dark/light 作 Unity 实例示意；Lucide 图标与靶标装饰；占位步骤 / 读数"
+      data-source-ref="v2_Js tokens.css·panel.css·control.css；Rehab screens.css §实训会话；recreate-grand-view-garden MIT 图；Lucide 1.94.0"
       data-placeholder="步骤名、计时、读数与字幕均为占位；不实现步骤逻辑或计分">
-      <div class="stage-layer" aria-hidden="true">
-        <div class="stage-viewport">
-          <svg class="stage-art" aria-hidden="true"><use href="#art-task"></use></svg>
-          <span class="stage-viewport__label">3D 视口占位 · 任务步骤待阶段 5 接入</span>
+      <div class="stage-layer stage-layer--instance" aria-hidden="true">
+        <img class="instance-photo instance-photo--dark" src="assets/images/start-dark.webp" alt="" width="2200" height="1238">
+        <img class="instance-photo instance-photo--light" src="assets/images/start-light.webp" alt="" width="2200" height="1238">
+          <div class="instance-frame deco" aria-hidden="true">
+            <span class="instance-frame__corner instance-frame__corner--tl"></span>
+            <span class="instance-frame__corner instance-frame__corner--tr"></span>
+            <span class="instance-frame__corner instance-frame__corner--bl"></span>
+            <span class="instance-frame__corner instance-frame__corner--br"></span>
+          </div>
+        <div class="stage-markers deco" aria-hidden="true">
+          <span class="stage-marker stage-marker--center"><svg class="icon"><use href="#i-target"></use></svg></span>
+          <span class="stage-marker stage-marker--a"><svg class="icon"><use href="#i-hand"></use></svg></span>
+          <span class="stage-marker stage-marker--c stage-marker--accent"><svg class="icon"><use href="#i-focus"></use></svg></span>
         </div>
       </div>
       <div class="hud">
@@ -697,12 +1044,12 @@
             <span class="divider" aria-hidden="true"></span>
             <div class="hud-bar__titles">
               <span class="hud-bar__title">任务标题占位</span>
-              <span class="hud-bar__sub">步骤 1 / 3 占位 · 示例步骤</span>
+              <span class="hud-bar__sub">Unity 实例 · 步骤 1 / 3 占位</span>
             </div>
           </div>
           <div class="panel panel--hud-bar hud__bar--right">
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="暂停操作（占位）" aria-label="暂停占位"><svg class="icon icon--thick" aria-hidden="true"><use href="#i-pause"></use></svg></button>
-            <span class="hud-bar__timer hud-action--secondary">00:00 占位</span>
+            <span class="hud-bar__timer hud-action--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>00:00 占位</span>
             <span class="divider hud-action--secondary" aria-hidden="true"></span>
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="内容列表（占位）" aria-label="内容列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="知识提示（占位）" aria-label="知识提示占位"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></button>
@@ -717,10 +1064,10 @@
           <button type="button" class="tools__btn" data-action="toast" data-toast="聚焦视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-focus"></use></svg>聚焦占位</button>
           <button type="button" class="tools__btn" data-action="toast" data-toast="全屏切换（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-fullscreen"></use></svg>全屏占位</button>
         </div>
-        <span class="stage-badge">任务 · 占位徽标</span>
+        <span class="stage-badge"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cube"></use></svg>Unity WebGL · 示意</span>
         <aside class="panel panel--rail hud__rail" aria-label="步骤轨占位">
           <div class="panel__head">
-            <span class="panel__title">步骤轨占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clipboard"></use></svg>步骤轨占位</span>
             <div class="hud-bar__actions">
               <span class="panel__hint">1 / 3</span>
               <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="收起步骤轨（占位）" aria-label="收起步骤轨占位"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
@@ -747,31 +1094,31 @@
         </aside>
         <aside class="panel panel--readout hud__readout" aria-label="读数面板占位">
           <div class="panel__head">
-            <span class="panel__title">读数面板占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-gauge"></use></svg>读数面板占位</span>
             <span class="panel__hint">READOUT</span>
           </div>
-          <svg class="readout__arc" viewBox="0 0 200 86" aria-hidden="true"><path d="M14 78a86 86 0 0 1 172 0"/></svg>
+          <div class="readout__wave" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-activity"></use></svg><span class="readout__wave-line"></span></div>
           <div class="task__readout">
             <div class="readout__value-row"><span class="readout__number">00.0</span><span class="readout__unit">单位占位</span></div>
             <div class="readout__range">量程 0 – 100 · 示例占位</div>
           </div>
           <div class="readout__legend"><span class="readout__swatch" aria-hidden="true"></span><span>图例占位</span><span class="readout__swatch readout__swatch--muted" aria-hidden="true"></span><span>参考占位</span></div>
           <div class="detail__list">
-            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
-            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
+            <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value">值占位 01</span></div>
+            <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value">值占位 02</span></div>
           </div>
         </aside>
         <aside class="panel panel--tips hud__tips" id="task-info-panel" aria-label="提示面板占位">
           <div class="tips__head">
-            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lightbulb"></use></svg>提示类型占位</span>
             <span class="tag tag--muted">步骤 2 / 3</span>
           </div>
           <h2 class="tips__title">提示标题占位</h2>
-          <p class="tips__text">提示正文占位文本：此处展示当前步骤的说明或提示，不绑定步骤判定与跳转语义。</p>
-          <div class="tips__answer"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg><span>示例答案占位：说明文本占位（不构成真实答案）。</span></div>
-          <div class="tips__actions"><button type="button" class="btn btn--ghost btn--small" data-action="toast" data-toast="查看提示（占位）">查看提示（占位）</button></div>
+          <p class="tips__text">按提示完成当前步骤（占位）。</p>
+          <div class="tips__answer"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg><span>示例提示：说明占位（非真实答案）。</span></div>
+          <div class="tips__actions"><button type="button" class="btn btn--ghost btn--small" data-action="toast" data-toast="查看提示（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lightbulb"></use></svg>查看提示（占位）</button></div>
         </aside>
-        <p class="caption"><span class="caption__text">字幕 / 旁白占位文本：此处显示当前步骤的旁白或说明（占位）。</span></p>
+        <p class="caption"><span class="caption__text">字幕 / 旁白占位。</span></p>
         <div class="dock" role="group" aria-label="操作坞占位">
           <button type="button" class="dock__btn" data-action="toast" data-toast="步骤列表（占位）" aria-label="步骤列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
           <button type="button" class="dock__btn" data-action="toast" data-toast="提示操作（占位）" aria-label="提示占位"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></button>
@@ -808,10 +1155,19 @@
       data-source-new="新建：占位状态文案与继续 / 退出按钮"
       data-source-ref="Rehab screens.css §会话状态；v2_Js panel.css·control.css"
       data-placeholder="暂停文案与计时均为占位；不绑定暂停逻辑或数据">
-      <div class="stage-layer" aria-hidden="true">
-        <div class="stage-viewport">
-          <svg class="stage-art" aria-hidden="true"><use href="#art-task"></use></svg>
-          <span class="stage-viewport__label">3D 视口占位 · 任务步骤待阶段 5 接入</span>
+      <div class="stage-layer stage-layer--instance" aria-hidden="true">
+        <img class="instance-photo instance-photo--dark" src="assets/images/start-dark.webp" alt="" width="2200" height="1238">
+        <img class="instance-photo instance-photo--light" src="assets/images/start-light.webp" alt="" width="2200" height="1238">
+          <div class="instance-frame deco" aria-hidden="true">
+            <span class="instance-frame__corner instance-frame__corner--tl"></span>
+            <span class="instance-frame__corner instance-frame__corner--tr"></span>
+            <span class="instance-frame__corner instance-frame__corner--bl"></span>
+            <span class="instance-frame__corner instance-frame__corner--br"></span>
+          </div>
+        <div class="stage-markers deco" aria-hidden="true">
+          <span class="stage-marker stage-marker--center"><svg class="icon"><use href="#i-target"></use></svg></span>
+          <span class="stage-marker stage-marker--a"><svg class="icon"><use href="#i-hand"></use></svg></span>
+          <span class="stage-marker stage-marker--c stage-marker--accent"><svg class="icon"><use href="#i-focus"></use></svg></span>
         </div>
       </div>
       <div class="hud" inert>
@@ -821,12 +1177,12 @@
             <span class="divider" aria-hidden="true"></span>
             <div class="hud-bar__titles">
               <span class="hud-bar__title">任务标题占位</span>
-              <span class="hud-bar__sub">步骤 1 / 3 占位 · 已暂停示例</span>
+              <span class="hud-bar__sub">Unity 实例 · 暂停示例</span>
             </div>
           </div>
           <div class="panel panel--hud-bar hud__bar--right">
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="恢复操作（占位）" aria-label="恢复占位"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
-            <span class="hud-bar__timer hud-action--secondary">00:00 占位</span>
+            <span class="hud-bar__timer hud-action--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>00:00 占位</span>
             <span class="divider hud-action--secondary" aria-hidden="true"></span>
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
@@ -834,7 +1190,7 @@
         </div>
         <aside class="panel panel--rail hud__rail" aria-label="步骤轨占位">
           <div class="panel__head">
-            <span class="panel__title">步骤轨占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clipboard"></use></svg>步骤轨占位</span>
             <span class="panel__hint">1 / 3</span>
           </div>
           <div class="steps">
@@ -854,7 +1210,7 @@
         </aside>
         <aside class="panel panel--readout hud__readout" aria-label="读数面板占位">
           <div class="panel__head">
-            <span class="panel__title">读数面板占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-gauge"></use></svg>读数面板占位</span>
             <span class="panel__hint">PAUSED</span>
           </div>
           <div class="task__readout">
@@ -865,13 +1221,13 @@
         </aside>
         <aside class="panel panel--tips hud__tips" id="task-paused-info-panel" aria-label="提示面板占位">
           <div class="tips__head">
-            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lightbulb"></use></svg>提示类型占位</span>
             <span class="tag tag--muted">步骤 2 / 3</span>
           </div>
           <h2 class="tips__title">提示标题占位</h2>
-          <p class="tips__text">提示正文占位文本：暂停状态下仍保留的提示面板占位。</p>
+          <p class="tips__text">暂停中 · 提示面板占位。</p>
         </aside>
-        <p class="caption"><span class="caption__text">字幕 / 旁白占位文本：暂停状态下保留的底部字幕占位。</span></p>
+        <p class="caption"><span class="caption__text">字幕 / 旁白占位（暂停）。</span></p>
         <div class="dock" role="group" aria-label="操作坞占位">
           <button type="button" class="dock__btn" data-action="toast" data-toast="步骤列表（占位）" aria-label="步骤列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
           <button type="button" class="dock__btn" data-action="toast" data-toast="设置操作（占位）" aria-label="设置占位"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></button>
@@ -887,11 +1243,11 @@
         <div class="panel state-card" role="dialog" aria-modal="true" aria-labelledby="task-paused-title">
           <span class="state-card__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-pause"></use></svg></span>
           <h2 class="state-card__title" id="task-paused-title">任务已暂停（占位）</h2>
-          <p class="state-card__text">说明文本占位：恢复后将继续当前步骤；此处只演示暂停状态的遮罩、状态卡与按钮布局。</p>
+          <p class="state-card__text">恢复后将回到当前步骤（占位）。</p>
           <span class="state-card__meta">PAUSED · PLACEHOLDER</span>
           <div class="state-card__actions">
-            <button type="button" class="btn btn--primary" data-action="toast" data-toast="继续任务（占位）">继续（占位）</button>
-            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="退出任务（占位）">退出（占位）</button>
+            <button type="button" class="btn btn--primary" data-action="toast" data-toast="继续任务（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>继续（占位）</button>
+            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="退出任务（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg>退出（占位）</button>
           </div>
         </div>
       </div>
@@ -909,10 +1265,19 @@
       data-source-new="新建：占位完成文案与查看结果 / 返回按钮"
       data-source-ref="Rehab screens.css §会话状态；v2_Js panel.css·control.css"
       data-placeholder="完成文案与结果为占位；不绑定计分或判定逻辑">
-      <div class="stage-layer" aria-hidden="true">
-        <div class="stage-viewport">
-          <svg class="stage-art" aria-hidden="true"><use href="#art-task"></use></svg>
-          <span class="stage-viewport__label">3D 视口占位 · 任务步骤待阶段 5 接入</span>
+      <div class="stage-layer stage-layer--instance" aria-hidden="true">
+        <img class="instance-photo instance-photo--dark" src="assets/images/start-dark.webp" alt="" width="2200" height="1238">
+        <img class="instance-photo instance-photo--light" src="assets/images/start-light.webp" alt="" width="2200" height="1238">
+          <div class="instance-frame deco" aria-hidden="true">
+            <span class="instance-frame__corner instance-frame__corner--tl"></span>
+            <span class="instance-frame__corner instance-frame__corner--tr"></span>
+            <span class="instance-frame__corner instance-frame__corner--bl"></span>
+            <span class="instance-frame__corner instance-frame__corner--br"></span>
+          </div>
+        <div class="stage-markers deco" aria-hidden="true">
+          <span class="stage-marker stage-marker--center"><svg class="icon"><use href="#i-target"></use></svg></span>
+          <span class="stage-marker stage-marker--a"><svg class="icon"><use href="#i-hand"></use></svg></span>
+          <span class="stage-marker stage-marker--c stage-marker--accent"><svg class="icon"><use href="#i-focus"></use></svg></span>
         </div>
       </div>
       <div class="hud" inert>
@@ -922,18 +1287,18 @@
             <span class="divider" aria-hidden="true"></span>
             <div class="hud-bar__titles">
               <span class="hud-bar__title">任务标题占位</span>
-              <span class="hud-bar__sub">步骤 3 / 3 占位 · 已完成示例</span>
+              <span class="hud-bar__sub">Unity 实例 · 完成示例</span>
             </div>
           </div>
           <div class="panel panel--hud-bar hud__bar--right">
-            <span class="hud-bar__timer hud-action--secondary">00:00 占位</span>
+            <span class="hud-bar__timer hud-action--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>00:00 占位</span>
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
             <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
           </div>
         </div>
         <aside class="panel panel--rail hud__rail" aria-label="步骤轨占位">
           <div class="panel__head">
-            <span class="panel__title">步骤轨占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clipboard"></use></svg>步骤轨占位</span>
             <span class="panel__hint">3 / 3</span>
           </div>
           <div class="steps">
@@ -953,7 +1318,7 @@
         </aside>
         <aside class="panel panel--readout hud__readout" aria-label="读数面板占位">
           <div class="panel__head">
-            <span class="panel__title">读数面板占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-gauge"></use></svg>读数面板占位</span>
             <span class="panel__hint">DONE</span>
           </div>
           <div class="task__readout">
@@ -964,13 +1329,13 @@
         </aside>
         <aside class="panel panel--tips hud__tips" id="task-done-info-panel" aria-label="提示面板占位">
           <div class="tips__head">
-            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lightbulb"></use></svg>提示类型占位</span>
             <span class="tag tag--muted">步骤 3 / 3</span>
           </div>
           <h2 class="tips__title">提示标题占位</h2>
-          <p class="tips__text">提示正文占位文本：完成状态下保留的提示面板占位。</p>
+          <p class="tips__text">已完成 · 提示面板占位。</p>
         </aside>
-        <p class="caption"><span class="caption__text">字幕 / 旁白占位文本：完成状态下保留的底部字幕占位。</span></p>
+        <p class="caption"><span class="caption__text">字幕 / 旁白占位（完成）。</span></p>
         <div class="dock" role="group" aria-label="操作坞占位">
           <button type="button" class="dock__btn" data-action="toast" data-toast="步骤列表（占位）" aria-label="步骤列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
           <span class="dock__divider" aria-hidden="true"></span>
@@ -985,11 +1350,11 @@
         <div class="panel state-card" role="dialog" aria-modal="true" aria-labelledby="task-done-title">
           <span class="state-card__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-check"></use></svg></span>
           <h2 class="state-card__title" id="task-done-title">任务完成（占位）</h2>
-          <p class="state-card__text">说明文本占位：当前任务流程已结束，可查看结果或返回目录；此处只演示完成状态的遮罩、状态卡与按钮布局。</p>
+          <p class="state-card__text">流程已结束，可查看结果或返回主菜单（占位）。</p>
           <span class="state-card__meta">COMPLETED · PLACEHOLDER</span>
           <div class="state-card__actions">
-            <button type="button" class="btn btn--primary" data-action="toast" data-toast="查看结果（占位）">查看结果（占位）</button>
-            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="返回目录（占位）">返回目录（占位）</button>
+            <button type="button" class="btn btn--primary" data-action="toast" data-toast="查看结果（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clipboard"></use></svg>查看结果（占位）</button>
+            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="返回目录（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-home"></use></svg>返回目录（占位）</button>
           </div>
         </div>
       </div>
@@ -1004,13 +1369,22 @@
     <section class="frame mockup mockup--display" data-frame="display" data-state="display" data-variant="default" data-title="展示" hidden
       data-source-style="原值采用令牌：v2_Js 工具胶囊 / 徽标 / 详情字段 / 玻璃面板"
       data-source-layout="改造：Rehab 舞台 + 单侧详情面板；工具胶囊 / 底部提示位置沿用本方案 HUD 锚点"
-      data-source-new="新建：纯 CSS 视口占位与模型信息面板占位（画中画 / 全屏形态待阶段 3）"
-      data-source-ref="v2_Js stage.css·panel.css·detail.css；Rehab screens.css §实训会话 HUD；方案 §3.5 展示行"
-      data-placeholder="模型、字段、按钮均为占位；不引入 three.js / GLB / 贴图">
-      <div class="stage-layer" aria-hidden="true">
-        <div class="stage-viewport">
-          <svg class="stage-art" aria-hidden="true"><use href="#art-display"></use></svg>
-          <span class="stage-viewport__label">展示视口占位 · 画中画 / 全屏形态待阶段 3 定</span>
+      data-source-new="新建：#90 指定 start-dark/light 作 Three.js 实例示意；Lucide 图标节点与显示信息占位"
+      data-source-ref="v2_Js stage.css·panel.css·detail.css；Rehab screens.css §实训会话 HUD；方案 §3.5 展示行；recreate-grand-view-garden MIT 图；Lucide 1.94.0"
+      data-placeholder="模型、字段、按钮均为占位；指定图片为 Three.js 实例示意，不引入 three.js / GLB / 贴图">
+      <div class="stage-layer stage-layer--instance" aria-hidden="true">
+        <img class="instance-photo instance-photo--dark" src="assets/images/start-dark.webp" alt="" width="2200" height="1238">
+        <img class="instance-photo instance-photo--light" src="assets/images/start-light.webp" alt="" width="2200" height="1238">
+          <div class="instance-frame deco" aria-hidden="true">
+            <span class="instance-frame__corner instance-frame__corner--tl"></span>
+            <span class="instance-frame__corner instance-frame__corner--tr"></span>
+            <span class="instance-frame__corner instance-frame__corner--bl"></span>
+            <span class="instance-frame__corner instance-frame__corner--br"></span>
+          </div>
+        <div class="stage-markers deco" aria-hidden="true">
+          <span class="stage-marker stage-marker--center"><svg class="icon"><use href="#i-cuboid"></use></svg></span>
+          <span class="stage-marker stage-marker--a"><svg class="icon"><use href="#i-rotate"></use></svg></span>
+          <span class="stage-marker stage-marker--c stage-marker--accent"><svg class="icon"><use href="#i-layers"></use></svg></span>
         </div>
       </div>
       <div class="hud">
@@ -1020,7 +1394,7 @@
             <span class="divider" aria-hidden="true"></span>
             <div class="hud-bar__titles">
               <span class="hud-bar__title">展示标题占位</span>
-              <span class="hud-bar__sub">展示 · 模型视口占位</span>
+              <span class="hud-bar__sub">Three.js 实例 · 展示占位</span>
             </div>
           </div>
           <div class="panel panel--hud-bar hud__bar--right">
@@ -1036,10 +1410,10 @@
           <button type="button" class="tools__btn is-active" data-action="toast" data-toast="聚焦视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-focus"></use></svg>聚焦占位</button>
           <button type="button" class="tools__btn" data-action="toast" data-toast="全屏切换（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-fullscreen"></use></svg>全屏占位</button>
         </div>
-        <span class="stage-badge">展示 · 占位徽标</span>
+        <span class="stage-badge"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-component"></use></svg>Three.js · 示意</span>
         <aside class="panel panel--detail hud__detail" id="display-info-panel" aria-label="模型信息占位">
           <div class="panel__head">
-            <span class="panel__title">模型信息占位</span>
+            <span class="panel__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cuboid"></use></svg>模型信息占位</span>
             <span class="tag">占位</span>
           </div>
           <div class="detail__head">
@@ -1048,23 +1422,23 @@
               <span class="detail__sub">编号 00-00 · 展示占位</span>
             </div>
           </div>
-          <p class="detail__text">说明文本占位：此处展示模型说明与元信息字段，不加载模型、贴图或真实数据。</p>
+          <p class="detail__text">模型说明与元信息占位。</p>
           <div class="detail__tags"><span class="tag">标签占位</span><span class="tag tag--muted">分类占位</span></div>
           <div class="detail__section">
-            <span class="detail__section-title">元信息字段占位</span>
+            <span class="detail__section-title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>元信息字段占位</span>
             <div class="detail__list">
-              <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
-              <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
-              <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
+              <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value">值占位 01</span></div>
+              <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value">值占位 02</span></div>
+              <div class="detail__row"><span class="detail__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-dot"></use></svg>字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
             </div>
           </div>
-          <div class="detail__note">占位说明：展示模块布局与三维展示行为属阶段 3；本样张只给占位视口与控件位置。</div>
+          <div class="detail__note">占位说明：展示布局与三维行为属阶段 3；此处仅示意。</div>
           <div class="detail__actions">
-            <button type="button" class="btn btn--primary" data-action="toast" data-toast="播放演示（占位）">播放演示（占位）</button>
-            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="重置视角（占位）">重置视角（占位）</button>
+            <button type="button" class="btn btn--primary" data-action="toast" data-toast="播放演示（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>播放演示（占位）</button>
+            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="重置视角（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-reset"></use></svg>重置视角（占位）</button>
           </div>
         </aside>
-        <p class="stage-hint">操作提示占位：拖拽旋转 / 滚轮缩放 / 双击聚焦（占位）</p>
+        <p class="stage-hint"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mouse"></use></svg>拖拽旋转 · 滚轮缩放 · 双击聚焦（占位）</p>
         <div class="dock" role="group" aria-label="操作坞占位">
           <button type="button" class="dock__btn" data-action="toast" data-toast="重置操作（占位）" aria-label="重置占位"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></button>
           <button type="button" class="dock__btn" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>

@@ -21,9 +21,20 @@
 }
 
 .statusbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.statusbar__item > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.statusbar__item .icon {
+  color: var(--c-brand);
 }
 
 .statusbar__dot {

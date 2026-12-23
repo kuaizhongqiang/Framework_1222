@@ -11,6 +11,17 @@
   var params = new URLSearchParams(window.location.search);
   var floatOpeners = new WeakMap();
   var drawerOpeners = new WeakMap();
+  var deckViewport = document.querySelector('[data-deck-viewport]');
+  var deckStage = document.querySelector('[data-deck-stage]');
+  var deckCards = deckStage ? Array.prototype.slice.call(deckStage.querySelectorAll('.deck-card')) : [];
+  var deckTicks = deckViewport ? Array.prototype.slice.call(deckViewport.querySelectorAll('[data-deck-tick]')) : [];
+  var deckRailItems = Array.prototype.slice.call(document.querySelectorAll('[data-deck-jump]'));
+  var deckRailFill = document.querySelector('[data-menu-rail-fill]');
+  var deckPosition = document.querySelector('[data-menu-position]');
+  var deckCurrentLabel = document.querySelector('[data-deck-current]');
+  var deckProgress = document.querySelector('[data-menu-progress]');
+  var deckCurrent = 0;
+  var suppressDeckClickUntil = 0;
 
   function isValidTheme(value) {
     return value === 'light' || value === 'dark';
@@ -159,6 +170,87 @@
     }
   }
 
+  /* 主菜单伪三维卡组（#90）：只计算每张卡相对当前的位移与层级，由 CSS / 行内 transform 完成透视。 */
+  function deckWrap(distance) {
+    var total = deckCards.length;
+    if (distance > total / 2) return distance - total;
+    if (distance < -total / 2) return distance + total;
+    return distance;
+  }
+
+  function deckConfig(distance) {
+    var abs = Math.abs(distance);
+    if (abs === 0) return { x: 0, z: 0, ry: 0, scale: 1 };
+    if (abs === 1) return { x: distance > 0 ? 72 : -72, z: -110, ry: distance > 0 ? -30 : 30, scale: 0.84 };
+    if (abs === 2) return { x: distance > 0 ? 126 : -126, z: -240, ry: distance > 0 ? -38 : 38, scale: 0.72 };
+    return { x: distance > 0 ? 168 : -168, z: -360, ry: 0, scale: 0.68 };
+  }
+
+  function padDeckNumber(value) {
+    return value < 10 ? '0' + value : String(value);
+  }
+
+  function layoutDeck() {
+    if (!deckCards.length) {
+      return;
+    }
+    var total = deckCards.length;
+    for (var i = 0; i < total; i += 1) {
+      var card = deckCards[i];
+      var distance = deckWrap(i - deckCurrent);
+      var config = deckConfig(distance);
+      var abs = Math.abs(distance);
+      card.style.transform = 'translate(-50%, -50%) translateX(' + config.x + '%) translateZ(' + config.z + 'px) rotateY(' + config.ry + 'deg) scale(' + config.scale + ')';
+      card.style.zIndex = String(40 - abs * 10);
+      card.classList.toggle('is-active', distance === 0);
+      card.classList.toggle('is-near', abs === 1);
+      card.classList.toggle('is-far', abs === 2);
+      card.setAttribute('aria-hidden', abs > 2 ? 'true' : 'false');
+      card.tabIndex = distance === 0 ? 0 : -1;
+    }
+    for (var t = 0; t < deckTicks.length; t += 1) {
+      deckTicks[t].classList.toggle('is-on', t === deckCurrent);
+    }
+    for (var r = 0; r < deckRailItems.length; r += 1) {
+      var isCurrent = r === deckCurrent;
+      deckRailItems[r].classList.toggle('is-active', isCurrent);
+      if (isCurrent) {
+        deckRailItems[r].setAttribute('aria-current', 'true');
+      } else {
+        deckRailItems[r].removeAttribute('aria-current');
+      }
+    }
+    var progress = (((deckCurrent + 0.5) / total) * 100).toFixed(2) + '%';
+    if (deckRailFill) {
+      deckRailFill.style.height = progress;
+    }
+    if (deckProgress) {
+      deckProgress.style.setProperty('--progress-value', (((deckCurrent + 1) / total) * 100).toFixed(2) + '%');
+    }
+    if (deckPosition) {
+      deckPosition.textContent = padDeckNumber(deckCurrent + 1) + ' / ' + total;
+    }
+    if (deckCurrentLabel) {
+      deckCurrentLabel.textContent = padDeckNumber(deckCurrent + 1);
+    }
+  }
+
+  function moveDeck(delta) {
+    if (!deckCards.length) {
+      return;
+    }
+    deckCurrent = (deckCurrent + delta + deckCards.length) % deckCards.length;
+    layoutDeck();
+  }
+
+  function jumpDeck(index) {
+    if (!deckCards.length || index < 0 || index >= deckCards.length) {
+      return;
+    }
+    deckCurrent = index;
+    layoutDeck();
+  }
+
   function showToast(trigger) {
     var frame = trigger.closest('.mockup');
     if (!frame) {
@@ -265,6 +357,19 @@
   }
 
   document.addEventListener('click', function (event) {
+    if (Date.now() < suppressDeckClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    var jump = event.target.closest ? event.target.closest('[data-deck-jump]') : null;
+    if (jump) {
+      var jumpIndex = parseInt(jump.getAttribute('data-deck-jump'), 10);
+      if (!isNaN(jumpIndex)) {
+        jumpDeck(jumpIndex);
+      }
+      return;
+    }
     var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
     if (!trigger) {
       return;
@@ -275,6 +380,26 @@
       return;
     }
     if (action === 'toast') {
+      showToast(trigger);
+      return;
+    }
+    if (action === 'deck-prev') {
+      moveDeck(-1);
+      return;
+    }
+    if (action === 'deck-next') {
+      moveDeck(1);
+      return;
+    }
+    if (action === 'deck-open') {
+      var deckIndex = parseInt(trigger.getAttribute('data-deck-index'), 10);
+      if (isNaN(deckIndex)) {
+        return;
+      }
+      if (deckIndex !== deckCurrent) {
+        jumpDeck(deckIndex);
+        return;
+      }
       showToast(trigger);
       return;
     }
@@ -313,6 +438,15 @@
   });
 
   document.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      var keyTag = (event.target && event.target.tagName) || '';
+      var menuFrame = document.querySelector('.frame[data-frame="catalog"]:not([hidden])');
+      if (menuFrame && !/^(INPUT|TEXTAREA|SELECT)$/.test(keyTag) && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        event.preventDefault();
+        moveDeck(event.key === 'ArrowLeft' ? -1 : 1);
+        return;
+      }
+    }
     if (event.key !== 'Escape') {
       return;
     }
@@ -334,4 +468,47 @@
 
   var initialFrame = pickFrame();
   showFrame(initialFrame);
+
+  layoutDeck();
+
+  if (deckViewport && deckStage && deckCards.length) {
+    var deckDrag = null;
+    deckViewport.addEventListener('pointerdown', function (event) {
+      if (event.button !== undefined && event.button !== 0) return;
+      deckDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+      deckViewport.classList.add('is-dragging');
+      try { deckViewport.setPointerCapture(event.pointerId); } catch (error) { /* 本地文件环境可能不支持 */ }
+    });
+    deckViewport.addEventListener('pointermove', function (event) {
+      if (!deckDrag || event.pointerId !== deckDrag.id) return;
+      if (Math.abs(event.clientX - deckDrag.x) > 8 || Math.abs(event.clientY - deckDrag.y) > 8) deckDrag.moved = true;
+    });
+    deckViewport.addEventListener('pointerup', function (event) {
+      if (!deckDrag || event.pointerId !== deckDrag.id) return;
+      var dx = event.clientX - deckDrag.x;
+      var dy = event.clientY - deckDrag.y;
+      var moved = deckDrag.moved || Math.abs(dx) > 8;
+      deckDrag = null;
+      deckViewport.classList.remove('is-dragging');
+      try { deckViewport.releasePointerCapture(event.pointerId); } catch (error) { /* 同上 */ }
+      if (moved) {
+        suppressDeckClickUntil = Date.now() + 350;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) moveDeck(dx < 0 ? 1 : -1);
+      }
+    });
+    deckViewport.addEventListener('pointercancel', function () {
+      deckDrag = null;
+      deckViewport.classList.remove('is-dragging');
+    });
+    var deckWheelLock = 0;
+    deckViewport.addEventListener('wheel', function (event) {
+      var delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (Math.abs(delta) < 12) return;
+      event.preventDefault();
+      var now = Date.now();
+      if (now - deckWheelLock < 420) return;
+      deckWheelLock = now;
+      moveDeck(delta > 0 ? 1 : -1);
+    }, { passive: false });
+  }
 })();

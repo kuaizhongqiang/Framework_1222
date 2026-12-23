@@ -1,3 +1,5 @@
+// 组合根：场景中唯一常驻的启动与关闭编排者，负责收集、排序、初始化与逆序关闭全部底座服务。
+// 启动流程：初始化服务 -> 读取 WebConfig 应用到 CLI -> 以 Additive 加载主内容场景并激活 -> 卸载启动场景。
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -5,15 +7,26 @@ using UnityEngine;
 
 namespace Framework.Runtime.Foundation
 {
+    /// <summary>组合根启动状态。</summary>
     public enum FoundationStartupState
     {
+        /// <summary>尚未启动。</summary>
         Created,
+        /// <summary>正在逐个初始化服务并切换场景。</summary>
         Initializing,
+        /// <summary>启动完成，服务可用。</summary>
         Running,
+        /// <summary>启动失败并中止（stopOnServiceFailure 为 true 时）。</summary>
         Failed,
+        /// <summary>正在逆序关闭服务。</summary>
         ShuttingDown
     }
 
+    /// <summary>
+    /// 底座服务组合根：挂载于 0_Setup 的 FoundationServices 预制体实例，DontDestroyOnLoad 常驻。
+    /// 按 <see cref="IFoundationService.InitializationOrder"/> 排序服务，启动时逐个隔离异常初始化，
+    /// 读取 WebConfig 后让 CLI 应用配置，再切换到主内容场景；退出或销毁时逆序 Shutdown 并注销服务。
+    /// </summary>
     public sealed class FoundationRoot : MonoBehaviour
     {
         // 序列化参数
@@ -22,18 +35,22 @@ namespace Framework.Runtime.Foundation
         [SerializeField] private string mainContentSceneKey = "1_MainContent";
 
         // 公开参数
+        /// <summary>当前唯一的组合根实例；重复挂载的实例会在 Awake 中自毁。</summary>
         public static FoundationRoot Current { get; private set; }
 
+        /// <summary>本组合根收集到的服务列表（已按 InitializationOrder 升序）。</summary>
         public IReadOnlyList<IFoundationService> Services
         {
             get { return _services; }
         }
 
+        /// <summary>当前启动状态。</summary>
         public FoundationStartupState State
         {
             get { return _state; }
         }
 
+        /// <summary>启动过程中记录的首个错误；无错误时为 null。</summary>
         public FoundationError? StartupError
         {
             get { return _startupError; }
@@ -48,6 +65,9 @@ namespace Framework.Runtime.Foundation
         private bool _shutDown;
 
         // 生命周期
+        /// <summary>
+        /// Awake：保证单例（重复实例销毁自身），脱离父物体并常驻，然后收集同物体上的服务组件并注册。
+        /// </summary>
         private void Awake()
         {
             if (Current != null && Current != this)
@@ -66,6 +86,7 @@ namespace Framework.Runtime.Foundation
             CollectServices();
         }
 
+        /// <summary>Start：在首帧启动自动初始化协程。</summary>
         private void Start()
         {
             if (_state == FoundationStartupState.Created && !_shutDown)
@@ -74,22 +95,30 @@ namespace Framework.Runtime.Foundation
             }
         }
 
+        /// <summary>应用退出时关闭全部服务。</summary>
         private void OnApplicationQuit()
         {
             Shutdown();
         }
 
+        /// <summary>物体销毁时关闭全部服务。</summary>
         private void OnDestroy()
         {
             Shutdown();
         }
 
         // 公开方法
+        /// <summary>按契约获取本组合根已注册的服务；未找到返回 null。</summary>
         public T GetService<T>() where T : class, IFoundationService
         {
             return FoundationServices.Get<T>();
         }
 
+        /// <summary>
+        /// 启动协程：逐个初始化服务（捕获异常写入 StartupError，按 stopOnServiceFailure 决定是否中止）；
+        /// 随后读取框架配置并交给 CLI 服务应用，再 Additive 加载 mainContentSceneKey 对应场景、
+        /// 设为活动场景并卸载 setupSceneKey 对应场景。非 Created 状态或已关闭时直接返回。
+        /// </summary>
         public IEnumerator StartupRoutine()
         {
             if (_services.Count == 0)
@@ -130,6 +159,7 @@ namespace Framework.Runtime.Foundation
                 yield break;
             }
 
+            // 数据服务读取 framework-config.json；CLI 服务据此决定是否启用。
             var data = GetService<IDataService>();
             var cli = GetService<ICliService>();
             if (data != null && data.LifecycleState == FoundationServiceState.Ready &&
@@ -140,6 +170,7 @@ namespace Framework.Runtime.Foundation
                 cli.ApplyConfig(configOp.Result);
             }
 
+            // 切换内容场景：先叠加加载内容场景，激活成功后再卸载启动场景。
             var scene = GetService<ISceneService>();
             if (scene != null && scene.LifecycleState == FoundationServiceState.Ready &&
                 !string.IsNullOrEmpty(mainContentSceneKey))
@@ -182,6 +213,7 @@ namespace Framework.Runtime.Foundation
         }
 
         // 私有方法
+        /// <summary>收集本物体上的全部 IFoundationService 组件，按 InitializationOrder 升序排序并注册到定位器。</summary>
         private void CollectServices()
         {
             _services.Clear();
@@ -200,6 +232,7 @@ namespace Framework.Runtime.Foundation
             }
         }
 
+        /// <summary>幂等关闭：停止启动协程，逆序 Shutdown 各服务，最后从定位器注销并清空 Current。</summary>
         private void Shutdown()
         {
             if (_shutDown)
@@ -227,6 +260,7 @@ namespace Framework.Runtime.Foundation
             }
         }
 
+        /// <summary>按收集顺序的逆序关闭服务；单个服务关闭异常只记录日志，不阻断其余服务。</summary>
         private void ShutdownInReverseOrder()
         {
             for (var i = _services.Count - 1; i >= 0; i--)

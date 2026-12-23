@@ -1,3 +1,5 @@
+// 输入服务实现：InputSystemPollSource（新 Input System 轮询源）、CameraRaycastPicker（相机射线拾取器）
+// 与 FoundationInputService（每帧轮询、交互对象注册/拾取、按下/抬起/点击判定与事件分发）。
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +7,10 @@ using UnityEngine.InputSystem;
 
 namespace Framework.Runtime.Foundation
 {
+    /// <summary>
+    /// 基于新 Input System 的输入轮询源：鼠标左键作为指针按键（按下/抬起/保持），
+    /// 键盘遍历 allKeys 并将 Input System 的 Key 映射为 Unity KeyCode。
+    /// </summary>
     public sealed class InputSystemPollSource : IInputPollSource
     {
         // 公开参数
@@ -70,6 +76,10 @@ namespace Framework.Runtime.Foundation
         }
 
         // 私有方法
+        /// <summary>
+        /// 把 Input System 的 Key 枚举映射为 KeyCode：手工映射名称差异键（Enter/ContextMenu/Meta/Digit/Numpad），
+        /// 其余交给 Enum.TryParse（Key 与 KeyCode 同名键直接对应）；Key.None 返回 false。
+        /// </summary>
         private static bool TryMapKeyCode(Key key, out KeyCode keyCode)
         {
             switch (key)
@@ -176,6 +186,10 @@ namespace Framework.Runtime.Foundation
         }
     }
 
+    /// <summary>
+    /// 相机射线拾取器：登记交互对象时（若对象是 Component 且挂有 Collider）记录 Collider 实例 ID -> 交互对象；
+    /// 拾取时从相机主相机发射射线，命中 Collider 后查表返回对应交互对象。
+    /// </summary>
     public sealed class CameraRaycastPicker : IInteractablePicker
     {
         // 私有参数
@@ -238,12 +252,17 @@ namespace Framework.Runtime.Foundation
         }
     }
 
+    /// <summary>
+    /// 输入服务：每帧通过轮询源采集指针/键盘快照，按指针坐标拾取交互对象并产生按下/抬起/点击事件。
+    /// 点击判定：按下与抬起都命中同一个交互对象（按 InteractableId 比较）。
+    /// </summary>
     public sealed class FoundationInputService : FoundationServiceBase<IInputService>, IInputService
     {
         // 序列化参数
         [SerializeField] private bool pollInUpdate = true;
 
         // 公开参数
+        /// <summary>初始化顺序 50，位于相机服务之后、资产服务之前。</summary>
         public override int InitializationOrder
         {
             get { return 50; }
@@ -272,6 +291,7 @@ namespace Framework.Runtime.Foundation
         private CameraControlSuite _suite = CameraControlSuite.None;
         private PointerSnapshot _pointer = new PointerSnapshot(Vector2.zero, false, false, false);
         private KeyboardSnapshot _keyboard = new KeyboardSnapshot(null, null);
+        // 本次按下命中的对象标识，用于抬起时判定是否构成点击。
         private string _downTargetId;
 
         // 事件
@@ -287,6 +307,7 @@ namespace Framework.Runtime.Foundation
         }
 
         // 公开方法
+        /// <summary>注入轮询源、拾取器与日志；必须在 Initialize 之前（Created 状态）调用。</summary>
         public void SetDependencies(IInputPollSource pollSource, IInteractablePicker picker, IFoundationLogger logger)
         {
             if (LifecycleState != FoundationServiceState.Created)
@@ -299,6 +320,7 @@ namespace Framework.Runtime.Foundation
             SetLogger(logger);
         }
 
+        /// <summary>绑定阶段：未注入拾取器时，从服务定位器取相机服务创建默认射线拾取器（相机服务可能尚未就绪）。</summary>
         protected override void OnBind()
         {
             if (_picker == null)
@@ -311,6 +333,7 @@ namespace Framework.Runtime.Foundation
             }
         }
 
+        /// <summary>初始化：无轮询源时使用 InputSystemPollSource。</summary>
         protected override void OnInitialize()
         {
             if (_pollSource == null)
@@ -381,6 +404,7 @@ namespace Framework.Runtime.Foundation
                 return false;
             }
 
+            // 拾取结果必须仍在当前注册表中，且是同一实例，避免已注销对象被命中。
             IInteractable registered;
             if (!_interactables.TryGetValue(picked.InteractableId, out registered) || registered != picked)
             {
@@ -391,6 +415,11 @@ namespace Framework.Runtime.Foundation
             return true;
         }
 
+        /// <summary>
+        /// 采集一帧输入并分发交互事件：
+        /// 按下时记录命中目标并发出 PointerDown；抬起时发出 PointerUp，若本次按下与抬起命中同一目标则再发出 Click。
+        /// 服务未 Ready 时直接返回。
+        /// </summary>
         public void Poll()
         {
             if (LifecycleState != FoundationServiceState.Ready)
@@ -424,6 +453,7 @@ namespace Framework.Runtime.Foundation
         }
 
         // 工具方法
+        /// <summary>分发交互事件：命中对象时记录日志并回调其 OnInteraction，然后触发 Interaction 事件。</summary>
         private void Dispatch(InteractionEvent evt)
         {
             if (evt.Target != null)

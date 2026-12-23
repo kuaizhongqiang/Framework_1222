@@ -1,9 +1,16 @@
+// 相机服务实现：启动时扫描常驻根与所有已加载场景的相机和 AudioListener，
+// 选定唯一主相机（缺省时可选自动创建）、禁用重复相机/监听器，并提供相机注册表、切换与背景设置。
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Framework.Runtime.Foundation
 {
+    /// <summary>
+    /// 相机服务。初始化时优先扫描组合根（含 MainCamera）所在根物体，再扫描其余已加载场景，
+    /// 选中的第一个相机作为主相机并注册为键 "Main"；其余重复相机被禁用并记录告警。
+    /// enforceUniqueAudioListener 为 true 时仅保留第一个 AudioListener。
+    /// </summary>
     public sealed class FoundationCameraService : FoundationServiceBase<ICameraService>, ICameraService
     {
         // 序列化参数
@@ -11,6 +18,7 @@ namespace Framework.Runtime.Foundation
         [SerializeField] private bool createMainCameraIfMissing = true;
 
         // 公开参数
+        /// <summary>初始化顺序 40，位于桥接服务之后、输入服务之前。</summary>
         public override int InitializationOrder
         {
             get { return 40; }
@@ -36,6 +44,7 @@ namespace Framework.Runtime.Foundation
         public event Action<CameraChangedEventArgs> ActiveCameraChanged;
 
         // 公开方法
+        /// <summary>注入日志实现；必须在 Initialize 之前（Created 状态）调用。</summary>
         public void SetDependencies(IFoundationLogger logger)
         {
             if (LifecycleState != FoundationServiceState.Created)
@@ -46,6 +55,10 @@ namespace Framework.Runtime.Foundation
             SetLogger(logger);
         }
 
+        /// <summary>
+        /// 扫描场景：以 root 为单位扫描相机与监听器（按实例 ID 去重），
+        /// 第一个相机成为主相机，其余禁用；若没有任何相机且允许自动创建，则生成带 AudioListener 的默认相机。
+        /// </summary>
         protected override void OnInitialize()
         {
             Camera preferred = null;
@@ -88,6 +101,7 @@ namespace Framework.Runtime.Foundation
                     preferred.clearFlags == CameraClearFlags.Skybox);
             }
 
+            // 局部扫描函数：相机与监听器分别按实例 ID 去重，root 之间共享 seen 集合。
             void ScanRoot(GameObject root)
             {
                 var cameras = root.GetComponentsInChildren<Camera>(true);
@@ -133,6 +147,7 @@ namespace Framework.Runtime.Foundation
             }
         }
 
+        /// <summary>关闭：清空事件、相机注册表、主相机引用与活动键。</summary>
         protected override void OnShutdown()
         {
             ActiveCameraChanged = null;

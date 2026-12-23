@@ -1,3 +1,5 @@
+// 场景服务实现：UnitySceneLoader（SceneManager 协程封装）与 FoundationSceneService
+// （场景键注册表、单飞加载/卸载互斥、状态机与事件、启动时注册内置场景键）。
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,6 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace Framework.Runtime.Foundation
 {
+    /// <summary>基于 UnityEngine.SceneManagement 的场景加载器：等待异步操作完成并回调结果。</summary>
     public sealed class UnitySceneLoader : ISceneLoader
     {
         // 公开方法
@@ -27,6 +30,7 @@ namespace Framework.Runtime.Foundation
             complete(!op.allowSceneActivation || op.progress >= 0.9f, null);
         }
 
+        /// <summary>卸载场景：先按路径查找，找不到再按名称查找；场景不存在时视为卸载成功。</summary>
         public IEnumerator UnloadAsync(string sceneNameOrPath, Action<bool, string> complete)
         {
             var scene = SceneManager.GetSceneByPath(sceneNameOrPath);
@@ -57,12 +61,18 @@ namespace Framework.Runtime.Foundation
         }
     }
 
+    /// <summary>
+    /// 场景服务：维护场景键 -> 路径映射，默认注册内置场景 "0_Setup" 与 "1_MainContent"。
+    /// 异步加载/卸载通过 <see cref="_busy"/> 互斥，同一时刻只允许一个操作；
+    /// 任何失败都会把状态置为 Failed 并返回 ERR_SCENE_LOAD_FAILED/对应错误码。
+    /// </summary>
     public sealed class FoundationSceneService : FoundationServiceBase<ISceneService>, ISceneService
     {
         // 序列化参数
         [SerializeField] private bool registerBuiltInScenes = true;
 
         // 公开参数
+        /// <summary>初始化顺序 80，是最后一个初始化的底座服务。</summary>
         public override int InitializationOrder
         {
             get { return 80; }
@@ -83,6 +93,7 @@ namespace Framework.Runtime.Foundation
         public event Action<SceneStateChangedEventArgs> StateChanged;
 
         // 公开方法
+        /// <summary>注入场景加载器与日志；必须在 Initialize 之前（Created 状态）调用。</summary>
         public void SetDependencies(ISceneLoader loader, IFoundationLogger logger)
         {
             if (LifecycleState != FoundationServiceState.Created)
@@ -94,6 +105,7 @@ namespace Framework.Runtime.Foundation
             SetLogger(logger);
         }
 
+        /// <summary>初始化：无加载器时使用 UnitySceneLoader；按配置注册内置场景键，状态置为 Idle。</summary>
         protected override void OnInitialize()
         {
             if (_loader == null)
@@ -110,6 +122,7 @@ namespace Framework.Runtime.Foundation
             _state = SceneState.Idle;
         }
 
+        /// <summary>关闭：清除忙碌标志与场景注册表，状态回到 Idle 并释放加载器。</summary>
         protected override void OnShutdown()
         {
             _busy = false;
@@ -156,6 +169,7 @@ namespace Framework.Runtime.Foundation
             return new SceneOperationResult();
         }
 
+        /// <summary>同步加载：校验键后调用 SceneManager.LoadScene；异常时置 Failed 并返回 SceneLoadFailed。</summary>
         public SceneOperationResult Load(string sceneKey, SceneLoadMode mode)
         {
             string path;
@@ -199,11 +213,12 @@ namespace Framework.Runtime.Foundation
             _busy = true;
             SetState(SceneState.Loading, sceneKey);
             SceneOperationResult result = null;
+            // 取消回调负责释放互斥标志；协程自身结束后也会释放（重复置 false 无副作用）。
             return new CoroutineOperation<SceneOperationResult>(RunLoadRoutine(), () => result,
                 () => new SceneOperationResult(FoundationResult.CancelledError()),
                 () => { _busy = false; });
 
-            // 工具方法
+            // 工具方法：等待加载器回调，成功置 Loaded，失败置 Failed 并返回 SceneLoadFailed。
             IEnumerator RunLoadRoutine()
             {
                 var loadOk = true;
@@ -250,7 +265,7 @@ namespace Framework.Runtime.Foundation
                 () => new SceneOperationResult(FoundationResult.CancelledError()),
                 () => { _busy = false; });
 
-            // 工具方法
+            // 工具方法：等待卸载器回调；错误信息非空视为失败，成功则状态回到 Idle。
             IEnumerator RunUnloadRoutine()
             {
                 var unloadError = string.Empty;
@@ -306,6 +321,7 @@ namespace Framework.Runtime.Foundation
         }
 
         // 工具方法
+        /// <summary>校验场景键已注册并取出对应路径；成功时返回 Code 为 null 的默认错误值。</summary>
         private FoundationError ValidateKey(string sceneKey, out string path)
         {
             path = string.Empty;

@@ -21,7 +21,8 @@
 | 如何开 issue、提 PR、跑门禁 | [.github/README.md](.github/README.md) |
 | 双仓库提交的操作步骤 | [.agents/skills/dual-repo.md](.agents/skills/dual-repo.md) |
 | 运行时代码边界 | [Assets/Scripts/AGENTS.md](Assets/Scripts/AGENTS.md) |
-| 尚未落地的 Web / CLI / Assistant 路径 | 各级目录的 `AGENTS.md`（当前只有占位规则） |
+| 阶段 3 Web 源码与静态预览 | [web/AGENTS.md](web/AGENTS.md)；[docs/design/03-non-electrical-business.md](docs/design/03-non-electrical-business.md) §3.8、§3.9 |
+| 尚未落地的 CLI / Assistant 路径 | 各级目录的 `AGENTS.md`（当前只有占位规则） |
 | 版本与包事实 | `ProjectSettings/ProjectVersion.txt`、`Packages/manifest.json`、`Packages/packages-lock.json` |
 | Unity 场景与资产的当前事实 | Unity 编辑器 / MCP 的只读查询、`Assets/` 与配对 `.meta` |
 | 历史调研原文与证据快照 | `docs/research/` |
@@ -31,7 +32,7 @@
 ## 2. 项目定位与当前阶段
 
 - Framework_1222 是教学、展示、简单任务、漫游类应用的通用框架工程，渲染管线为 URP，目标适配 Windows / WebGL / VR，当前产品口径优先 Windows / WebGL。
-- 当前是初始化后的 Unity 工程骨架，不是已完成的框架。运行时、Web、CLI、Assistant 的目录和实现多数尚未建立；没有定案的架构不要从参考项目直接搬进来。
+- 当前基线（2026-12-23）：阶段 1 底座、阶段 2 UI Mockup 与阶段 3 非电业务的模块实现已落地；Web 仍是原生 ESM 模块与静态预览，Vite/Electron 壳归阶段 4，步骤 Demo、电业务与 Lit 套件尚未实施。进度以 GitHub Issues / Milestones 为准；没有定案的架构不要从参考项目直接搬进来。
 - `docs/raw/requirement.md` 是原始需求的原文快照，其中包含目标、模块清单和待澄清项，不等于已审定的字段、接口或里程碑。
 - 参考项目只读，只提供经验与对照证据；它们的历史架构、命名和插件授权不能自动成为本项目的决定。
 

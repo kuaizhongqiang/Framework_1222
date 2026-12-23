@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "roam-gallery",
+      "title": "双厅画廊",
+      "summary": "原创演示漫游：从序厅出发，穿过门洞进入后厅，体验分块迟滞加载与展品、展板素材的按需加载和释放。",
+      "spawn": { "x": 0, "y": 0, "z": 0, "yaw": 0, "pitch": 0 },
+      "eyeHeight": 1.7,
+      "moveSpeed": 3.0,
+      "lookSensitivity": 0.15,
+      "rotationSpeed": 1.0,
+      "chunks": [
+        {
+          "id": "gallery-hall-a",
+          "sceneKey": "RoamDemo_ChunkA",
+          "scenePath": "Assets/Scenes/Roam/RoamDemo_ChunkA.unity",
+          "bounds": { "minX": -5, "minZ": -2, "maxX": 5, "maxZ": 10 },
+          "activationMargin": 0.5,
+          "deactivationMargin": 2.0,
+          "exhibits": [
+            {
+              "id": "gallery-exhibit-a",
+              "title": "展品 A：星轨",
+              "assetKey": "Roam/Exhibits/gallery_hall_a.png",
+              "category": "texture",
+              "position": { "x": -2.4, "y": 1.5, "z": 2.0 },
+              "triggerRadius": 4.0,
+              "releaseRadius": 5.2
+            }
+          ],
+          "boards": [
+            {
+              "id": "gallery-board-a",
+              "title": "展板 A：漫游导览",
+              "assetKey": "Roam/Boards/gallery_board_a.txt",
+              "category": "text",
+              "position": { "x": 2.2, "y": 1.4, "z": 1.2 },
+              "triggerRadius": 3.2,
+              "releaseRadius": 4.2
+            }
+          ]
+        },
+        {
+          "id": "gallery-hall-b",
+          "sceneKey": "RoamDemo_ChunkB",
+          "scenePath": "Assets/Scenes/Roam/RoamDemo_ChunkB.unity",
+          "bounds": { "minX": -5, "minZ": 10, "maxX": 5, "maxZ": 22 },
+          "activationMargin": 0.5,
+          "deactivationMargin": 2.0,
+          "exhibits": [
+            {
+              "id": "gallery-exhibit-b",
+              "title": "展品 B：潮汐",
+              "assetKey": "Roam/Exhibits/gallery_hall_b.png",
+              "category": "texture",
+              "position": { "x": -2.2, "y": 1.5, "z": 15.0 },
+              "triggerRadius": 4.0,
+              "releaseRadius": 5.2
+            }
+          ],
+          "boards": [
+            {
+              "id": "gallery-board-b",
+              "title": "展板 B：分块加载说明",
+              "assetKey": "Roam/Boards/gallery_board_b.txt",
+              "category": "text",
+              "position": { "x": 2.2, "y": 1.4, "z": 13.2 },
+              "triggerRadius": 3.2,
+              "releaseRadius": 4.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roam-annex",
+      "title": "典藏侧厅",
+      "summary": "原创演示漫游第二场景：切换后旧场景分块与素材全部释放，仅保留侧厅的展品、展板与相机绑定。",
+      "spawn": { "x": 0, "y": 0, "z": 0, "yaw": 0, "pitch": 0 },
+      "eyeHeight": 1.7,
+      "moveSpeed": 2.8,
+      "lookSensitivity": 0.15,
+      "rotationSpeed": 1.0,
+      "chunks": [
+        {
+          "id": "annex-hall",
+          "sceneKey": "RoamDemo_AnnexA",
+          "scenePath": "Assets/Scenes/Roam/RoamDemo_AnnexA.unity",
+          "bounds": { "minX": -6, "minZ": -2, "maxX": 6, "maxZ": 8 },
+          "activationMargin": 0.5,
+          "deactivationMargin": 2.0,
+          "exhibits": [
+            {
+              "id": "annex-exhibit-a",
+              "title": "展品 C：青铜纹样",
+              "assetKey": "Roam/Exhibits/annex_relic.png",
+              "category": "texture",
+              "position": { "x": -2.5, "y": 1.5, "z": 2.0 },
+              "triggerRadius": 4.0,
+              "releaseRadius": 5.2
+            }
+          ],
+          "boards": [
+            {
+              "id": "annex-board-a",
+              "title": "展板 C：侧厅说明",
+              "assetKey": "Roam/Boards/annex_board.txt",
+              "category": "text",
+              "position": { "x": 2.0, "y": 1.4, "z": 1.0 },
+              "triggerRadius": 3.0,
+              "releaseRadius": 4.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

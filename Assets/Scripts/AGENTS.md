@@ -2,7 +2,7 @@
 
 本文件是 `Assets/Scripts/` 的唯一局部手册；全局红线与双仓库流程见根 [AGENTS.md](../../AGENTS.md)，已定设计见 [docs/design/AGENTS.md](../../docs/design/AGENTS.md)。在本目录新增或修改 C# 代码前先读本文件。
 
-## 当前状态（2026-12-23）
+## 当前状态（2026-12-23，阶段 3 非电业务）
 
 - `Framework.Runtime.asmdef` 保持程序集名 `Framework.Runtime`，当前 `references` 只有 `Unity.InputSystem`。
 - `Foundation/` 下共 22 个 C# 源文件，命名空间统一为 `Framework.Runtime.Foundation`，按域分目录：
@@ -11,7 +11,13 @@
   - 八项底座服务（契约模型与实现同域放置）：`Data/`（初始化顺序 10）、`Cli/`（20）、`Bridge/`（30）、`Camera/`（40）、`Input/`（50）、`Assets/`（60）、`Audio/`（70）、`Scene/`（80）。通常 `I<域>Service.cs` 放模型与 `I<域>Service` 契约，`Foundation<域>Service.cs` 放 `Foundation<域>Service` 实现及该域后端/辅助类。
 - 服务实现继承 `FoundationServiceBase<TContract>` 并实现对应 `I<域>Service`；依赖通过 `SetDependencies`（仅 `Created` 状态可调用）注入，或在 `OnBind` 中通过 `FoundationServices` 按契约解析；外部只通过契约接口与 `FoundationServices` / `FoundationRoot.GetService<T>()` 获取服务，不直接 `FindObjectOfType` 或自行创建第二个服务实例。
 - Input 使用新 Input System（`UnityEngine.InputSystem`）；Bridge 协议常量需与 `Assets/Plugins/WebGL/FrameworkBridge.jslib` 一致；数据服务默认从 `StreamingAssets/Data` 读取，配置默认文件为 `framework-config.json`。
-- 本目录目前没有独立业务模块、管理器或单例；测试程序集位于 `Assets/Tests/`（EditMode / PlayMode），不在本目录。
+- `Roam/` 是阶段 3 漫游业务模块（#42，见 [docs/design/03-non-electrical-business.md](../../docs/design/03-non-electrical-business.md) §3.5 与 §3.5.1），仍在 `Framework.Runtime` 程序集内：
+  - `RoamSession.cs`（`Framework.Runtime.Roam`）：显式注入 `IDataService/ISceneService/IAssetService/ICameraService/IInputService/logger` 的普通类；`EnterAsync/SwitchAsync/MoveToAsync/ExitAsync` 负责数据校验、分块 Additive 加载/迟滞卸载、展品/展板 `Texture2D`/`TextAsset` 句柄按需加载与释放、相机第一人称控制器装配/恢复；不接步骤/任务/电业务逻辑。
+  - `RoamSceneModels.cs`：`roam-scenes.json` 的序列化模型、默认值/范围与 `RoamSceneDataValidator`；`RoamSessionContracts.cs`：`RoamErrors`、状态/事件/结果类型。
+  - `InputController/InputControllerBase.cs`：抽象输入控制器基类（俯仰钳制参数、FOV 缩放/恢复共享单协程、`Transport`）；按负责人 2026-12-23 指示参考只读工程 `MCV_Module_0928/Assets/Scripts/InputController` 结构，经 `Initialize(ICameraService, IFoundationLogger)` 适配阶段 1 服务，不使用 Cinemachine/全局管理器。
+  - `InputController/FirstPersonController/FirstPersonController.cs`（含 `RoamFirstPersonSettings`）：`CharacterController` 第一人称移动/跳跃/重力/球体着地检测/视角旋转/传送，主相机即玩家根；不使用 `PlayerInput`。
+  - `InputController/Common/InputSystem/StarterAssetsInputs.cs` 是控制器唯一输入状态出口；`RoamInputFeeder.cs` 从阶段 1 `IInputService` 快照写入输入缓存（`DefaultExecutionOrder(-100)`）。`IInputService` 暂无滚轮通道，滚轮只在 `RoamInputFeeder.ReadZoomDelta` 直接读 `Mouse.current.scroll` 适配，后续输入服务补齐后应迁入；其余输入不直接读设备。
+- 本目录没有额外的全局管理器或单例；测试程序集位于 `Assets/Tests/`（EditMode / PlayMode，含 `Roam*Tests.cs`），不在本目录。漫游演示场景在 `Assets/Scenes/Roam/`（已加入 Build Settings），漫游数据/素材在 `Assets/StreamingAssets/Data/roam-scenes.json` 与 `Assets/StreamingAssets/Roam/`。
 
 ## 局部规则
 
@@ -27,9 +33,9 @@
 ### 命名与文件组织
 
 - 类型、接口实现类、公共方法/属性/事件/常量用 PascalCase；接口加 `I` 前缀；私有字段用 `_camelCase`；`[SerializeField]` 私有配置字段用 lowerCamelCase（如 `createDefaultBackend`）。
-- 按域放到 `Foundation/<域>/`；跨服务共享的小件放 `Foundation/Common/`，只有组合根放 `Foundation/Composition/`。不得在 `Scripts/` 下新增无设计的 Managers、单例或全局入口。
+- 底座按域放到 `Foundation/<域>/`，跨服务共享的小件放 `Foundation/Common/`，只有组合根放 `Foundation/Composition/`；阶段 3 业务模块按已定设计放 `Roam/`（输入控制器在 `Roam/InputController/`）。不得在 `Scripts/` 下新增无设计的 Managers、单例或全局入口。
 - 同一文件可放多个关联小类型（契约 + 请求/事件/结果模型），保持现有粒度；主要契约与实现仍按 `I<域>Service.cs` / `Foundation<域>Service.cs` 命名，避免为每个小 DTO 机械拆文件。
-- 统一命名空间 `Framework.Runtime.Foundation`；除非有新设计，不新增命名空间层级。
+- 底座统一命名空间 `Framework.Runtime.Foundation`；阶段 3 漫游用 `Framework.Runtime.Roam` 及 `Roam.InputController[.FirstPersonController / .Common.InputSystem]`（已写入设计 03 §3.5.1）；除非有新设计，不新增命名空间层级。
 
 ### 生命周期、异步与 Unity API
 

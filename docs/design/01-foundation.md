@@ -3,7 +3,7 @@
 - 读者：项目负责人、阶段 1 实施 agent、后续阶段（2–8）实施 agent、方案审查 agent 与 PR 评审者
 - 类型：实施方案（阶段 1 详细方案）；把 #19 与已关闭决策 issue 的已拍板口径细化为可执行步骤、接口契约与验收方法，不新增已拍板技术决策
 - 权威范围：已拍板口径以 [GitHub #19 首轮实施方案（简版）](https://github.com/kuaizhongqiang/Framework_1222/issues/19) 正文及 2026-12-22 Owner 评论、已关闭决策 issue #4–#10、#12–#18、负责人 2026-12-22 口述补充（F-12，见 §2.1）为准；总体编排见 [总体方案](00-overall-plan.md)，审查判据见 [审查阶段方案](99-review-stage-plan.md)，原始职责见 [requirement.md](../raw/requirement.md) §底座。文中标注“已拍板”的内容来自上述 issue 与负责人口述补充；标注“拟定”的接口签名、数据结构、目录约定、场景/预制体路径与命名、组件字段、默认值与键名均为本方案提出的实现默认，须经 R0 方案审查并在实现首次改动时确认，不代表负责人已拍板
-- 状态：2026-12-22，v1.0；规划文档。阶段 1 尚未实施，当前仓库没有 C# 源码、测试程序集、`Assets/StreamingAssets/` 或 `framework-config.json`；本文所有编译、单元测试、MCP Console 与运行验证项均未执行（未验证）
+- 状态：2026-12-23，v1.2；阶段 1 底座已实施（首轮、#78 服务基类/生命周期/静态门面返工、#80 场景切换与常驻结构修正）；验证结果与未验证项见 §5
 - 适用平台：Windows / WebGL（现阶段不做 VR，唯一运行技术栈按 WebGL 路线；Electron Windows EXE 壳由阶段 4 交付，与远程 Web 共用同一份 Web/WebGL 内容）
 - 不适用范围：VR 的 Unity UI（WebGL/Windows 走 Web UI）；`assistant/` 首版实现；UI Mockup 与界面模块；展示、步骤、漫游、电路接线、电路解算、机械装配等业务模块；`web/` Vite 壳、`desktop/` Electron 壳与 WebGL 构建发布（阶段 4）；电路瞬态与示波器；Demo 题材、场景内容与业务数据 schema（#19 明示进入对应阶段再定）
 - 依赖：#19 与 #4–#10、#12–#18；[总体方案](00-overall-plan.md)、[审查阶段方案](99-review-stage-plan.md)；[原始需求](../raw/requirement.md) §底座；[初步调研报告](../research/01-initial-research.md)、[参考项目复用调研](../research/02-reference-reuse.md)；根 [AGENTS.md](../../AGENTS.md)、[docs/AGENTS.md](../AGENTS.md)、[docs/design/AGENTS.md](AGENTS.md)、[Assets/Scripts/AGENTS.md](../../Assets/Scripts/AGENTS.md)；当前 `Assets/Scripts/Framework.Runtime.asmdef` 与 `Packages/manifest.json`、`Packages/packages-lock.json`
@@ -63,7 +63,7 @@
 ### 2.2 判断（分析，不是负责人新拍板）
 
 1. #19 只给了八项服务的名称、职责方向与验收要求；原始需求 §底座列出每项服务的职责要点，但没有给出接口、字段、消息名或错误处理约定（`../research/01-initial-research.md` §4.2、§4.4）。因此 §3 的接口签名、数据结构、目录与测试是技术侧拟定，不是已拍板结论，须经 R0 审查确认。
-2. 原始需求 §底座要求“若干全局单例服务”；`Assets/Scripts/AGENTS.md` 要求不预设管理器/单例/事件系统/公共接口。按 F-12 的已拍板口径，二者在本方案中收敛为：`0_Setup` 中的 `FoundationServices` 预制体空物体挂载八项服务组件与最小组合根，服务自身持有数据/缓存/订阅/协程；只约定不超过生命周期所需的最小组合根与服务接口，不引入通用 DI 容器、消息驱动框架、ECS 或业务管理器层次。具体实现细节（`DontDestroyOnLoad` 或常驻首场景策略、受控静态访问入口形态、组件字段命名）留给实现并在首次设计时固化到本文。
+2. 原始需求 §底座要求“若干全局单例服务”；`Assets/Scripts/AGENTS.md` 要求不预设管理器/单例/事件系统/公共接口。按 F-12 的已拍板口径，二者在本方案中收敛为：`0_Setup` 中的 `FoundationServices` 预制体空物体挂载八项服务组件与最小组合根，服务自身持有数据/缓存/订阅/协程；只约定不超过生命周期所需的最小组合根与服务接口，不引入通用 DI 容器、消息驱动框架、ECS 或业务管理器层次。具体实现细节（`DontDestroyOnLoad` 常驻策略、受控静态访问入口形态、组件字段命名）已在实现首改与 #78/#80 修正中固化到 §2.3。
 3. 参考项目中的 A 级小件与 B 级管理器只是线索：7 个参考项目中仅 `Framework_1130` 根目录有 MIT LICENSE，其余 6 个根目录未发现许可文件；本次参考扫描为静态阅读，未编译、未在 `2022.3.62t16` 验证（`../research/02-reference-reuse.md` §2、§4）。未知许可不得默认复制或再分发。
 4. CLI 的协议、端口、鉴权、浏览器连接方式与 CORS 在 #7/#12/#19 中均未拍板（[总体方案](00-overall-plan.md) §6.3），因此阶段 1 的 CLI 方案只固定路线、默认关闭、单开关与进程边界；线级协议不得由本方案自行定死。
 5. `com.unity.nuget.newtonsoft-json` 目前只是 `unity-mcp` 的传递依赖，不宜作为底座直接依赖；阶段 1 的 JSON 实现默认用 Unity 自带能力，是否需要显式引入 JSON 包按 #5 在实现时决定。
@@ -74,12 +74,12 @@
 - 拟定 `schemaVersion` 首期值为整数 `1`（#13 授权技术侧拟定），所有数据文件顶层携带；不支持的值加载即失败，不做静默兼容。
 - 拟定 `framework-config.json` 中开关的 JSON 键路径为 `webConfig.cliEnabled`（C# 类型 `WebConfig`、字段 `cliEnabled`，默认 `false`）；缺失或校验失败时按 `false` 处理并记录诊断。键名、路径与结构仍为拟定，最终以实现首改确认并同批更新本文。
 - 拟定最小组合根 `FoundationRoot` 挂载于服务预制体上，仅负责创建/绑定、按序初始化、提供读取入口和逆序释放八项服务，不承担业务编排。
-- 场景结构与预制体挂载形态按 F-12 已拍板方向（`0_Setup`/`1_MainContent` 分层、`0_Setup` 中一个空预制体挂所有服务、服务数据自持）；以下具体资产路径、命名与字段均为拟定：`Assets/Scenes/0_Setup.unity`（根对象 `0_Setup` 挂服务预制体实例）、`Assets/Scenes/1_MainContent.unity`（根对象 `1_MainContent` 只放业务对象）、`Assets/Prefabs/Foundation/FoundationServices.prefab`（空 GameObject，挂八项服务组件与 `FoundationRoot`）以及根对象名、预制体名、组件字段名、Inspector 最小引用与受控静态入口形态；`0_Setup` 常驻的具体策略与现有 `SampleScene` 的处置为拟定/未决，均在实现首改确认并同批更新本文（§3.0、§6.2）。
+- 场景结构与预制体挂载形态按 F-12 已拍板方向（`0_Setup`/`1_MainContent` 分层、`0_Setup` 中一个空预制体挂所有服务、服务数据自持）；具体资产路径、命名与字段在实现首改中确认：`Assets/Scenes/0_Setup.unity`（根对象 `0_Setup` 挂服务预制体实例）、`Assets/Scenes/1_MainContent.unity`（根对象 `1_MainContent` 只放业务对象）、`Assets/Prefabs/Foundation/FoundationServices.prefab`（挂八项服务组件与 `FoundationRoot`，子物体含 `MainCamera` 与 `EventSystem`）；启动完成后卸载 `0_Setup` 并加载 `1_MainContent`；详见 §3.0、§6.2。
 
 **实现首改确认（2026-12-23，阶段 1 落地同批回填）**：以上拟定项在实现时按原值确认，未新增并行定义：
 - 命名空间与目录按 §3.6；`schemaVersion = 1`；配置路径 `Assets/StreamingAssets/Data/framework-config.json`、键路径 `webConfig.cliEnabled = false`；桥名称 `FrameworkBridgeEmit` / `FrameworkBridge.onMessage` / `FrameworkBridge.OnBridgeMessage` 见 `FrameworkBridgeProtocol` 与 `Assets/Plugins/WebGL/FrameworkBridge.jslib`。
-- 场景与预制体：`Assets/Scenes/0_Setup.unity`（根 `0_Setup` 下含 `FoundationServices` 预制体实例与 `Main Camera`）、`Assets/Scenes/1_MainContent.unity`（根 `1_MainContent` 仅业务对象）、`Assets/Prefabs/Foundation/FoundationServices.prefab`（空物体挂齐八项服务组件与 `FoundationRoot`）；均由 Unity 编辑器 API 创建并生成配对 `.meta`。
-- 常驻策略：`0_Setup` 作为常驻首场景且不卸载，`ISceneService` 仅对 `1_MainContent` 做 Additive 加载/卸载/切换；`FoundationRoot.keepAliveAcrossScenes = false` 为默认值，另保留该序列化开关供 `DontDestroyOnLoad` 方案使用（启用时对根对象生效）。Build Settings 登记 `0_Setup`、`1_MainContent`、`SampleScene`；`SampleScene` 保留作最小验证场景。
+- 场景与预制体（#80 修正后终态）：`Assets/Scenes/0_Setup.unity`（根 `0_Setup` 下含 `FoundationServices` 预制体实例）；`Assets/Scenes/1_MainContent.unity`（根 `1_MainContent` 仅业务对象）；`Assets/Prefabs/Foundation/FoundationServices.prefab`（根物体挂齐八项服务组件与 `FoundationRoot`，子物体 `MainCamera` 与 `EventSystem`）；均由 Unity 编辑器 API 创建/修改并生成配对 `.meta`。原 `Assets/Scenes/SampleScene.scene` 已按负责人要求移除并在同批清理全部引用。
+- 常驻与启动切换（#80 修正后终态）：`FoundationRoot` 在 `Awake` 脱离启动场景根并对 `FoundationServices` 物体调用 `DontDestroyOnLoad`，不再保留 `keepAliveAcrossScenes` 开关；启动协程按序初始化八项服务并应用配置后，Additive 加载 `1_MainContent` → `ISceneService.SetActiveScene("1_MainContent")` → `ISceneService.UnloadAsync("0_Setup")`，最后进入 `Running`。Build Settings 仅登记 `0_Setup`、`1_MainContent`。
 - 受控入口：`FoundationServices.Get<T>()` / `TryGet<T>()` / `Require<T>()` / `IsReady<T>()`，兼容 `FoundationRoot.Current`、`FoundationRoot.Services`、`FoundationRoot.GetService<T>()`；初始化顺序由各服务的 `InitializationOrder`（10/20/30/40/50/60/70/80）决定，退出时逆序 `Shutdown`（#78 返工后已删除 `FoundationRoot.ServiceOrder` 与 `BindDependencies()`）；所有成员按「序列化参数 → 公开参数 → 私有参数 → 常量 → 事件 → 生命周期 → 静态方法 → 私有方法 → 公开方法 → 工具方法」的 Unity 写作顺序排布。
 - 测试程序集 `Framework.Tests.EditMode`、`Framework.Tests.PlayMode` 与手动协程泵 `CoroutinePump` 已落盘；CLI 线协议/端口/鉴权及第三方包接入仍按 §6.2 保持未决，未写死。
 
@@ -87,6 +87,12 @@
 - 新增 `FoundationServiceBase<TContract> : MonoBehaviour, IFoundationService`（`TContract : class, IFoundationService`），统一实现状态机、`Initialize`/`Shutdown` 幂等模板方法、受跟踪服务协程与清理动作、日志门面与 Unity 生命周期；八项服务改为 `FoundationServiceBase<I*Service>, I*Service` 的非泛型具体子类（C# 不允许直接从类型参数继承，故具体子类保留接口声明），删除各服务重复的 `_initialized`、`OnDestroy`、状态标记与事件解绑样板。
 - 新增静态服务门面 `FoundationServices`（`Get<T>`/`TryGet<T>`/`Require<T>`/`IsReady<T>`/`All`），以按接口类型与具体类型建索引的注册表支撑 O(1) 定位；服务 `Awake` 自注册、`OnDestroy` 自注销；保留 `FoundationRoot.Current.GetService<T>()` 转调该门面以兼容既有调用。
 - `FoundationRoot` 删除字符串顺序表 `ServiceOrder` 与硬编码具体实现的 `BindDependencies()`，改为按服务的 `InitializationOrder` 排序、逐服务 try/catch 异常隔离、按 `stopOnServiceFailure` 进入 `FoundationStartupState.Failed` 并写 `StartupError`，`OnApplicationQuit`/`OnDestroy` 逆序单次 `Shutdown`；依赖改由各服务在 `OnBind()` 中经 `FoundationServices` 自取（如输入服务获取 `ICameraService`）。
+
+**场景加载与常驻结构修正（2026-12-23，[issue #80](https://github.com/kuaizhongqiang/Framework_1222/issues/80)）**：负责人指出 `0_Setup` 初始化后应卸载、`MainCamera` 应为常驻物体子物体且需有 `EventSystem`，并已手动移除 `SampleScene`：
+- `FoundationRoot` 在 `Awake` 中先解除与 `0_Setup` 根物体的父子关系，再对 `FoundationServices` 物体调用 `DontDestroyOnLoad`（同时带上其子物体 `MainCamera` 与 `EventSystem`）；删除 `keepAliveAcrossScenes` 字段。启动成功应用配置后 Additive 加载 `1_MainContent`，将其设为活动场景后卸载 `0_Setup`；内容场景加载失败时不卸载 `0_Setup` 并记录 `StartupError`。
+- `ISceneService` 新增 `SetActiveScene(string sceneKey)`（已为活动场景时幂等返回成功；未知键/未加载/切换失败返回类型化错误）；`UnloadAsync` 成功后场景状态回到 `Idle`；默认登记移除 `SampleScene`，仅登记 `0_Setup` 与 `1_MainContent`。
+- `FoundationCameraService` 初始化时优先扫描自身常驻根（`transform.root`）再扫描已加载场景，并按实例去重，确保 `MainCamera` 作为常驻子物体时被正确识别且不重复创建相机/AudioListener。
+- 预制体新增子物体 `MainCamera`（`Camera` + `AudioListener` + `UniversalAdditionalCameraData`，tag `MainCamera`）与 `EventSystem`（`EventSystem` + `StandaloneInputModule`）；`0_Setup` 场景移除独立 `Main Camera`；`EditorBuildSettings` 仅保留 `0_Setup` 与 `1_MainContent`；`Assets/Scenes/SampleScene.scene` 及 `.meta` 删除。
 
 ## 3. 详细方案
 
@@ -105,13 +111,13 @@
 
 **场景分层（路径与根对象命名为拟定）**：
 
-- `Assets/Scenes/0_Setup.unity`：启动场景，应用启动即进入并常驻。场景根级对象拟定命名为 `0_Setup`，其上承载 `FoundationServices` 预制体实例；该场景承载组合根与八项服务的 MonoBehaviour 组件，不承载业务内容。
-- `Assets/Scenes/1_MainContent.unity`：业务内容场景，底座初始化完成后由场景服务（`ISceneService`）按需加载、切换或卸载。场景根级对象拟定命名为 `1_MainContent`，只放业务对象，不挂任何底座服务组件。
-- 场景切换只发生在 `1_MainContent` 及其内容；`0_Setup` 常驻，服务组件与服务持有的数据/缓存/订阅不因 `1_MainContent` 加载、切换或卸载而丢失。
+- `Assets/Scenes/0_Setup.unity`：启动场景，应用启动即进入；初始化完成后由组合根加载 `1_MainContent` 并卸载本场景。场景根对象 `0_Setup` 下挂 `FoundationServices` 预制体实例；该场景只承载启动装配，不承载业务内容。
+- `Assets/Scenes/1_MainContent.unity`：业务内容场景，底座初始化完成后由场景服务（`ISceneService`）加载为活动场景，运行期可切换、重载或卸载。场景根对象 `1_MainContent` 只放业务对象，不挂任何底座服务组件。
+- `FoundationServices` 预制体实例在进入运行后脱离 `0_Setup` 场景根并 `DontDestroyOnLoad`，其子物体 `MainCamera` 与 `EventSystem` 随之一并常驻；服务组件与服务持有的数据/缓存/订阅不因 `0_Setup` 卸载或 `1_MainContent` 加载、切换、重载而丢失。
 
 **服务预制体（拟定路径 `Assets/Prefabs/Foundation/FoundationServices.prefab`）**：
 
-- 预制体根节点为空 GameObject（Transform 与挂载组件，不含业务模型或渲染内容），挂八项服务的 MonoBehaviour 实现（数据、相机、输入、资产、音频、场景、CLI、JS-bridge）与 `FoundationRoot` 组合根。
+- 预制体根物体 `FoundationServices` 为空 GameObject（Transform 与挂载组件，不含业务模型或渲染内容），挂八项服务的 MonoBehaviour 实现（数据、相机、输入、资产、音频、场景、CLI、JS-bridge）与 `FoundationRoot` 组合根；其子物体包含唯一的主相机 `MainCamera`（`Camera` + `AudioListener` + `UniversalAdditionalCameraData`，tag `MainCamera`）与 UI 输入所需的 `EventSystem`（`EventSystem` + `StandaloneInputModule`）。
 - 每项服务实现既有 `I*Service` 接口与 `IFoundationService`，对应组件实例自身持有本服务的数据、缓存、订阅与协程（数据自持）；服务之间通过接口注入协作，不通过 `FindObjectOfType` 相互发现，不 `new` 出第二份服务实例。
 - 调用方经静态服务门面 `FoundationServices.Get<T>()` / `TryGet<T>()` / `Require<T>()` / `IsReady<T>()` 按接口类型或具体类型 O(1) 获取服务（服务在 `Awake` 自注册、`OnDestroy` 自注销，无需 `FindObjectOfType` / `FindGameObject`），亦可经 `FoundationRoot.Current.GetService<T>()`（转调同一门面）或初始化时的接口注入获取；`FoundationRoot.Services` 仍提供按初始化顺序排列的只读服务列表。
 - Inspector 只暴露最小必需引用（如可注入日志门面、数据根/资产根或配置引用），不摆放业务对象引用；具体字段名、类型与可见性为拟定。
@@ -119,19 +125,19 @@
 
 **Unity 生命周期**：
 
-- `Awake`：基类 `FoundationServiceBase<TContract>` 统一将服务自注册到 `FoundationServices` 并调用 `OnServiceAwake()`；各服务只绑定/读取自身 Inspector 配置引用，不跨服务调用或解析其他服务。`FoundationRoot.Awake` 收集本对象上的服务、按 `InitializationOrder` 排序并登记到同一门面。
+- `Awake`：基类 `FoundationServiceBase<TContract>` 统一将服务自注册到 `FoundationServices` 并调用 `OnServiceAwake()`；各服务只绑定/读取自身 Inspector 配置引用，不跨服务调用或解析其他服务。`FoundationRoot.Awake` 检查单例、将 `FoundationServices` 物体解除父级后调用 `DontDestroyOnLoad`（使自身及 `MainCamera`/`EventSystem` 子物体常驻），收集本对象上的服务、按 `InitializationOrder` 排序并登记到同一门面。
 - `OnEnable`：基类调用 `OnServiceEnabled()`；各服务订阅自身内部事件/回调；不在此阶段启动需要其他服务的流程。
-- `Start`：`FoundationRoot` 启动启动协程，按 `InitializationOrder` 顺序初始化：数据（10）→ CLI（20）→ JS-bridge（30）→ 相机（40）→ 输入（50）→ 资产（60）→ 音频（70）→ 场景（80）；各服务在 `Initialize()` 中先经 `OnBind()` 从 `FoundationServices` 解析依赖，再执行 `OnInitialize()`，基类将状态由 `Created → Initializing → Ready`，异常则置 `Failed` 并上抛。数据服务完成后由组合根读取配置并调用 `ICliService.ApplyConfig`；最后按需加载 `1_MainContent`。所有步骤以协程（`IEnumerator`、`CoroutineOperation<T>`、`StartCoroutine` 或可泵送调度）驱动，不使用 `Task`/`async-await`/`CancellationToken`（F-11）。
+- `Start`：`FoundationRoot` 启动启动协程，按 `InitializationOrder` 顺序初始化：数据（10）→ CLI（20）→ JS-bridge（30）→ 相机（40）→ 输入（50）→ 资产（60）→ 音频（70）→ 场景（80）；各服务在 `Initialize()` 中先经 `OnBind()` 从 `FoundationServices` 解析依赖，再执行 `OnInitialize()`，基类将状态由 `Created → Initializing → Ready`，异常则置 `Failed` 并上抛。全部服务 `Ready` 后由组合根读取配置并调用 `ICliService.ApplyConfig`；随后 Additive 加载 `1_MainContent`，调用 `ISceneService.SetActiveScene("1_MainContent")` 将其设为活动场景，再调用 `ISceneService.UnloadAsync("0_Setup")` 卸载启动场景，最后进入 `Running`；内容场景加载失败时保留 `0_Setup` 并记录 `StartupError`（`stopOnServiceFailure` 为 true 时进入 `Failed`）。所有步骤以协程（`IEnumerator`、`CoroutineOperation<T>`、`StartCoroutine` 或可泵送调度）驱动，不使用 `Task`/`async-await`/`CancellationToken`（F-11）。
 - `Update`：只保留输入轮询与 CLI 轮询等逐帧职责，不在 `Update` 中执行初始化、场景加载或业务编排。
 - `OnDisable`：基类调用 `OnServiceDisabled()`；各服务退订本组件在 `OnEnable` 注册的事件/回调。
 - `OnDestroy`：`FoundationRoot` 在 `OnDestroy`/`OnApplicationQuit` 中按与初始化相反的顺序调用八项服务的 `Shutdown` 并自注销；基类 `Shutdown()` 幂等且停止本服务通过 `StartServiceCoroutine` 启动的全部协程、执行 `TrackCleanup` 清理动作，再由子类 `OnShutdown()` 清空缓存与订阅，状态进入 `Disposed`；不向 StreamingAssets 写回数据。组件销毁顺序不确定的问题由幂等基类消除，不会发生双重 `Shutdown`。
-- `0_Setup` 常驻策略：拟定采用 `DontDestroyOnLoad` 或“`0_Setup` 作为常驻首场景且不卸载”的策略，具体采用哪一种、`DontDestroyOnLoad` 的挂载对象范围与场景切换实现方式为拟定/未决，待实现首改确认（§6.2）。无论采用哪种策略，`1_MainContent` 可切换且不丢服务数据是已拍板要求。
+- 常驻策略（#80 固化）：由 `FoundationRoot` 对 `FoundationServices` 物体调用 `DontDestroyOnLoad` 实现常驻，`MainCamera` 与 `EventSystem` 为其子物体随之一并常驻；`0_Setup` 场景在初始化完成后卸载，仅 `1_MainContent` 留在运行期场景集合中。`1_MainContent` 可切换、重载且不丢服务数据。
 - 数据自持的可观察后果：切换或重载 `1_MainContent` 后，数据缓存、已加载资产句柄、音频状态、相机/输入注册等仍由常驻服务持有；`1_MainContent` 中的业务对象在场景卸载时自行清理对服务的引用与订阅，不要求服务重新初始化。
 
 **资产纪律**：
 
 - `.scene`、`.prefab` 与配对 `.meta` 一律由 Unity 编辑器/MCP 创建并生成，不手写、不伪造 GUID 或序列化内容（根 [AGENTS.md](../../AGENTS.md) §3 第 4 条、§7.2）。
-- 现有 `Assets/Scenes/SampleScene.scene` 的处置（保留作测试/最小验证场景，或改造为 `0_Setup`）为拟定/未决，待实现首改确认（§6.2）；确认前不删除、不改名、不手改该场景，场景服务对其默认登记维持 §3.4.6 拟定口径。
+- 原 `Assets/Scenes/SampleScene.scene`（及 `.meta`）已按负责人要求移除；`FoundationSceneService` 默认登记、Build Settings、测试与文档中的引用同批清理，不再保留该场景。
 
 ### 3.1 实施顺序与工作包
 
@@ -248,7 +254,7 @@ namespace Framework.Runtime.Foundation
 
 **Unity 侧异步口径（已拍板，F-11；总体方案 §3.7、审查 R-C32）**：Unity 内部调用的 C# 异步一律使用协程（`IEnumerator` + `StartCoroutine` 或可泵送协程调度），不使用 `Task` / `async-await`，接口中不出现 Task 风格的 `CancellationToken`；各服务的异步操作统一返回 `CoroutineOperation<T>`，协程处理器返回 `IEnumerator` 并以完成回调回传结果。调用方在协程中写 `var op = service.LoadAsync(...); yield return op.Routine;` 后读取 `op.Result`，或 `StartCoroutine(op.Routine)` 后按 `IsDone`/事件驱动；取消通过 `op.Cancel()` 或停止调用方协程发起，不直接杀死服务内其它协程。操作完成时 `Result` 必为类型化结果（如 `DataResult<T>`/`AssetResult<T>`/`SceneOperationResult`/`BridgeResponse`），取消或失败以对应结果类型的错误码承载（如 `ERR_OPERATION_CANCELLED`），不做阻塞等待、不用 `Task.Wait`/`GetAwaiter()`。纯 .NET 核心（阶段 7 `CircuitCore` 及 `noEngineReferences=true` 测试）、Editor-only 工具、Node CLI 服务与 Web/Electron JS 不在此限，按各自运行时约定处理。
 
-**组合根（已按 #78 定稿）**：按 F-12，`FoundationRoot` 挂载于 `0_Setup` 的 `FoundationServices` 预制体实例上，是唯一组合根：按服务的 `InitializationOrder` 排序（§3.0），逐服务 `try/catch` 隔离初始化异常，失败时写 `FoundationStartupState.Failed` 与 `StartupError`（错误码 `ERR_SERVICE_INIT_FAILED`），按 `stopOnServiceFailure` 决定是否中止启动；启动流程以协程驱动（`StartCoroutine` 或可泵送调度），通过 `FoundationServices` 静态门面与 `FoundationRoot.Services` / `GetService<T>()` 暴露只读访问，`OnApplicationQuit`/`OnDestroy` 逆序 `Shutdown` 并自注销。组合根不再硬编码任何具体服务实现类型，也不含通用 DI 容器，只做生命周期装配，不持有业务数据、不含业务逻辑、不定义后续阶段的场景/步骤架构。全局单例语义仅体现为“应用生命周期内唯一实例”，`DontDestroyOnLoad` 或常驻首场景策略见 §2.3 实现首改确认。
+**组合根（已按 #78 定稿）**：按 F-12，`FoundationRoot` 挂载于 `0_Setup` 的 `FoundationServices` 预制体实例上，是唯一组合根：按服务的 `InitializationOrder` 排序（§3.0），逐服务 `try/catch` 隔离初始化异常，失败时写 `FoundationStartupState.Failed` 与 `StartupError`（错误码 `ERR_SERVICE_INIT_FAILED`），按 `stopOnServiceFailure` 决定是否中止启动；启动流程以协程驱动（`StartCoroutine` 或可泵送调度），通过 `FoundationServices` 静态门面与 `FoundationRoot.Services` / `GetService<T>()` 暴露只读访问，`OnApplicationQuit`/`OnDestroy` 逆序 `Shutdown` 并自注销。组合根不再硬编码任何具体服务实现类型，也不含通用 DI 容器，只做生命周期装配，不持有业务数据、不含业务逻辑、不定义后续阶段的场景/步骤架构。全局单例语义仅体现为“应用生命周期内唯一实例”，`FoundationServices` 物体 `DontDestroyOnLoad` 常驻与启动场景切换流程见 §2.3、§3.0。
 
 **错误与诊断（拟定）**：可预期的失败（缺文件、schema 不符、加载失败、越界/忙、取消等）返回类型化结果（如 `DataResult<T>`/`AssetResult<T>`/`SceneOperationResult`，含 `Ok` 与 `Errors`）；协程操作的最终结果经 `CoroutineOperation<T>.Result` 读取，不通过 `Task`/异常传播正常失败；参数错误等契约违规抛出异常。统一日志门面拟定类型为 `IFoundationLogger`（见上），服务与后续业务不直接散布 `Debug.Log`；具体实现可注入到服务/业务，测试通过注入的日志接收器断言诊断与错误码。错误码使用 `ERR_<域>_<原因>` 形式，例如 `ERR_DATA_SCHEMA_UNSUPPORTED`、`ERR_DATA_PATH_INVALID`、`ERR_SCENE_BUSY`、`ERR_POOL_EXHAUSTED`、`ERR_OPERATION_CANCELLED`。
 
@@ -437,13 +443,14 @@ public interface ISceneService : IFoundationService
     CoroutineOperation<SceneOperationResult> LoadAsync(string sceneKey, SceneLoadMode mode);
     CoroutineOperation<SceneOperationResult> UnloadAsync(string sceneKey);
     CoroutineOperation<SceneOperationResult> SwitchAsync(string sceneKey);
+    SceneOperationResult SetActiveScene(string sceneKey);
     event Action<SceneStateChangedEventArgs> StateChanged;
 }
 ```
 
-- 行为约定（拟定）：`SceneLoadMode` 为 `Single`/`Additive`；状态 `Idle/Loading/Loaded/Unloading/Failed`；同一时刻只允许一个进行中的加载/卸载/切换操作，并发请求以 `ERR_SCENE_BUSY` 拒绝而非排队或静默丢弃；`LoadAsync`/`UnloadAsync`/`SwitchAsync` 均返回 `CoroutineOperation<SceneOperationResult>`，由 Unity 场景异步加载（`SceneManager.LoadSceneAsync` 等）协程驱动，调用方 `yield return op.Routine` 后读 `op.Result`，取消用 `op.Cancel()`（释放占用并按 `ERR_OPERATION_CANCELLED` 返回），不使用 `Task`/`async-await`/`CancellationToken`；同步 `Load` 仅用于本地小场景且不占用异步操作槽位。`SwitchAsync` 语义为卸载当前主场景并按 `Single` 加载目标（或等价切换，实现时固定并测试）。场景键到实际场景名/路径的注册表由 `RegisterScene`/`UnregisterScene` 显式维护，并由内部最小配置在 `Initialize` 时默认登记现有 `SampleScene`（拟定键 `SampleScene` → `Assets/Scenes/SampleScene.scene`；`SampleScene` 保留或改造为 `0_Setup` 的处置为拟定，见 §3.0、§6.2）；启动场景 `0_Setup` 常驻，底座初始化完成后由本服务按需加载/切换业务内容场景 `1_MainContent`（拟定路径见 §3.0、§3.5）。空键或重复登记按错误拒绝，未知场景键拒绝加载，注销不存在的键幂等或返回约定错误。阶段 1 仅以现有 `SampleScene` 做最小验证，场景目录数据文件与 schema 留待内容阶段按 #13 定义，不在底座编造业务场景；“资产管理后的场景加载”保留资产依赖钩子（加载场景前通过 `IAssetService` 确保所需资产），具体资产清单格式待业务阶段定义。
-- 生命周期：`Initialize` 建立注册表（最小内部配置默认登记 `SampleScene`）与状态机；运行期执行加载/卸载/切换并维护当前场景集合；`Shutdown` 停止进行中协程/操作、清理事件与自身状态。
-- 最小验证：注入假加载器的状态机与事件、注册/注销/未知场景键错误、并发拒绝（用 EditMode 手动协程泵驱动 `CoroutineOperation.Routine`）；Unity PlayMode 下对 `SampleScene` 的 Additive 加载/卸载与切换待编辑器可用时执行，当前未验证。
+- 行为约定（#80 更新）：`SceneLoadMode` 为 `Single`/`Additive`；状态 `Idle/Loading/Loaded/Unloading/Failed`；同一时刻只允许一个进行中的加载/卸载/切换操作，并发请求以 `ERR_SCENE_BUSY` 拒绝而非排队或静默丢弃；`LoadAsync`/`UnloadAsync`/`SwitchAsync` 均返回 `CoroutineOperation<SceneOperationResult>`，由 Unity 场景异步加载（`SceneManager.LoadSceneAsync` 等）协程驱动，调用方 `yield return op.Routine` 后读 `op.Result`，取消用 `op.Cancel()`（释放占用并按 `ERR_OPERATION_CANCELLED` 返回），不使用 `Task`/`async-await`/`CancellationToken`；同步 `Load` 仅用于本地小场景且不占用异步操作槽位。`UnloadAsync` 成功后场景状态回到 `Idle`；`SwitchAsync` 语义为按 `Single` 加载目标场景（Unity 自动卸载其余普通场景，常驻物体保留）。`SetActiveScene(sceneKey)` 将已加载场景设为活动场景（已为活动场景时幂等成功；未知键、未加载或切换失败返回类型化 `SceneOperationResult` 错误）。场景键到实际场景名/路径的注册表由 `RegisterScene`/`UnregisterScene` 显式维护，`Initialize` 时默认登记 `0_Setup`（`Assets/Scenes/0_Setup.unity`）与 `1_MainContent`（`Assets/Scenes/1_MainContent.unity`）；`SampleScene` 已移除且不再默认登记。启动时由 `FoundationRoot` 加载 `1_MainContent`、设为活动场景并卸载 `0_Setup`（见 §3.0、§3.5）。空键或重复登记按错误拒绝，未知场景键拒绝加载，注销不存在的键返回错误。场景目录数据文件与 schema 留待内容阶段按 #13 定义，不在底座编造业务场景；“资产管理后的场景加载”保留资产依赖钩子（加载场景前通过 `IAssetService` 确保所需资产），具体资产清单格式待业务阶段定义。
+- 生命周期：`Initialize` 建立注册表（最小内部配置默认登记 `0_Setup`、`1_MainContent`）与状态机；运行期执行加载/卸载/切换/设为活动场景并维护当前场景集合；`Shutdown` 停止进行中协程/操作、清理事件与自身状态。
+- 最小验证：注入假加载器的状态机与事件、注册/注销/未知场景键错误、并发拒绝、`SetActiveScene` 错误路径（用 EditMode 手动协程泵驱动 `CoroutineOperation.Routine`）；PlayMode 验证默认登记不含 `SampleScene`、启动后 `1_MainContent` 为活动场景、`SwitchAsync` 重载与 `SetActiveScene` 幂等。
 
 #### 3.4.7 CLI 服务（CLI）
 
@@ -502,26 +509,25 @@ public readonly struct BridgeMessage
 
 ### 3.5 关键流程
 
-1. **启动**：应用从常驻启动场景 `Assets/Scenes/0_Setup.unity`（见 §3.0）启动，入口为场景根对象 `0_Setup` 上 `FoundationServices` 预制体实例所挂的 `FoundationRoot`。各服务组件先经 `Awake` 自注册到 `FoundationServices` 并绑定/读取自身 Inspector 引用、经 `OnEnable` 订阅内部事件（不跨服务依赖）；`FoundationRoot` 在 `Start` 启动启动协程（`StartCoroutine` 或可泵送调度）→ 按 `InitializationOrder` 依次初始化八项服务（数据 10 → CLI 20 → JS-bridge 30 → 相机 40 → 输入 50 → 资产 60 → 音频 70 → 场景 80，各自在 `OnBind()` 中自取依赖）→ 全部服务 `Ready` 后读取配置 `var cfgOp = data.GetWebConfigAsync(); yield return cfgOp.Routine;` → 以 `cfgOp.Result` 调用 `cli.ApplyConfig(...)`（仅当 `Result.Ok && Result.Value.cliEnabled` 才允许后续进入连接流程，否则 `Disabled`）→ 按需加载业务内容场景 `Assets/Scenes/1_MainContent.unity`（由场景服务加载/切换）→ 进入运行态。任一服务初始化失败由组合根记录诊断并置 `FoundationStartupState.Failed` 与 `StartupError`，不静默忽略；CLI 配置问题不阻塞其他服务启动（回退关闭）。启动与所有 Unity 侧异步步骤均以 `IEnumerator` 协程驱动，不使用 `Task`/`async-await`（F-11）。
+1. **启动**：应用从 `Assets/Scenes/0_Setup.unity`（见 §3.0）启动，入口为 `FoundationServices` 预制体实例所挂的 `FoundationRoot`。`FoundationRoot.Awake` 脱离 `0_Setup` 场景根并对自身物体 `DontDestroyOnLoad`；各服务组件经 `Awake` 自注册到 `FoundationServices` 并绑定/读取自身 Inspector 引用、经 `OnEnable` 订阅内部事件（不跨服务依赖）；`FoundationRoot` 在 `Start` 启动启动协程（`StartCoroutine` 或可泵送调度）→ 按 `InitializationOrder` 依次初始化八项服务（数据 10 → CLI 20 → JS-bridge 30 → 相机 40 → 输入 50 → 资产 60 → 音频 70 → 场景 80，各自在 `OnBind()` 中自取依赖；相机服务优先扫描自身常驻根识别 `MainCamera`）→ 全部服务 `Ready` 后读取配置 `var cfgOp = data.GetWebConfigAsync(); yield return cfgOp.Routine;` → 以 `cfgOp.Result` 调用 `cli.ApplyConfig(...)`（仅当 `Result.Ok && Result.Value.cliEnabled` 才允许后续进入连接流程，否则 `Disabled`）→ Additive 加载业务内容场景 `Assets/Scenes/1_MainContent.unity` → `ISceneService.SetActiveScene("1_MainContent")` 设为活动场景 → `ISceneService.UnloadAsync("0_Setup")` 卸载启动场景 → 进入运行态。内容场景加载失败时保留 `0_Setup` 并记录 `StartupError`；任一服务初始化失败由组合根记录诊断并置 `FoundationStartupState.Failed` 与 `StartupError`，不静默忽略；CLI 配置问题不阻塞其他服务启动（回退关闭）。启动与所有 Unity 侧异步步骤均以 `IEnumerator` 协程驱动，不使用 `Task`/`async-await`（F-11）。
 2. **数据读取**：调用 `var op = IDataService.LoadAsync<T>(relativePath)`，在协程中 `yield return op.Routine`（或由数据服务调度）→ 校验相对路径与文件名 → 查缓存或单飞加载 → 按平台选择 `File` / `UnityWebRequest` 协程读取 UTF-8 → 解析并先校验顶层 `schemaVersion` → 绑定 `T` → 持有只读结果，操作 `IsDone` 后经 `op.Result` 返回 `DataResult<T>`；任一步失败返回类型化错误且不返回部分数据，取消用 `op.Cancel()`。运行期不写回 StreamingAssets。
 3. **用户数据写入**：调用方通过 `IUserDataStore` 写键值；Unity 侧落 `PlayerPrefs`；Web 壳侧由阶段 4 写 `IndexedDB`；不写入数据根。
 4. **CLI 开关**：配置 `webConfig.cliEnabled = false`（拟定）→ `ICliService` 处于 `Disabled`，无连接；`true` 时由协议拍板结果驱动 Unity 轮询（阶段 1 的 Unity 客户端；`cli/` Node 服务端由阶段 4 按阶段 1 契约实现），轮询与命令处理以协程/协程处理器驱动；纯浏览器不拉起本地服务；Electron 宿主（阶段 4）在打包前后读取该值并管理 Node CLI 服务的启动/停止与状态展示，不裁决协议。
 5. **JS ↔ Unity**：JS 经 `SendMessage('FrameworkBridge', 'OnBridgeMessage', jsonString)` 入站 → 按 `messageType` 找处理器 → 返回/事件；Unity 在协程中 `yield return SendToJsAsync(...).Routine` 出站到 `.jslib` 导出函数 `FrameworkBridgeEmit` → `window.FrameworkBridge.onMessage`，读 `op.Result` 得 `BridgeResponse`；两侧名称同批变更。
 6. **交互与相机**：`IInputService` 轮询输入源 → 状态快照与 `Interaction` 事件 → 已注册 `IInteractable`；相机控制套件（fps/focus/third）仅通过 `ICameraService` 读取主相机、切换视角/背景；业务对交互的响应在后续阶段实现。
-7. **资产与场景**：业务/后续阶段在协程中 `yield return IAssetService.LoadAsync(...).Routine`，从 `op.Result` 取得带引用计数的 `AssetHandle` 并在结束时 `Release`；`ISceneService` 的异步加载/卸载/切换同样以 `CoroutineOperation<SceneOperationResult>` 驱动，加载前通过资产钩子确保依赖资产，再加载、增删或切换场景并发出状态事件；场景结构按 §3.0，底座初始化后按需加载 `1_MainContent`，业务场景操作只影响 `1_MainContent`。
-8. **关闭**：`FoundationRoot` 在 `OnDestroy` 逆序 `Shutdown` 八项服务，停协程并清空缓存/订阅；注销桥/CLI 处理器与轮询、释放资产/音频/相机句柄与订阅；测试断言无残留订阅与句柄泄漏。场景卸载边界：只卸载 `1_MainContent` 及业务对象，不卸载 `0_Setup`、不销毁常驻服务组件与其持有的数据/缓存/订阅；`0_Setup` 仅在应用退出时随生命周期终止。
+7. **资产与场景**：业务/后续阶段在协程中 `yield return IAssetService.LoadAsync(...).Routine`，从 `op.Result` 取得带引用计数的 `AssetHandle` 并在结束时 `Release`；`ISceneService` 的异步加载/卸载/切换/设为活动场景同样以 `CoroutineOperation<SceneOperationResult>`/`SceneOperationResult` 驱动，加载前通过资产钩子确保依赖资产，再加载、增删或切换场景并发出状态事件；场景结构按 §3.0，底座初始化后加载并激活 `1_MainContent`、卸载 `0_Setup`，业务场景操作只影响 `1_MainContent`。
+8. **关闭**：`FoundationRoot` 在 `OnDestroy`/`OnApplicationQuit` 逆序 `Shutdown` 八项服务，停协程并清空缓存/订阅；注销桥/CLI 处理器与轮询、释放资产/音频/相机句柄与订阅；测试断言无残留订阅与句柄泄漏。场景卸载边界：`0_Setup` 在启动完成后卸载，仅 `FoundationServices` 常驻物体（含 `MainCamera`、`EventSystem` 子物体）与八项服务实例及其数据/缓存/订阅存活；运行期业务场景操作只卸载/切换 `1_MainContent` 及业务对象；常驻物体仅在应用退出时随生命周期终止。
 
 ### 3.6 目录、程序集与命名约定（拟定）
 
 ```text
 Assets/
   Scenes/
-    SampleScene.scene              # 现有；保留或改造为 0_Setup 的处置为拟定（§3.0、§6.2）
-    0_Setup.unity                  # 拟定路径；启动/常驻场景，根对象 0_Setup 挂 FoundationServices 预制体实例
-    1_MainContent.unity            # 拟定路径；业务内容场景，根对象 1_MainContent 只放业务对象、不挂服务组件
+    0_Setup.unity                  # 启动场景，根对象 0_Setup 挂 FoundationServices 预制体实例；初始化完成后卸载
+    1_MainContent.unity            # 业务内容场景，根对象 1_MainContent 只放业务对象、不挂服务组件
   Prefabs/
     Foundation/
-      FoundationServices.prefab    # 拟定路径；空 GameObject，挂八项服务组件与 FoundationRoot
+      FoundationServices.prefab    # 根物体挂八项服务组件与 FoundationRoot，子物体 MainCamera 与 EventSystem；DontDestroyOnLoad 常驻
   Scripts/
     Framework.Runtime.asmdef        # 现有，程序集名保持 Framework.Runtime，不改名
     Foundation/
@@ -589,7 +595,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 
 ## 5. 验收标准与验证方法
 
-> 状态声明（2026-12-23 更新）：下表为验收判据；实际执行结果记录于阶段 1 PR 正文与关联 issue（#22/#23/#24/#27/#28、返工 #78）。`node .github/scripts/check.mjs` 通过；Unity 编辑器刷新编译 Console 0 错误；EditMode 22/22 通过、PlayMode 2/2 通过；WebGL 浏览器真实桥/CLI 联调、Cinemachine/Input System/AA/AB 第三方包接入仍按 A1/A3/T-PKG-01 标为未验证，补验条件见 §5.3 与 §6.2。
+> 状态声明（2026-12-23 更新）：下表为验收判据；实际执行结果记录于阶段 1 PR 正文与关联 issue（#22/#23/#24/#27/#28、返工 #78、场景流程修正 #80）。`node .github/scripts/check.mjs` 通过；Unity 编辑器刷新编译 Console 0 错误；EditMode 22/22 通过、PlayMode 2/2 通过（#80 后复跑）；WebGL 浏览器真实桥/CLI 联调、Cinemachine/Input System/AA/AB 第三方包接入仍按 A1/A3/T-PKG-01 标为未验证，补验条件见 §5.3 与 §6.2。
 
 ### 5.1 验收标准（对应 #19“底座接口/数据结构/最小验证可跑”）
 
@@ -602,17 +608,17 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | A5 | 最小验证可跑 | §5.3 测试清单中标记为阶段 1 可执行的 EditMode 测试在 Unity Test Runner 运行并通过（协程操作由手动协程泵驱动）；PlayMode/集成项在 Unity 可用时执行并留证；未执行项逐条标“未验证”与补验条件 |
 | A6 | Unity 编译与 Console | 编辑器刷新/导入后 Console 无新增编译错误，`.meta` 由 Unity 生成且配对；未实机验证前不得写通过 |
 | A7 | 门禁与流程 | 本地 `node .github/scripts/check.mjs` 通过，PR `static-gate` 绿色，PR 关联 issue 并写明验证证据；R1 阶段退出审查按 [审查阶段方案](99-review-stage-plan.md) 通过后进入阶段 2 |
-| A8 | 场景结构与生命周期 | 按 §3.0 由 Unity 编辑器/MCP 生成并经检查：`Assets/Scenes/0_Setup.unity` 与 `Assets/Scenes/1_MainContent.unity` 存在，`0_Setup` 根对象 `0_Setup` 挂载 `FoundationServices` 预制体实例，`1_MainContent` 根对象 `1_MainContent` 只放业务对象、不挂服务组件；`FoundationServices.prefab` 为空 GameObject 且挂齐八项服务组件与 `FoundationRoot`；八项服务继承 `FoundationServiceBase<I*Service>`、自身持有数据/缓存/订阅/协程，经 `FoundationServices.Get<T>()`（或 `FoundationRoot.Current.GetService<T>()`）按接口零场景搜索获取；状态机 `Created → Initializing → Ready → ShuttingDown → Disposed`（含 `Failed`）、幂等 `Initialize`/`Shutdown`、启动异常隔离与逆序单次 `Shutdown`、受跟踪协程停止与清理动作生效；`0_Setup` 常驻策略生效，`1_MainContent` 切换不丢服务数据；PlayMode 场景加载验证通过（未实施前全部标“未验证”） |
+| A8 | 场景结构与生命周期 | 按 §3.0 由 Unity 编辑器/MCP 生成/修改并经检查：`Assets/Scenes/0_Setup.unity` 与 `Assets/Scenes/1_MainContent.unity` 存在，`0_Setup` 根对象 `0_Setup` 挂载 `FoundationServices` 预制体实例，`1_MainContent` 根对象 `1_MainContent` 只放业务对象、不挂服务组件；`FoundationServices.prefab` 根物体挂齐八项服务组件与 `FoundationRoot`，子物体含 `MainCamera`（Camera + AudioListener，tag `MainCamera`）与 `EventSystem`（EventSystem + StandaloneInputModule）；八项服务继承 `FoundationServiceBase<I*Service>`、自身持有数据/缓存/订阅/协程，经 `FoundationServices.Get<T>()`（或 `FoundationRoot.Current.GetService<T>()`）按接口零场景搜索获取；状态机 `Created → Initializing → Ready → ShuttingDown → Disposed`（含 `Failed`）、幂等 `Initialize`/`Shutdown`、启动异常隔离与逆序单次 `Shutdown`、受跟踪协程停止与清理动作生效；`FoundationRoot` 脱离 `0_Setup` 场景根并对 `FoundationServices` 执行 `DontDestroyOnLoad`，初始化完成后 Additive 加载并激活 `1_MainContent`、卸载 `0_Setup`，`MainCamera`/`EventSystem` 随常驻物体保留且唯一；`1_MainContent` 切换/重载不丢服务数据；Build Settings 仅登记 `0_Setup`/`1_MainContent`，不残留 `SampleScene`；PlayMode 场景加载验证通过（#80 后已执行） |
 
 ### 5.2 验证层次与方法
 
 1. **静态门禁**：每次改动运行 `node .github/scripts/check.mjs`；检查文档链接、编码/换行、必需文件、`.meta` 配对、JSON 有效性、禁止入库物与过程台账。这是静态检查，不等于编译或运行验证。
 2. **Unity 导入与编译（未验证）**：由唯一持锁 agent 通过 Unity MCP 刷新工程并读取 Console；确认 `Framework.Runtime` 与测试程序集无编译错误、`StreamingAssets` 与 C# 文件均有 Unity 生成的 `.meta`。当前 PTC/无 MCP 时记为“未验证”，不启动第二编辑器或批处理实例。
 3. **单元测试（未验证）**：使用 `com.unity.test-framework` `1.1.33`，拟定在 `Assets/Tests/EditMode` 与 `Assets/Tests/PlayMode` 建立测试程序集（创建前按 `Assets/Scripts/AGENTS.md` 确认）。EditMode 用自写手动协程泵（递归驱动返回的 `IEnumerator`/`CoroutineOperation.Routine`，不依赖真实帧/真实时间，不使用 `Task.Wait`/`GetAwaiter`）做确定性断言；纯逻辑/假输入源/假传输/假提供者用例在 EditMode；`GameObject`、场景加载、`UnityWebRequest` 等运行时协程用例放 PlayMode，由 Unity 协程运行器或测试协程驱动。
-4. **最小集成与运行验证（未验证）**：编辑器内以协程读取 `framework-config.json`、加载 `SampleScene`、真实资产的加载/释放与音频状态；PlayMode 内验证 `0_Setup` 启动完成后按需加载 `1_MainContent`、卸载/切换只影响 `1_MainContent` 且服务数据保留（§3.0）；WebGL 浏览器内 JS-bridge/CLI 链路依赖阶段 4 构建与宿主，阶段 1 交付 C# 侧、`FrameworkBridge.jslib`（拟定）与 `ICliService`/开关契约（含假传输与手动协程泵测试），`cli/` Node 服务端与宿主/浏览器联动由阶段 4 在协议拍板后实现并联调补验，标“未验证”。
+4. **最小集成与运行验证（已执行项见 §5 状态声明；WebGL 仍标未验证）**：编辑器内以协程读取 `framework-config.json`、`0_Setup` 启动完成后加载并激活 `1_MainContent`、卸载 `0_Setup`，`FoundationServices` 常驻物体携带 `MainCamera`/`EventSystem`，`1_MainContent` 切换/重载后服务数据保留（§3.0）；真实资产加载/释放与音频状态保留待阶段后续扩展；WebGL 浏览器内 JS-bridge/CLI 链路依赖阶段 4 构建与宿主，阶段 1 交付 C# 侧、`FrameworkBridge.jslib`（拟定）与 `ICliService`/开关契约（含假传输与手动协程泵测试），`cli/` Node 服务端与宿主/浏览器联动由阶段 4 在协议拍板后实现并联调补验，标“未验证”。
 5. **MCP Console 验证安排**：实现 PR 提交前，由当前唯一持有 Unity MCP 的 agent 依次执行“刷新/编译 → 读取 Console（确认 0 新增编译错误）→ 运行测试（Unity Test Runner 或 MCP 测试入口）→ 记录结果”；证据写入 PR 正文或评论。若 MCP 不可用，按 #19 风险段处理：先提交可静态检查的代码/测试与文档，在 PR 中逐项标“未验证”并写明补验条件与 owner；不得伪造 Console 结果或测试通过记录。
 
-### 5.3 测试清单（阶段 1 计划，全部未执行）
+### 5.3 测试清单（阶段 1 清单；已执行项见行内标注与 §5 状态声明）
 
 | 编号 | 验证点 | 层次 | 通过判据 |
 | --- | --- | --- | --- |
@@ -636,18 +642,18 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | T-AS-02 | 资产缺失失败与错误事件 | EditMode | 手动泵驱动协程完成后返回类型化错误并派发失败事件；取消返回 `ERR_OPERATION_CANCELLED` |
 | T-AU-01 | 音频播放/暂停/恢复/停止状态机与事件 | EditMode | 状态与事件按约定一致 |
 | T-AU-02 | 总线音量/静音与句柄音量混合 | EditMode | 混合结果符合约定公式 |
-| T-SC-01 | 场景状态机、事件、注册/注销/未知场景、并发请求拒绝 | EditMode | 手动协程泵驱动 `LoadAsync`/`UnloadAsync`/`SwitchAsync` 协程；状态转换正确；最小配置默认登记 `SampleScene`；重复登记与未知键报错；并发返回 `ERR_SCENE_BUSY`；取消返回 `ERR_OPERATION_CANCELLED` |
-| T-SC-02 | `SampleScene` Additive 加载/卸载/切换 | PlayMode | 在 Unity 可用时以协程驱动执行并留证（当前未验证） |
-| T-SET-01 | `0_Setup`/`1_MainContent` 场景存在且层级正确 | 编辑器/MCP 检查 + PlayMode | `Assets/Scenes/0_Setup.unity`（拟定路径）根对象 `0_Setup` 挂 `FoundationServices` 预制体实例；`Assets/Scenes/1_MainContent.unity` 根对象 `1_MainContent` 只放业务对象、不挂底座服务组件（路径与对象名为拟定，实现首改确认；当前未验证） |
-| T-SET-02 | `FoundationServices.prefab` 为空 GameObject 且挂齐八项服务组件与 `FoundationRoot` | 编辑器/MCP 检查 | 预制体（拟定路径 `Assets/Prefabs/Foundation/FoundationServices.prefab`）不含业务/渲染内容；数据、相机、输入、资产、音频、场景、CLI、JS-bridge 八项服务组件与 `FoundationRoot` 各恰一份，组件实现既有接口并自身持有数据/缓存/订阅/协程（当前未验证） |
-| T-SET-03 | 服务数据跨 `1_MainContent` 加载/切换/卸载不丢 | PlayMode | 加载、切换或重载 `1_MainContent` 后，数据缓存、已加载资产句柄、音频状态、相机/输入注册等仍由常驻服务持有并可按接口读取；业务对象卸载不要求服务重新初始化（当前未验证） |
-| T-SET-04 | 生命周期顺序与逆序 `Shutdown` | EditMode/PlayMode | `Awake` 注册服务并仅绑定/读取自身配置引用、不跨服务依赖；`OnEnable` 订阅内部事件；`Start` 中 `FoundationRoot` 启动协程按 `InitializationOrder` 顺序初始化；`Update` 仅输入/CLI 轮询；`OnDisable` 退订；`OnDestroy`/`OnApplicationQuit` 逆序单次 `Shutdown` 八项服务并停受跟踪协程、清缓存/订阅；顺序可观察且无残留订阅与协程（EditMode 已实现 T_SET_04，PlayMode 待验证） |
+| T-SC-01 | 场景状态机、事件、注册/注销/未知场景、并发请求拒绝、设为活动场景 | EditMode | 手动协程泵驱动 `LoadAsync`/`UnloadAsync`/`SwitchAsync` 协程；状态转换正确（卸载成功后回到 `Idle`）；最小配置默认登记 `0_Setup`、`1_MainContent` 且不含 `SampleScene`；重复登记与未知键报错；`SetActiveScene` 未知键/未加载返回类型化错误；并发返回 `ERR_SCENE_BUSY`；取消返回 `ERR_OPERATION_CANCELLED`（已实现并通过） |
+| T-SC-02 | 场景注册表与内容场景切换 | PlayMode | 默认注册表仅含 `0_Setup`/`1_MainContent`，加载 `SampleScene` 返回 `ERR_SCENE_UNKNOWN_KEY`；启动后 `1_MainContent` 为活动场景，`SetActiveScene` 幂等；`SwitchAsync` 重载后常驻服务不重建（已实现并通过） |
+| T-SET-01 | `0_Setup`/`1_MainContent` 场景存在且层级正确 | 编辑器/MCP 检查 + PlayMode | `Assets/Scenes/0_Setup.unity` 根对象 `0_Setup` 下挂 `FoundationServices` 预制体实例（无独立 `Main Camera`）；`Assets/Scenes/1_MainContent.unity` 根对象 `1_MainContent` 只放业务对象、不挂底座服务组件；`SampleScene` 已移除（已检查） |
+| T-SET-02 | `FoundationServices.prefab` 挂齐八项服务组件、`FoundationRoot` 及 `MainCamera`/`EventSystem` 子物体 | 编辑器/MCP 检查 | 预制体 `Assets/Prefabs/Foundation/FoundationServices.prefab` 根物体挂八项服务组件与 `FoundationRoot` 各恰一份；子物体 `MainCamera`（Camera + AudioListener + URP 相机数据，tag `MainCamera`）与 `EventSystem`（EventSystem + StandaloneInputModule）；不含业务内容（已检查） |
+| T-SET-03 | 服务数据跨 `1_MainContent` 加载/切换/卸载不丢 | PlayMode | 启动后 `0_Setup` 已卸载、`1_MainContent` 已加载并激活；切换/重载 `1_MainContent` 后 `FoundationRoot.Current` 实例、数据缓存、相机/输入注册等仍由常驻服务持有并可按接口读取（已实现并通过） |
+| T-SET-04 | 生命周期顺序与逆序 `Shutdown` | EditMode/PlayMode | `Awake` 注册服务并仅绑定/读取自身配置引用、不跨服务依赖；`OnEnable` 订阅内部事件；`Start` 中 `FoundationRoot` 启动协程按 `InitializationOrder` 顺序初始化；`Update` 仅输入/CLI 轮询；`OnDisable` 退订；`OnDestroy`/`OnApplicationQuit` 逆序单次 `Shutdown` 八项服务并停受跟踪协程、清缓存/订阅；顺序可观察且无残留订阅与协程（EditMode 已实现 T_SET_04；PlayMode 启动与常驻链路已随 #80 验证） |
 | T-SET-07 | `FoundationServices` 静态门面 | EditMode | 按接口类型与具体类型 O(1) 解析，`TryGet`/`Require`/`IsReady` 正确，`Awake` 自注册、`OnDestroy` 自注销，不依赖 `FindObjectOfType`/`FindGameObject` |
 | T-SET-08 | 基类生命周期幂等与自注册 | EditMode | `Created → Ready → Disposed`，`Initialize`/`Shutdown` 重复调用各只执行一次，`OnDestroy` 不再触发第二次 `Shutdown` 并自注销 |
 | T-SET-09 | 服务初始化失败状态 | EditMode | `OnInitialize` 抛异常后服务进入 `Failed`，再次 `Initialize` 被拒绝，异常上抛供组合根隔离 |
 | T-SET-10 | 组合根启动失败隔离 | EditMode | 某服务初始化抛异常时 `FoundationRoot.State = Failed`、`StartupError.Code = ERR_SERVICE_INIT_FAILED`，按 `InitializationOrder` 其后的服务不初始化，已构造服务在销毁时逆序 `Shutdown` |
-| T-SET-05 | `0_Setup` 常驻策略 | PlayMode | 按实现首改确认的策略（`DontDestroyOnLoad` 或常驻首场景策略及挂载范围，拟定，见 §6.2）在场景切换后 `0_Setup` 与服务组件实例未被销毁，服务数据仍在（当前未验证） |
-| T-SET-06 | PlayMode 场景加载验证 | PlayMode | 从 `0_Setup` 启动，底座初始化完成后按需加载 `1_MainContent`；卸载/切换只影响 `1_MainContent`，不卸载 `0_Setup` 服务；全程以协程驱动（不以 `Task`/`async-await` 替代）；当前未验证 |
+| T-SET-05 | 常驻物体与启动场景切换 | PlayMode | 从 `0_Setup` 启动，`FoundationServices` 物体脱离场景根并进入 `DontDestroyOnLoad`；初始化成功后 Additive 加载 `1_MainContent`、设为活动场景并卸载 `0_Setup`；`MainCamera` 与 `EventSystem` 为其子物体并存活，相机与 AudioListener 各仅一个（已实现并通过） |
+| T-SET-06 | PlayMode 场景加载验证 | PlayMode | 启动完成后仅 `1_MainContent` 处于加载状态；`SwitchAsync` 重载 `1_MainContent` 后 `FoundationRoot.Current` 实例、状态 `Running`、服务数据与子物体保持不变；全程以协程驱动（不以 `Task`/`async-await` 替代）（已实现并通过） |
 | T-CLI-01 | 默认开关关闭 | EditMode | 未注入配置或 `ApplyConfig` 为 `Ok=false`/`cliEnabled=false` 时 `IsEnabled=false`、`State=Disabled`、不创建传输、不启动进程 |
 | T-CLI-02 | `ApplyConfig` 缺省/损坏回落与诊断 | EditMode | 配置缺失/损坏（`GetWebConfigAsync` 返回 `Ok=false`）时关闭且有诊断 |
 | T-CLI-03 | 开关启用状态转换、协程命令处理器与事件注册 | EditMode | 假传输 + 手动协程泵下状态与分发正确，`CliCommandHandler` 协程完成回调一次，`SendEventAsync` 协程结果正确；静态检查 `Assets/Scripts/` 无进程启动调用与 `Task`/`async-await` |
@@ -682,11 +688,11 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | CLI 协议、端口、鉴权、浏览器连接方式与 CORS | #7/#12/#19 未定（[总体方案](00-overall-plan.md) §6.3） | 阻止阶段 1 接入 Unity 轮询真实协议与阶段 4 `cli/` Node 服务端/宿主联动验证 | 需另开 `type/decision` + `status/待拍板` issue 跟踪；拍板后先写入本文件 §3.4.7，再由阶段 1 接入 Unity 轮询客户端、阶段 4 按契约在 `cli/` 实现服务端并做宿主/页面适配；拍板前阶段 1 只落默认关闭开关、契约边界与假传输测试 |
 | 第三方包产品/版本/许可：Cinemachine、Input System、Addressables、JSON 库；是否同时做 AA 与传统 AB | #5/#19；#5 授权实现侧以编译通过为准选型 | 影响相机/输入/资产服务的完整实现与验证 | 实现时按 #5 选型并记录编译结果；AA/AB 是否都做未决，先按需接入内置提供者，不预设两套构建 |
 | 相机/输入/资产/音频/场景服务接口命名与细节（本文拟定稿） | 本方案 §3；非负责人已拍板细节 | 决定实现形态 | R0 方案审查确认；实现首改如调整须同批更新本文与测试 |
-| 场景资产路径与命名：`Assets/Scenes/0_Setup.unity`、`Assets/Scenes/1_MainContent.unity` 及根对象 `0_Setup`/`1_MainContent` | F-12 已拍板 `0_Setup`/`1_MainContent` 场景分层方向；完整资产路径、文件名与根对象命名仅为本方案拟定 | 影响场景创建、构建场景列表、场景服务默认配置与 PlayMode 场景验证 | R0 审查并在实现首改确认后，由 Unity 编辑器/MCP 创建/命名场景并同批更新 §3.0、本文与测试；确认前不把拟定路径写成已存在资产 |
-| 服务预制体路径/命名：`Assets/Prefabs/Foundation/FoundationServices.prefab` | F-12 已拍板“`0_Setup` 中一个预制体空物体挂所有服务”；预制体路径、文件名与目录层级为拟定 | 影响预制体创建、挂载与调用入口 | 实现首改确认后由 Unity 编辑器/MCP 创建并同批更新本文、实现与测试 |
-| 八项服务组件字段命名与 Inspector 暴露字段/最小引用 | F-12 要求服务挂预制体并数据自持；具体组件字段为本方案拟定，非负责人已拍板细节 | 影响预制体序列化配置与测试注入 | 实现首改确认并同批更新 §3.0、本文、实现与测试；受控静态入口已按 #78 定为 `FoundationServices` 门面（见 §2.3、§3.3） |
-| `0_Setup` 常驻具体策略：`DontDestroyOnLoad` 或常驻首场景策略及其挂载对象范围 | F-12 已拍板 `0_Setup` 常驻、`1_MainContent` 可切换不丢服务数据；具体实现策略拟定/未决 | 影响场景切换实现、PlayMode 验证与编辑器场景列表 | 实现首改确认后在实现与测试中固化，并同批更新 §3.0、§5.3；不预先裁决为唯一策略 |
-| 现有 `SampleScene` 处置：保留作测试/最小验证场景，或改造为 `0_Setup` | 现有资产事实；F-12 未裁决其去留 | 影响现有场景资产、场景服务默认登记与 T-SC-02 | 实现首改确认；确认前不删除、不改名、不手改 `SampleScene`，场景服务默认登记维持 §3.4.6 拟定口径 |
+| 场景资产路径与命名：`Assets/Scenes/0_Setup.unity`、`Assets/Scenes/1_MainContent.unity` 及根对象 `0_Setup`/`1_MainContent` | F-12 已拍板 `0_Setup`/`1_MainContent` 场景分层方向；实现首改已确认（§2.3） | 影响场景创建、构建场景列表、场景服务默认配置与 PlayMode 场景验证 | 已确认并落地：由 Unity 编辑器/MCP 创建并维护，§3.0、实现与测试同批更新 |
+| 服务预制体路径/命名：`Assets/Prefabs/Foundation/FoundationServices.prefab` | F-12 已拍板“`0_Setup` 中一个预制体空物体挂所有服务”；实现首改已确认路径与命名（§2.3） | 影响预制体创建、挂载与调用入口 | 已确认并落地：根物体含 `MainCamera`/`EventSystem` 子物体，由 Unity 编辑器/MCP 创建并维护 |
+| 八项服务组件字段命名与 Inspector 暴露字段/最小引用 | F-12 要求服务挂预制体并数据自持；具体组件字段为拟定，非负责人已拍板细节 | 影响预制体序列化配置与测试注入 | 实现首改已确认；受控静态入口按 #78 定为 `FoundationServices` 门面（见 §2.3、§3.3） |
+| 常驻策略与启动场景卸载 | F-12 已拍板 `1_MainContent` 可切换不丢服务数据；#80 明确 `0_Setup` 初始化后卸载、`FoundationServices` 物体 `DontDestroyOnLoad` | 影响场景切换实现、PlayMode 验证与编辑器场景列表 | 已确认并落地（§2.3、§3.0）：`FoundationServices` 常驻并携带 `MainCamera`/`EventSystem`，启动后加载并激活 `1_MainContent`、卸载 `0_Setup` |
+| `SampleScene` 处置 | 负责人已手动移除 `Assets/Scenes/SampleScene.scene` 与 `.meta`（#80） | 影响场景服务默认登记、Build Settings 与测试 | 已确认并清理：移除默认登记、Build Settings 项、测试与文档引用，不保留该场景 |
 | EventBus、对象池、JSON/文本 IO 是否复用参考实现及其许可 | #19 要求评估；参考项目许可见 `../research/02-reference-reuse.md` §2 | 影响 W2 采用或自写 | 实现时评估并在实现 issue/PR 记录结论与许可；未知许可不自写进复制路径 |
 | `assistant/` 定位与后续实现 | #12/#19 首版不实现 | 不影响阶段 1 | 保持不实现，后续另立 issue |
 | Demo 题材、业务模块拆分、业务数据 schema、场景内容 | #19 明示进入对应阶段再定 | 不属于阶段 1 | 不预先编造；由对应阶段立项后另定 |

@@ -63,6 +63,7 @@ namespace Framework.Runtime.Foundation
         CoroutineOperation<SceneOperationResult> LoadAsync(string sceneKey, SceneLoadMode mode);
         CoroutineOperation<SceneOperationResult> UnloadAsync(string sceneKey);
         CoroutineOperation<SceneOperationResult> SwitchAsync(string sceneKey);
+        SceneOperationResult SetActiveScene(string sceneKey);
         event Action<SceneStateChangedEventArgs> StateChanged;
     }
 }

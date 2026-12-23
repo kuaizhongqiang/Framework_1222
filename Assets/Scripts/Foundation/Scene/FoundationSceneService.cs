@@ -103,7 +103,6 @@ namespace Framework.Runtime.Foundation
 
             if (registerBuiltInScenes)
             {
-                RegisterScene("SampleScene", "Assets/Scenes/SampleScene.scene");
                 RegisterScene("0_Setup", "Assets/Scenes/0_Setup.unity");
                 RegisterScene("1_MainContent", "Assets/Scenes/1_MainContent.unity");
             }
@@ -265,7 +264,7 @@ namespace Framework.Runtime.Foundation
                     yield break;
                 }
 
-                SetState(SceneState.Loaded, sceneKey);
+                SetState(SceneState.Idle, sceneKey);
                 result = result ?? new SceneOperationResult();
             }
         }
@@ -273,6 +272,37 @@ namespace Framework.Runtime.Foundation
         public CoroutineOperation<SceneOperationResult> SwitchAsync(string sceneKey)
         {
             return LoadAsync(sceneKey, SceneLoadMode.Single);
+        }
+
+        public SceneOperationResult SetActiveScene(string sceneKey)
+        {
+            string path;
+            var error = ValidateKey(sceneKey, out path);
+            if (error.Code != null)
+            {
+                return new SceneOperationResult(error);
+            }
+
+            var scene = SceneManager.GetSceneByPath(path);
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                return new SceneOperationResult(new FoundationError(
+                    FoundationErrors.SceneLoadFailed, "scene is not loaded: " + sceneKey));
+            }
+
+            var activeScene = SceneManager.GetActiveScene();
+            if (activeScene.IsValid() && activeScene.handle == scene.handle)
+            {
+                return new SceneOperationResult();
+            }
+
+            if (!SceneManager.SetActiveScene(scene))
+            {
+                return new SceneOperationResult(new FoundationError(
+                    FoundationErrors.SceneLoadFailed, "cannot set active scene: " + sceneKey));
+            }
+
+            return new SceneOperationResult();
         }
 
         // 工具方法

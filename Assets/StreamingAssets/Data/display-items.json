@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "glow-crystal",
+      "title": "辉光晶簇",
+      "subtitle": "青蓝萤石晶簇 · 含金玄武岩基座",
+      "category": "地质标本",
+      "summary": "一簇向上生长的六方柱晶簇，晶尖由深青过渡到冰蓝，内部生长纹在暗处泛出冷光；脚下的玄武岩基座被细密的金色矿脉贯穿。",
+      "highlights": [
+        "六方柱晶面与锥形晶尖，簇生角度逐级外倾",
+        "晶尖自发光与内部生长纹层层叠加",
+        "玄武岩中金色矿脉：金属度与光滑度随遮罩变化"
+      ],
+      "glb": "Display/models/glow-crystal.glb",
+      "materials": [
+        {
+          "name": "LumenCrystal",
+          "maps": {
+            "baseMap": "Display/textures/glow-crystal/crystal-base.png",
+            "maskMap": "Display/textures/glow-crystal/crystal-mask.png",
+            "normalMap": "Display/textures/glow-crystal/crystal-normal.png",
+            "emissiveMap": "Display/textures/glow-crystal/crystal-emissive.png"
+          },
+          "params": {
+            "normalStrength": 1.2,
+            "metalness": {
+              "min": 0.0,
+              "max": 0.34
+            },
+            "smoothness": {
+              "min": 0.55,
+              "max": 0.98
+            },
+            "ao": {
+              "min": 0.35,
+              "max": 1.0
+            },
+            "tint": {
+              "color": [
+                0.55,
+                1.0,
+                0.95
+              ],
+              "blend": 0.08
+            },
+            "saturation": 1.16,
+            "brightness": 1.06,
+            "emissive": {
+              "color": [
+                0.35,
+                0.92,
+                1.0
+              ],
+              "intensity": 2.6
+            }
+          }
+        },
+        {
+          "name": "AuricBasalt",
+          "maps": {
+            "baseMap": "Display/textures/glow-crystal/basalt-base.png",
+            "maskMap": "Display/textures/glow-crystal/basalt-mask.png",
+            "normalMap": "Display/textures/glow-crystal/basalt-normal.png",
+            "emissiveMap": "Display/textures/glow-crystal/basalt-emissive.png"
+          },
+          "params": {
+            "normalStrength": 1.35,
+            "metalness": {
+              "min": 0.02,
+              "max": 0.9
+            },
+            "smoothness": {
+              "min": 0.08,
+              "max": 0.8
+            },
+            "ao": {
+              "min": 0.3,
+              "max": 0.95
+            },
+            "tint": {
+              "color": [
+                0.95,
+                0.85,
+                0.72
+              ],
+              "blend": 0.08
+            },
+            "saturation": 1.08,
+            "brightness": 1.02,
+            "emissive": {
+              "color": [
+                1.0,
+                0.45,
+                0.12
+              ],
+              "intensity": 0.55
+            }
+          }
+        }
+      ],
+      "camera": {
+        "initialFov": 38,
+        "minFov": 20,
+        "maxFov": 65,
+        "initialYaw": -28,
+        "initialPitch": 12,
+        "minPitch": -70,
+        "maxPitch": 70
+      }
+    },
+    {
+      "id": "ember-bloom",
+      "title": "余烬晶簇",
+      "subtitle": "橙红菱镁矿晶簇 · 白垩岩基座",
+      "category": "地质标本",
+      "summary": "扇形铺开的板状晶簇从白垩岩丘上向外倾展，酒红根部过渡到炽橙晶尖；顶端半透明的晶面让内部的橙黄生长纹像余烬一样透出。",
+      "highlights": [
+        "五边与六边板状晶面，扇形外倾 30° 到 44°",
+        "BaseMap.a 由根到尖渐降至半透明",
+        "白垩岩基座的微孔、细裂纹与暖色荧光尘点"
+      ],
+      "glb": "Display/models/ember-bloom.glb",
+      "materials": [
+        {
+          "name": "EmberCrystal",
+          "maps": {
+            "baseMap": "Display/textures/ember-bloom/ember-base.png",
+            "maskMap": "Display/textures/ember-bloom/ember-mask.png",
+            "normalMap": "Display/textures/ember-bloom/ember-normal.png",
+            "emissiveMap": "Display/textures/ember-bloom/ember-emissive.png"
+          },
+          "params": {
+            "normalStrength": 1.25,
+            "metalness": {
+              "min": 0.0,
+              "max": 0.3
+            },
+            "smoothness": {
+              "min": 0.5,
+              "max": 0.98
+            },
+            "ao": {
+              "min": 0.3,
+              "max": 1.0
+            },
+            "tint": {
+              "color": [
+                1.0,
+                0.55,
+                0.32
+              ],
+              "blend": 0.1
+            },
+            "saturation": 1.15,
+            "brightness": 1.04,
+            "emissive": {
+              "color": [
+                1.0,
+                0.42,
+                0.12
+              ],
+              "intensity": 2.4
+            }
+          }
+        },
+        {
+          "name": "ChalkBase",
+          "maps": {
+            "baseMap": "Display/textures/ember-bloom/chalk-base.png",
+            "maskMap": "Display/textures/ember-bloom/chalk-mask.png",
+            "normalMap": "Display/textures/ember-bloom/chalk-normal.png",
+            "emissiveMap": "Display/textures/ember-bloom/chalk-emissive.png"
+          },
+          "params": {
+            "normalStrength": 1.2,
+            "metalness": {
+              "min": 0.0,
+              "max": 0.5
+            },
+            "smoothness": {
+              "min": 0.15,
+              "max": 0.7
+            },
+            "ao": {
+              "min": 0.35,
+              "max": 0.95
+            },
+            "tint": {
+              "color": [
+                1.0,
+                0.93,
+                0.82
+              ],
+              "blend": 0.06
+            },
+            "saturation": 0.95,
+            "brightness": 1.02,
+            "emissive": {
+              "color": [
+                1.0,
+                0.72,
+                0.35
+              ],
+              "intensity": 0.55
+            }
+          }
+        }
+      ],
+      "camera": {
+        "initialFov": 42,
+        "minFov": 24,
+        "maxFov": 70,
+        "initialYaw": 32,
+        "initialPitch": 16,
+        "minPitch": -60,
+        "maxPitch": 72
+      }
+    }
+  ]
+}

@@ -11,6 +11,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/1_MainContent.unity
     guid: 878afa1c9f5d328469d17c9211362518
+  - enabled: 1
+    path: Assets/Scenes/Roam/RoamDemo_ChunkA.unity
+    guid: ea1fae3c206c5bf45ab3209d9fdfe9a0
+  - enabled: 1
+    path: Assets/Scenes/Roam/RoamDemo_ChunkB.unity
+    guid: b2afbe93687359a44bb10940e74039fb
+  - enabled: 1
+    path: Assets/Scenes/Roam/RoamDemo_AnnexA.unity
+    guid: 40ce37cad53783242ae31d86d3b54a5d
   m_BuildProfiles: []
   m_configObjects: {}
   m_SlimFeaturesWeixinMiniGame:

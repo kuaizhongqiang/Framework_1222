@@ -300,6 +300,123 @@
     }
   }
 
+  var HUD_FOLD_TARGETS = '.hud__bar--left, .hud__bar--right, .tools, .hud__rail, .hud__readout, .hud__tips, .hud__detail';
+
+  function hudFoldKind(el) {
+    if (el.classList.contains('hud__bar--left')) return 'bar-left';
+    if (el.classList.contains('hud__bar--right')) return 'bar-right';
+    if (el.classList.contains('tools')) return 'tools';
+    if (el.classList.contains('hud__rail')) return 'rail';
+    if (el.classList.contains('hud__readout')) return 'readout';
+    if (el.classList.contains('hud__tips')) return 'tips';
+    return 'detail';
+  }
+
+  function hudFoldName(el) {
+    if (el.classList.contains('hud__bar--left')) return '顶部标题栏';
+    if (el.classList.contains('hud__bar--right')) return '右上操作栏';
+    return (el.getAttribute('aria-label') || 'HUD 浮层').replace(/占位$/, '');
+  }
+
+  function createHudFoldToggle(name, controlsId) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hud-fold__toggle';
+    button.setAttribute('data-action', 'toggle-hud-fold');
+    button.setAttribute('aria-expanded', 'true');
+    button.setAttribute('aria-controls', controlsId);
+    button.setAttribute('aria-label', '折叠' + name);
+    button.title = '折叠' + name;
+    button.insertAdjacentHTML('beforeend', '<svg class="icon icon--sm hud-fold__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>');
+    return button;
+  }
+
+  /* HUD 浮层折叠（#92）：对顶部左右栏、视口工具与侧边面板共用；只移动现有 DOM、加按钮与状态，不改业务内容。 */
+  function initHudFolds() {
+    var targets = document.querySelectorAll(HUD_FOLD_TARGETS);
+    for (var i = 0; i < targets.length; i += 1) {
+      var el = targets[i];
+      if (el.classList.contains('hud-fold')) {
+        continue;
+      }
+      var frame = el.closest('.mockup');
+      if (!frame) {
+        continue;
+      }
+      var row = el.matches('.hud__bar--left, .hud__bar--right, .tools');
+      var header = row ? null : el.querySelector(':scope > .panel__head, :scope > .tips__head');
+      if (!row && !header) {
+        continue;
+      }
+      var name = hudFoldName(el);
+      var body = document.createElement('div');
+      body.className = 'hud-fold__body';
+      body.id = 'hud-fold-' + frame.getAttribute('data-frame') + '-' + hudFoldKind(el);
+      var content = document.createElement('div');
+      content.className = 'hud-fold__content';
+      body.appendChild(content);
+      var toggle;
+      el.classList.add('hud-fold');
+      if (row) {
+        el.classList.add('hud-fold--row');
+      }
+      el.setAttribute('data-hud-fold', 'expanded');
+      el.setAttribute('data-hud-fold-name', name);
+      if (row) {
+        var children = Array.prototype.slice.call(el.children);
+        var first = el.classList.contains('hud__bar--left') ? 1 : 0;
+        for (var j = first; j < children.length; j += 1) {
+          content.appendChild(children[j]);
+        }
+        toggle = createHudFoldToggle(name, body.id);
+        el.appendChild(body);
+        el.appendChild(toggle);
+      } else {
+        var bodyChildren = Array.prototype.slice.call(el.children).filter(function (child) { return child !== header; });
+        for (var k = 0; k < bodyChildren.length; k += 1) {
+          content.appendChild(bodyChildren[k]);
+        }
+        var rest = Array.prototype.slice.call(header.children).slice(1);
+        var tools = document.createElement('div');
+        tools.className = 'hud-fold__tools';
+        if (rest.length > 0) {
+          var meta = document.createElement('div');
+          meta.className = 'hud-fold__meta';
+          for (var m = 0; m < rest.length; m += 1) {
+            meta.appendChild(rest[m]);
+          }
+          tools.appendChild(meta);
+        }
+        toggle = createHudFoldToggle(name, body.id);
+        tools.appendChild(toggle);
+        header.appendChild(tools);
+        header.classList.add('hud-fold__head');
+        el.appendChild(body);
+      }
+    }
+  }
+
+  function setHudFold(el, collapsed) {
+    var toggle = el.querySelector('.hud-fold__toggle');
+    var body = el.querySelector('.hud-fold__body');
+    if (!toggle || !body) {
+      return;
+    }
+    var name = el.getAttribute('data-hud-fold-name') || '';
+    el.setAttribute('data-hud-fold', collapsed ? 'collapsed' : 'expanded');
+    toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    toggle.setAttribute('aria-label', (collapsed ? '展开' : '折叠') + name);
+    toggle.title = toggle.getAttribute('aria-label');
+    if (collapsed) {
+      if (body.contains(document.activeElement) && typeof toggle.focus === 'function') {
+        toggle.focus();
+      }
+      body.setAttribute('inert', '');
+    } else {
+      body.removeAttribute('inert');
+    }
+  }
+
   function floatDurationMs(float) {
     var raw = window.getComputedStyle(float).getPropertyValue('--dur-dialog').trim();
     var value = parseFloat(raw);
@@ -491,6 +608,13 @@
       }
       return;
     }
+    if (action === 'toggle-hud-fold') {
+      var hudFold = trigger.closest('.hud-fold');
+      if (hudFold) {
+        setHudFold(hudFold, hudFold.getAttribute('data-hud-fold') !== 'collapsed');
+      }
+      return;
+    }
     if (action === 'dismiss-float') {
       var floatFrame = trigger.closest('.mockup');
       if (floatFrame) {
@@ -542,6 +666,8 @@
     updateThemeLabels();
   }
 
+  initHudFolds();
+
   var initialFrame = pickFrame();
   showFrame(initialFrame);
 
@@ -555,6 +681,10 @@
       for (var fi = 0; fi < initialFloatTriggers.length; fi += 1) {
         initialFloatTriggers[fi].setAttribute('aria-expanded', 'true');
       }
+    }
+    var initialHudFolds = initialFrame.querySelectorAll('.hud-fold');
+    for (var hi = 0; hi < initialHudFolds.length; hi += 1) {
+      setHudFold(initialHudFolds[hi], requestedFloat === 'collapsed');
     }
   }
 

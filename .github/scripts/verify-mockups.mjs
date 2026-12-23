@@ -142,7 +142,7 @@ const measureScript = `(() => {
     frame: active ? active.getAttribute('data-frame') : null,
     theme: de.getAttribute('data-theme'), vw, vh,
     docSW: de.scrollWidth, docSH: de.scrollHeight, docCW: de.clientWidth, docCH: de.clientHeight,
-    outside: [], tiny: [], overflowX: [], textClip: [],
+    outside: [], tiny: [], overflowX: [], textClip: [], hudOverlaps: [],
   };
   if (!active) return JSON.stringify(out);
   const extra = {
@@ -213,6 +213,15 @@ const measureScript = `(() => {
       out.textClip.push({ cls: clsOf(el).slice(0, 90), sw: el.scrollWidth, cw: el.clientWidth });
     }
   }
+  const hudBoxes = [...active.querySelectorAll('.hud__bars > *, .hud > .tools, .hud > .hud__rail, .hud > .hud__readout, .hud > .hud__tips, .hud > .hud__detail')].filter((el) => vis(el) && !skip(el)).map((el) => ({ cls: clsOf(el).split(' ').filter((n) => n.startsWith('hud') || n === 'tools').slice(0, 2).join(' '), r: el.getBoundingClientRect() }));
+  for (let i = 0; i < hudBoxes.length; i += 1) {
+    for (let j = i + 1; j < hudBoxes.length; j += 1) {
+      const a = hudBoxes[i].r; const b = hudBoxes[j].r;
+      if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) {
+        out.hudOverlaps.push([hudBoxes[i].cls, hudBoxes[j].cls]);
+      }
+    }
+  }
   return JSON.stringify(out);
 })()`;
 
@@ -240,6 +249,7 @@ async function runViewportPhase() {
     if (data.tiny.length) problems.push({ tiny: data.tiny });
     if (data.overflowX.length) problems.push({ overflowX: data.overflowX });
     if (data.textClip.length) problems.push({ textClip: data.textClip });
+    if (data.hudOverlaps.length) problems.push({ hudOverlaps: data.hudOverlaps });
     const extra = data.extra || {};
     if ((extra.icons || 0) < 4) problems.push({ icons: extra.icons });
     if ((extra.deco || 0) < 1) problems.push({ deco: extra.deco });
@@ -688,6 +698,141 @@ async function runFloatFoldPhase() {
     qs.bodyHeight > 20 && qs.bodyInert === false && qs.foldLabel === '折叠' && qs.foldAria === 'true', qs);
 }
 
+
+function readHudFoldState(selector) {
+  const frame = document.querySelector('.frame:not([hidden])');
+  const el = frame ? frame.querySelector(selector) : null;
+  if (!el) return { found: false };
+  const toggle = el.querySelector('.hud-fold__toggle');
+  const body = el.querySelector('.hud-fold__body');
+  const r = el.getBoundingClientRect();
+  const bodyRect = body ? body.getBoundingClientRect() : null;
+  const toggleRect = toggle ? toggle.getBoundingClientRect() : null;
+  const anims = [];
+  const animStates = [];
+  for (const src of [el, body].filter(Boolean)) {
+    for (const anim of src.getAnimations()) {
+      anims.push(anim.transitionProperty || anim.animationName || anim.constructor.name);
+      animStates.push(anim.playState);
+    }
+  }
+  const meta = el.querySelector('.hud-fold__meta');
+  return {
+    found: true,
+    state: el.getAttribute('data-hud-fold'),
+    width: Math.round(r.width),
+    height: Math.round(r.height),
+    bodyWidth: bodyRect ? Math.round(bodyRect.width) : -1,
+    bodyHeight: bodyRect ? Math.round(bodyRect.height) : -1,
+    bodyInert: Boolean(body && body.hasAttribute('inert')),
+    toggleVisible: Boolean(toggleRect && toggleRect.width > 0 && toggleRect.height > 0),
+    toggleWidth: toggleRect ? Math.round(toggleRect.width) : 0,
+    toggleHeight: toggleRect ? Math.round(toggleRect.height) : 0,
+    ariaExpanded: toggle ? toggle.getAttribute('aria-expanded') : null,
+    ariaLabel: toggle ? toggle.getAttribute('aria-label') : null,
+    controls: toggle ? toggle.getAttribute('aria-controls') : null,
+    controlsResolve: Boolean(toggle && body && document.getElementById(toggle.getAttribute('aria-controls') || '') === body),
+    focusOnToggle: document.activeElement === toggle,
+    collapsedInFrame: frame.querySelectorAll('.hud-fold[data-hud-fold="collapsed"]').length,
+    animations: anims,
+    animationStates: animStates,
+    transitionProperty: getComputedStyle(el).transitionProperty,
+    bodyTransitionProperty: body ? getComputedStyle(body).transitionProperty : '',
+    metaDisplay: meta ? getComputedStyle(meta).display : null,
+    reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  };
+}
+
+async function hudFoldState(selector) {
+  return JSON.parse(await evaluate('JSON.stringify((' + readHudFoldState.toString() + ')(' + JSON.stringify(selector) + '))'));
+}
+
+function readHudFoldSummary() {
+  const active = document.querySelector('.frame:not([hidden])');
+  const folds = [...active.querySelectorAll('.hud-fold')];
+  return {
+    total: folds.length,
+    collapsed: folds.filter((el) => el.getAttribute('data-hud-fold') === 'collapsed').length,
+    inert: folds.filter((el) => el.querySelector('.hud-fold__body').hasAttribute('inert')).length,
+    help: active.querySelector('.float-window').getAttribute('data-float-state')
+  };
+}
+
+async function runHudFoldPhase() {
+  const nextFrame = () => evaluate('new Promise((resolve) => requestAnimationFrame(() => resolve(true)))');
+  const click = (selector) => evaluate('document.querySelector(' + JSON.stringify(selector) + ').click()');
+  const focus = (selector) => evaluate('document.querySelector(' + JSON.stringify(selector) + ').focus()');
+  const expectedCounts = { roam: 6, task: 6, 'task-paused': 5, 'task-done': 5, display: 4 };
+
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await navigate(base + '?shot=roam&theme=dark', 1920, 1080, 1);
+  await click('.frame:not([hidden]) .hud__bar--left .hud-fold__toggle');
+  let rs = await hudFoldState('.hud__bar--left');
+  check('HUD top bar fold obeys reduced motion (state changes without running transition)',
+    rs.found && rs.reduced === true && rs.state === 'collapsed' && rs.animations.length === 0 && rs.bodyInert === true &&
+    rs.ariaExpanded === 'false' && rs.width < 250, rs);
+
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await navigate(base + '?shot=roam&theme=dark', 1920, 1080, 1);
+  const counts = JSON.parse(await evaluate('JSON.stringify([...document.querySelectorAll(".frame")].map((f) => ({ frame: f.dataset.frame, folds: f.querySelectorAll(".hud-fold").length, toggles: f.querySelectorAll(".hud-fold__toggle").length, bodies: f.querySelectorAll(".hud-fold__body").length })).filter((x) => x.folds > 0))'));
+  check('HUD fold initialization covers all immersive frames and every floating panel, bar and tools group',
+    counts.length === Object.keys(expectedCounts).length &&
+    counts.every((c) => expectedCounts[c.frame] === c.folds && c.folds === c.toggles && c.folds === c.bodies), counts);
+
+  const hudCases = [
+    { frame: 'roam', targets: ['.hud__bar--left', '.hud__bar--right', '.tools', '.hud__rail', '.hud__readout', '.hud__tips'] },
+    { frame: 'task', targets: ['.hud__bar--left', '.hud__bar--right', '.tools', '.hud__rail', '.hud__readout', '.hud__tips'] },
+    { frame: 'display', targets: ['.hud__bar--left', '.hud__bar--right', '.tools', '.hud__detail'] },
+  ];
+  for (const hc of hudCases) {
+    await navigate(base + '?shot=' + hc.frame + '&theme=dark', 1920, 1080, 1);
+    for (const target of hc.targets) {
+      const isPanel = ['.hud__rail', '.hud__readout', '.hud__tips', '.hud__detail'].includes(target);
+      const toggleSelector = '.frame:not([hidden]) ' + target + ' .hud-fold__toggle';
+      const a = await hudFoldState(target);
+      await focus(toggleSelector);
+      await click(toggleSelector);
+      await nextFrame();
+      const cAnim = await hudFoldState(target);
+      await sleep(420);
+      const c = await hudFoldState(target);
+      await click(toggleSelector);
+      await nextFrame();
+      const eAnim = await hudFoldState(target);
+      await sleep(420);
+      const e = await hudFoldState(target);
+      const ok = a.found && a.state === 'expanded' && a.ariaExpanded === 'true' && a.ariaLabel.startsWith('折叠') &&
+        a.bodyInert === false && a.bodyHeight > 0 && a.controlsResolve && a.toggleVisible && a.toggleWidth >= 32 &&
+        a.transitionProperty.includes('width') &&
+        (a.bodyTransitionProperty.includes('grid-template-rows') || a.bodyTransitionProperty.includes('grid-template-columns')) &&
+        cAnim.state === 'collapsed' && cAnim.ariaExpanded === 'false' && cAnim.ariaLabel.startsWith('展开') &&
+        cAnim.bodyInert === true && cAnim.collapsedInFrame === 1 && cAnim.animations.length > 0 && cAnim.animationStates.includes('running') &&
+        cAnim.toggleVisible && cAnim.toggleWidth >= 32 && cAnim.focusOnToggle === true &&
+        c.state === 'collapsed' && c.ariaExpanded === 'false' && c.bodyInert === true && c.collapsedInFrame === 1 &&
+        c.width < a.width && c.focusOnToggle === true && c.animations.length === 0 && c.controlsResolve &&
+        (isPanel
+          ? (c.width === 212 && c.bodyHeight === 0 && c.height < a.height && (c.metaDisplay === null || c.metaDisplay === 'none'))
+          : (c.bodyWidth === 0)) &&
+        eAnim.state === 'expanded' && eAnim.ariaExpanded === 'true' && eAnim.ariaLabel.startsWith('折叠') &&
+        eAnim.bodyInert === false && eAnim.animations.length > 0 && eAnim.animationStates.includes('running') &&
+        e.state === 'expanded' && e.ariaExpanded === 'true' && e.bodyInert === false && e.collapsedInFrame === 0 &&
+        e.width === a.width && e.height === a.height && e.bodyHeight === a.bodyHeight &&
+        e.focusOnToggle === true && e.animations.length === 0;
+      check(hc.frame + ' ' + target + ' folds with animated width/rows and expands back independently', ok, { a, cAnim, c, eAnim, e });
+    }
+  }
+
+  await navigate(base + '?shot=roam&theme=dark&float=collapsed', 1920, 1080, 1);
+  let q = JSON.parse(await evaluate('JSON.stringify((' + readHudFoldSummary.toString() + ')())'));
+  check('URL ?float=collapsed puts every HUD float and the help float into collapsed state',
+    q.total === 6 && q.collapsed === 6 && q.inert === 6 && q.help === 'collapsed', q);
+
+  await navigate(base + '?shot=roam&theme=light&float=expanded', 1920, 1080, 1);
+  q = JSON.parse(await evaluate('JSON.stringify((' + readHudFoldSummary.toString() + ')())'));
+  check('URL ?float=expanded keeps every HUD float expanded and opens the help float expanded',
+    q.total === 6 && q.collapsed === 0 && q.inert === 0 && q.help === 'expanded', q);
+}
+
 function runStaticAudit() {
   const html = readFileSync(join(mockupDir, 'mockups.html'), 'utf8');
   const ids = new Set([...html.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]));
@@ -776,6 +921,7 @@ try {
   const viewportChecks = results.length - viewportStart;
   await runInteractionPhase();
   await runFloatFoldPhase();
+  await runHudFoldPhase();
 
   const remote = events.requests.filter((u) => !u.startsWith('file://') && !u.startsWith('data:') && !u.startsWith('about:'));
   const fileRequests = events.requests.filter((u) => u.startsWith('file:///'));

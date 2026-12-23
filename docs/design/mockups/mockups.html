@@ -997,14 +997,22 @@
           <span class="hud-mobile-bar__text">信息条占位 · 漫游</span>
           <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="roam-info-panel">展开信息条</button>
         </div>
-        <div class="panel panel--float float-window" id="roam-float" role="dialog" aria-label="帮助浮窗占位" hidden>
+        <div class="panel panel--float float-window" id="roam-float" role="dialog" aria-labelledby="roam-float-title" data-float-state="expanded" hidden>
           <div class="float-window__head">
-            <span class="float-window__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-help"></use></svg>帮助浮窗（占位）</span>
-            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            <div class="float-window__title" id="roam-float-title">
+              <span class="float-window__mark" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-help"></use></svg></span>
+              <span class="float-window__heading"><span class="float-window__name">帮助浮窗（占位）</span><span class="float-window__eyebrow">FLOAT 01 · 漫游</span></span>
+            </div>
+            <div class="float-window__controls">
+              <button type="button" class="btn btn--ghost btn--small float-window__fold" data-action="toggle-float-fold" aria-expanded="true" aria-controls="roam-float-body" aria-label="折叠浮窗" title="折叠浮窗"><span data-float-fold-label>折叠</span><svg class="icon icon--sm float-window__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            </div>
           </div>
-          <div class="float-window__body">
-            <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作，可按 Esc 或关闭按钮关闭；内容为占位文本。</p>
-            <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+          <div class="float-window__body" id="roam-float-body">
+            <div class="float-window__content">
+              <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作；可用标题栏按钮折叠为紧凑标题条，再展开查看说明，也可按 Esc 或关闭按钮关闭。</p>
+              <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1130,14 +1138,22 @@
           <span class="hud-mobile-bar__text">步骤信息占位 · 任务</span>
           <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="task-info-panel">展开信息条</button>
         </div>
-        <div class="panel panel--float float-window" id="task-float" role="dialog" aria-label="帮助浮窗占位" hidden>
+        <div class="panel panel--float float-window" id="task-float" role="dialog" aria-labelledby="task-float-title" data-float-state="expanded" hidden>
           <div class="float-window__head">
-            <span class="float-window__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-help"></use></svg>帮助浮窗（占位）</span>
-            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            <div class="float-window__title" id="task-float-title">
+              <span class="float-window__mark" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-help"></use></svg></span>
+              <span class="float-window__heading"><span class="float-window__name">帮助浮窗（占位）</span><span class="float-window__eyebrow">FLOAT 02 · 任务</span></span>
+            </div>
+            <div class="float-window__controls">
+              <button type="button" class="btn btn--ghost btn--small float-window__fold" data-action="toggle-float-fold" aria-expanded="true" aria-controls="task-float-body" aria-label="折叠浮窗" title="折叠浮窗"><span data-float-fold-label>折叠</span><svg class="icon icon--sm float-window__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            </div>
           </div>
-          <div class="float-window__body">
-            <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作，可按 Esc 或关闭按钮关闭；内容为占位文本。</p>
-            <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+          <div class="float-window__body" id="task-float-body">
+            <div class="float-window__content">
+              <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作；可用标题栏按钮折叠为紧凑标题条，再展开查看说明，也可按 Esc 或关闭按钮关闭。</p>
+              <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1450,14 +1466,22 @@
           <span class="hud-mobile-bar__text">模型信息占位 · 展示</span>
           <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="display-info-panel">展开信息条</button>
         </div>
-        <div class="panel panel--float float-window" id="display-float" role="dialog" aria-label="帮助浮窗占位" hidden>
+        <div class="panel panel--float float-window" id="display-float" role="dialog" aria-labelledby="display-float-title" data-float-state="expanded" hidden>
           <div class="float-window__head">
-            <span class="float-window__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-help"></use></svg>帮助浮窗（占位）</span>
-            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            <div class="float-window__title" id="display-float-title">
+              <span class="float-window__mark" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-help"></use></svg></span>
+              <span class="float-window__heading"><span class="float-window__name">帮助浮窗（占位）</span><span class="float-window__eyebrow">FLOAT 03 · 展示</span></span>
+            </div>
+            <div class="float-window__controls">
+              <button type="button" class="btn btn--ghost btn--small float-window__fold" data-action="toggle-float-fold" aria-expanded="true" aria-controls="display-float-body" aria-label="折叠浮窗" title="折叠浮窗"><span data-float-fold-label>折叠</span><svg class="icon icon--sm float-window__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+            </div>
           </div>
-          <div class="float-window__body">
-            <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作，可按 Esc 或关闭按钮关闭；内容为占位文本。</p>
-            <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+          <div class="float-window__body" id="display-float-body">
+            <div class="float-window__content">
+              <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作；可用标题栏按钮折叠为紧凑标题条，再展开查看说明，也可按 Esc 或关闭按钮关闭。</p>
+              <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+            </div>
           </div>
         </div>
       </div>

@@ -318,10 +318,13 @@ async function runInteractionPhase() {
   v = await evaluate(`JSON.stringify({
     hidden: document.querySelector('#roam-float').hidden,
     expanded: document.querySelector('.frame:not([hidden]) [data-action="toggle-float"]').getAttribute('aria-expanded'),
-    focusInFloat: document.querySelector('#roam-float').contains(document.activeElement)
+    focusInFloat: document.querySelector('#roam-float').contains(document.activeElement),
+    motionReduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    animations: document.querySelector('#roam-float').getAnimations().length
   })`);
   p = JSON.parse(v);
   check('float window opens, aria-expanded true, focus moves inside', p.hidden === false && p.expanded === 'true' && p.focusInFloat === true, p);
+  check('float opening respects reduced-motion mode (no running transition)', p.motionReduced === true && p.animations === 0, p);
   await screenshot('interact-roam-float.png');
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -546,6 +549,145 @@ async function runInteractionPhase() {
   await evaluate(`localStorage.removeItem('theme')`);
 }
 
+function readFloatState(id) {
+  const frame = document.querySelector('.frame:not([hidden])');
+  const f = frame.querySelector('#' + id);
+  const body = f.querySelector('.float-window__body');
+  const fold = f.querySelector('[data-action="toggle-float-fold"]');
+  const trigger = frame.querySelector('[data-action="toggle-float"]');
+  const r = f.getBoundingClientRect();
+  const br = body.getBoundingClientRect();
+  const anims = f.getAnimations().map((a) => a.transitionProperty || a.animationName || a.constructor.name);
+  const animStates = f.getAnimations().map((a) => a.playState);
+  const bodyAnims = body.getAnimations().map((a) => a.transitionProperty || a.animationName || a.constructor.name);
+  const bodyAnimStates = body.getAnimations().map((a) => a.playState);
+  return {
+    hidden: f.hidden,
+    state: f.getAttribute('data-float-state'),
+    width: Math.round(r.width),
+    height: Math.round(r.height),
+    bodyHeight: Math.round(br.height),
+    foldAria: fold.getAttribute('aria-expanded'),
+    foldLabel: fold.querySelector('[data-float-fold-label]').textContent,
+    foldAriaLabel: fold.getAttribute('aria-label'),
+    controls: fold.getAttribute('aria-controls'),
+    bodyInert: body.hasAttribute('inert'),
+    triggerAria: trigger.getAttribute('aria-expanded'),
+    focusIn: f.contains(document.activeElement),
+    focusOnFold: document.activeElement === fold,
+    focusOnTrigger: document.activeElement === trigger,
+    animations: anims,
+    animStates,
+    bodyAnimations: bodyAnims,
+    bodyAnimStates,
+    reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    transitionDuration: getComputedStyle(f).transitionDuration,
+    transitionProperty: getComputedStyle(f).transitionProperty,
+    bodyTransitionProperty: getComputedStyle(body).transitionProperty,
+    eyebrowDisplay: getComputedStyle(f.querySelector('.float-window__eyebrow')).display,
+    opacity: getComputedStyle(f).opacity,
+    transform: getComputedStyle(f).transform
+  };
+}
+
+async function floatState(id) {
+  return JSON.parse(await evaluate('JSON.stringify((' + readFloatState.toString() + ')(' + JSON.stringify(id) + '))'));
+}
+
+async function runFloatFoldPhase() {
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  const nextFrame = () => evaluate('new Promise((resolve) => requestAnimationFrame(() => resolve(true)))');
+  const click = (selector) => evaluate('document.querySelector(' + JSON.stringify(selector) + ').click()');
+  const cases = [
+    { frame: 'roam', id: 'roam-float' },
+    { frame: 'task', id: 'task-float' },
+    { frame: 'display', id: 'display-float' },
+  ];
+  for (const fp of cases) {
+    const foldSelector = '#' + fp.id + ' [data-action="toggle-float-fold"]';
+    const dismissSelector = '#' + fp.id + ' .float-window__controls [data-action="dismiss-float"]';
+    await navigate(base + '?shot=' + fp.frame + '&theme=dark', 1920, 1080, 1);
+    let s = await floatState(fp.id);
+    check(fp.frame + ' float exposes a fold control and transition styles before opening',
+      s.hidden === true && s.state === 'expanded' && s.foldAria === 'true' && s.foldLabel === '折叠' &&
+      s.foldAriaLabel === '折叠浮窗' && s.controls === fp.id + '-body' && s.reduced === false &&
+      s.transitionDuration !== '0s' && /width/.test(s.transitionProperty) && /grid-template-rows/.test(s.bodyTransitionProperty), s);
+
+    await click('.frame:not([hidden]) [data-action="toggle-float"]');
+    await nextFrame();
+    s = await floatState(fp.id);
+    check(fp.frame + ' float opens with opacity/transform transition, aria-expanded true and focus inside',
+      s.hidden === false && s.state === 'expanded' && s.triggerAria === 'true' && s.focusIn === true &&
+      s.animations.includes('opacity') && s.animations.includes('transform') && s.animStates.includes('running'), s);
+    await sleep(420);
+    s = await floatState(fp.id);
+    check(fp.frame + ' float settles expanded at 320px with visible content',
+      s.hidden === false && s.state === 'expanded' && s.foldAria === 'true' && s.width === 320 && s.bodyHeight > 20 &&
+      s.eyebrowDisplay !== 'none' && s.bodyInert === false && s.focusOnFold === true && s.animations.length === 0 && s.opacity === '1', s);
+    await screenshot('interact-' + fp.frame + '-float-expanded.png');
+
+    await click(foldSelector);
+    await nextFrame();
+    s = await floatState(fp.id);
+    check(fp.frame + ' float fold starts width, content-row and radius transitions with safe aria',
+      s.state === 'collapsed' && s.foldAria === 'false' && s.foldLabel === '展开' && s.foldAriaLabel === '展开浮窗' &&
+      s.bodyInert === true && s.focusOnFold === true && s.animStates.includes('running') &&
+      s.animations.includes('width') && s.bodyAnimations.includes('grid-template-rows') && s.bodyAnimStates.includes('running') &&
+      s.animations.some((name) => /radius/.test(name)), s);
+    await sleep(420);
+    s = await floatState(fp.id);
+    check(fp.frame + ' float collapsed pill is 280px, hides its eyebrow and content row',
+      s.state === 'collapsed' && s.width === 280 && s.height >= 40 && s.height < 80 && s.bodyHeight === 0 &&
+      s.eyebrowDisplay === 'none' && s.bodyInert === true && s.foldLabel === '展开' && s.animations.length === 0, s);
+    await screenshot('interact-' + fp.frame + '-float-collapsed.png');
+
+    await click(foldSelector);
+    await nextFrame();
+    s = await floatState(fp.id);
+    check(fp.frame + ' float expands back with width and content-row transitions',
+      s.state === 'expanded' && s.foldAria === 'true' && s.foldLabel === '折叠' && s.bodyInert === false &&
+      s.animStates.includes('running') && s.animations.includes('width') &&
+      s.bodyAnimStates.includes('running') && s.bodyAnimations.includes('grid-template-rows'), s);
+    await sleep(420);
+    s = await floatState(fp.id);
+    check(fp.frame + ' float settles expanded again with all content reachable',
+      s.state === 'expanded' && s.width === 320 && s.bodyHeight > 20 && s.bodyInert === false &&
+      s.eyebrowDisplay !== 'none' && s.animations.length === 0 && s.focusOnFold === true, s);
+
+    await click(foldSelector);
+    await sleep(420);
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await sleep(420);
+    s = await floatState(fp.id);
+    check(fp.frame + ' Escape closes a collapsed float, returns focus to its trigger and resets fold state',
+      s.hidden === true && s.triggerAria === 'false' && s.focusOnTrigger === true && s.state === 'expanded' &&
+      s.foldAria === 'true' && s.foldLabel === '折叠' && s.bodyInert === false, s);
+
+    await click('.frame:not([hidden]) [data-action="toggle-float"]');
+    await sleep(420);
+    s = await floatState(fp.id);
+    check(fp.frame + ' float reopens expanded after a collapsed close',
+      s.hidden === false && s.state === 'expanded' && s.width === 320 && s.bodyHeight > 20 && s.bodyInert === false && s.focusIn === true, s);
+    await click(dismissSelector);
+    await sleep(420);
+    s = await floatState(fp.id);
+    check(fp.frame + ' float close control hides it and returns focus to its trigger',
+      s.hidden === true && s.triggerAria === 'false' && s.focusOnTrigger === true && s.foldAria === 'true' && s.bodyInert === false, s);
+  }
+
+  await navigate(base + '?shot=roam&theme=dark&float=collapsed', 1920, 1080, 1);
+  let qs = await floatState('roam-float');
+  check('URL ?float=collapsed opens the compact float for review screenshots',
+    qs.hidden === false && qs.state === 'collapsed' && qs.triggerAria === 'true' && qs.width === 280 &&
+    qs.bodyHeight === 0 && qs.bodyInert === true && qs.foldLabel === '展开' && qs.foldAria === 'false', qs);
+  await navigate(base + '?shot=roam&theme=light&float=expanded', 1920, 1080, 1);
+  qs = await floatState('roam-float');
+  check('URL ?float=expanded opens the full float for review screenshots',
+    qs.hidden === false && qs.state === 'expanded' && qs.triggerAria === 'true' && qs.width === 320 &&
+    qs.bodyHeight > 20 && qs.bodyInert === false && qs.foldLabel === '折叠' && qs.foldAria === 'true', qs);
+}
+
 function runStaticAudit() {
   const html = readFileSync(join(mockupDir, 'mockups.html'), 'utf8');
   const ids = new Set([...html.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]));
@@ -633,6 +775,7 @@ try {
   await runViewportPhase();
   const viewportChecks = results.length - viewportStart;
   await runInteractionPhase();
+  await runFloatFoldPhase();
 
   const remote = events.requests.filter((u) => !u.startsWith('file://') && !u.startsWith('data:') && !u.startsWith('about:'));
   const fileRequests = events.requests.filter((u) => u.startsWith('file:///'));

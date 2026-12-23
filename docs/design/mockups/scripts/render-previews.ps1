@@ -17,11 +17,17 @@ param(
     'display'
   ),
   [string[]]$Themes = @('dark', 'light'),
+  [string]$FloatState = '',
   [int]$Width = 1920,
   [int]$Height = 1080
 )
 
 $ErrorActionPreference = 'Stop'
+
+if ($FloatState -and $FloatState -notin @('expanded', 'collapsed')) {
+  Write-Error 'FloatState must be expanded or collapsed.'
+  exit 1
+}
 
 if (-not $Browser) {
   $candidates = @(
@@ -71,7 +77,12 @@ $tempRoot = [System.IO.Path]::GetTempPath()
 foreach ($theme in $Themes) {
   foreach ($frame in $Frames) {
     $url = $pageUri + '?shot=' + $frame + '&theme=' + $theme
-    $outFile = Join-Path $outDir ($frame + '-' + $theme + $SizeTag + '.png')
+    $fileStem = $frame
+    if ($FloatState) {
+      $url += '&float=' + $FloatState
+      $fileStem += '-float-' + $FloatState
+    }
+    $outFile = Join-Path $outDir ($fileStem + '-' + $theme + $SizeTag + '.png')
     $profileDir = Join-Path $tempRoot ('mockup-render-' + [guid]::NewGuid().ToString('N'))
     # --force-prefers-reduced-motion makes stills deterministic (reduced-motion branch);
     # normal-motion animation is reviewed separately from stills.
@@ -108,7 +119,7 @@ foreach ($theme in $Themes) {
         Write-Error ('Screenshot was not written: ' + $outFile)
         exit 1
       }
-      Write-Output ('[OK] ' + $frame + ' / ' + $theme + ' -> ' + $outFile)
+      Write-Output ('[OK] ' + $frame + ' / ' + $theme + ' / float=' + $(if ($FloatState) { $FloatState } else { 'default' }) + ' -> ' + $outFile)
     } finally {
       if (Test-Path -LiteralPath $profileDir) {
         Remove-Item -LiteralPath $profileDir -Recurse -Force -ErrorAction SilentlyContinue

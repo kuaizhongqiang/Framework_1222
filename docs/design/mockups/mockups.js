@@ -10,6 +10,7 @@
   var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
   var params = new URLSearchParams(window.location.search);
   var floatOpeners = new WeakMap();
+  var floatTimers = new WeakMap();
   var drawerOpeners = new WeakMap();
   var deckViewport = document.querySelector('[data-deck-viewport]');
   var deckStage = document.querySelector('[data-deck-stage]');
@@ -274,25 +275,93 @@
     }
   }
 
+  /* 三类 float 共用的折叠 / 展开状态：同步 aria、标签与内容 inert；宽度、间距、圆角与内容行由 CSS 过渡。 */
+  function setFloatFold(float, collapsed) {
+    var fold = float.querySelector('[data-action="toggle-float-fold"]');
+    var body = float.querySelector('.float-window__body');
+    if (!fold || !body) {
+      return;
+    }
+    float.setAttribute('data-float-state', collapsed ? 'collapsed' : 'expanded');
+    fold.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    fold.setAttribute('aria-label', collapsed ? '展开浮窗' : '折叠浮窗');
+    fold.title = collapsed ? '展开浮窗' : '折叠浮窗';
+    var label = fold.querySelector('[data-float-fold-label]');
+    if (label) {
+      label.textContent = collapsed ? '展开' : '折叠';
+    }
+    if (collapsed) {
+      if (body.contains(document.activeElement) && typeof fold.focus === 'function') {
+        fold.focus();
+      }
+      body.setAttribute('inert', '');
+    } else {
+      body.removeAttribute('inert');
+    }
+  }
+
+  function floatDurationMs(float) {
+    var raw = window.getComputedStyle(float).getPropertyValue('--dur-dialog').trim();
+    var value = parseFloat(raw);
+    if (!isFinite(value)) {
+      return 0;
+    }
+    return /ms$/i.test(raw) ? value : value * 1000;
+  }
+
   function setFloatState(frame, open, opener) {
     var float = frame.querySelector('.float-window');
     if (!float) {
       return;
     }
-    float.hidden = !open;
     var triggers = frame.querySelectorAll('[data-action="toggle-float"]');
-    for (var i = 0; i < triggers.length; i += 1) {
-      triggers[i].setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
     if (open) {
+      var pending = floatTimers.get(float);
+      if (pending) {
+        window.clearTimeout(pending);
+        floatTimers.delete(float);
+      }
+      float.hidden = false;
+      float.removeAttribute('inert');
+      float.classList.remove('is-leaving');
+      float.classList.add('is-entering');
+      void float.offsetWidth;
+      float.classList.remove('is-entering');
+      for (var i = 0; i < triggers.length; i += 1) {
+        triggers[i].setAttribute('aria-expanded', 'true');
+      }
       floatOpeners.set(frame, opener || null);
       focusFirst(float);
-    } else {
-      var previous = floatOpeners.get(frame);
-      floatOpeners.delete(frame);
-      if (previous && typeof previous.focus === 'function') {
-        previous.focus();
+      return;
+    }
+    for (var j = 0; j < triggers.length; j += 1) {
+      triggers[j].setAttribute('aria-expanded', 'false');
+    }
+    var previous = floatOpeners.get(frame);
+    floatOpeners.delete(frame);
+    if (!float.hidden && !float.classList.contains('is-leaving')) {
+      float.classList.remove('is-entering');
+      float.classList.add('is-leaving');
+      float.setAttribute('inert', '');
+      var finish = function () {
+        if (!float.classList.contains('is-leaving')) {
+          return;
+        }
+        float.hidden = true;
+        float.classList.remove('is-leaving');
+        float.removeAttribute('inert');
+        setFloatFold(float, false);
+        floatTimers.delete(float);
+      };
+      var duration = floatDurationMs(float);
+      if (duration > 0) {
+        floatTimers.set(float, window.setTimeout(finish, duration + 20));
+      } else {
+        finish();
       }
+    }
+    if (previous && typeof previous.focus === 'function') {
+      previous.focus();
     }
   }
 
@@ -415,6 +484,13 @@
       }
       return;
     }
+    if (action === 'toggle-float-fold') {
+      var foldFloat = trigger.closest('.float-window');
+      if (foldFloat) {
+        setFloatFold(foldFloat, foldFloat.getAttribute('data-float-state') !== 'collapsed');
+      }
+      return;
+    }
     if (action === 'dismiss-float') {
       var floatFrame = trigger.closest('.mockup');
       if (floatFrame) {
@@ -468,6 +544,19 @@
 
   var initialFrame = pickFrame();
   showFrame(initialFrame);
+
+  var requestedFloat = params.get('float');
+  if ((requestedFloat === 'expanded' || requestedFloat === 'collapsed') && initialFrame) {
+    var initialFloat = initialFrame.querySelector('.float-window');
+    if (initialFloat) {
+      initialFloat.hidden = false;
+      setFloatFold(initialFloat, requestedFloat === 'collapsed');
+      var initialFloatTriggers = initialFrame.querySelectorAll('[data-action="toggle-float"]');
+      for (var fi = 0; fi < initialFloatTriggers.length; fi += 1) {
+        initialFloatTriggers[fi].setAttribute('aria-expanded', 'true');
+      }
+    }
+  }
 
   layoutDeck();
 

@@ -3,7 +3,7 @@
 - 读者：项目负责人、方案审查 agent、阶段 2 实施 agent、阶段 3 业务界面实现者与阶段 4 Web 基线实现者
 - 类型：阶段实施方案（阶段 2：UI Mockup）；编排已拍板口径，给出可执行步骤、目录与令牌约定、验收方法，不预先裁决未拍板项
 - 权威范围：以 [GitHub #19 首轮实施方案（简版）](https://github.com/kuaizhongqiang/Framework_1222/issues/19) 正文及 2026-12-22 Owner 评论为准，上游依据为已关闭决策 issue #4、#6、#7、#12、#13、#18（界面、平台、数据、CLI 相关口径）与 #5、#8–#10、#14–#17；配套 [总体方案](00-overall-plan.md) 与 [审查阶段方案](99-review-stage-plan.md)；原始需求见 [requirement.md](../raw/requirement.md)「界面模块」；协作纪律见根 [AGENTS.md](../../AGENTS.md)、[docs/AGENTS.md](../AGENTS.md)、[docs/design/AGENTS.md](AGENTS.md)。文中「已拍板」表示来自上述 issue 结论；「本方案约定（拟定/执行默认）」表示为使阶段可执行由本方案给出的工作口径，待 R0 方案审查确认，不等同于 issue 拍板；「未决」表示尚未拍板、需登记 `type/decision` issue 或进入阶段后另立 issue 的事项。
-- 状态：2026-12-23，v1.2；阶段 2 静态样张已产出（`docs/design/mockups/`，12 帧 + 24 张 1920×1080 明暗截图 + 14 张视口抽查截图 + README），R2 退出审查待执行。v1.1 同步状态、字体族（#84）、竖屏确认（#85）、实现文件说明、测试结果与未决编号（#84–#86）；**v1.2（#90 视觉修订）** 增补 Lucide 开源矢量图标与装饰、`catalog` / `catalog-empty` 主菜单伪三维卡片重写、指定 `start-dark/light` 作为 Unity / Three.js 实例示意，并同步 README §3.4 来源与许可。
+- 状态：2026-12-23，v1.3；阶段 2 静态样张已产出（`docs/design/mockups/`，12 帧 + 24 张 1920×1080 明暗截图 + 14 张视口抽查截图 + 12 张 Float 状态补充截图 + README），R2 退出审查待执行。v1.1 同步状态、字体族（#84）、竖屏确认（#85）、实现文件说明、测试结果与未决编号（#84–#86）；**v1.2（#90 视觉修订）** 增补 Lucide 开源矢量图标与装饰、`catalog` / `catalog-empty` 主菜单伪三维卡片重写、指定 `start-dark/light` 作为 Unity / Three.js 实例示意，并同步 README §3.4 来源与许可。**v1.3（#92 float 折叠修订）** 为 `roam` / `task` / `display` 的帮助浮窗补 320px / 280px 折叠胶囊与 320ms 可逆过渡，并补 `?float=expanded|collapsed` 与 `preview/float/` 截图。
 - 依赖：#19 与 #4–#10、#12–#18 的结论；[总体方案](00-overall-plan.md)、[审查阶段方案](99-review-stage-plan.md)；[原始需求](../raw/requirement.md)、[初步调研报告](../research/01-initial-research.md)、[参考项目复用调研](../research/02-reference-reuse.md)。注意：两份调研只记录了 `HumanAnatomyVirtualTraining_2026_v1`，未覆盖 `HumanAnatomyVirtualTraining_2026_v2_Js`；参考项目只读，原始需求是输入而非已定设计。
 - 适用平台：Windows / WebGL（#4/#19 现阶段不做 VR）；界面与运行目标以 WebGL 为准；阶段 2 样张为浏览器可离线打开的静态 HTML/CSS，不依赖 Unity。
 - 不适用范围：VR 的 Unity UI（#4/#19 不在首版）；真实业务逻辑与业务数据、步骤判定、电路解算、漫游碰撞与场景加载、展示模块的三维实现（属阶段 3、5、6、7）；`web/` Vite 工程与 `desktop/` Electron 壳实现（属阶段 4）；CLI 协议/鉴权/端口与开关键名定稿（#7/#12/#19 未决）；Demo 题材与业务模块拆分（#19 明确进入对应阶段再定）；不修改任何参考工程。
@@ -225,6 +225,8 @@
 | 展示 | `display` | **改造**：沉浸骨架取 Rehab 舞台 + 单侧信息面板；舞台内工具胶囊（旋转/复位/聚焦/全屏）、徽标、底部提示与详情字段取 v2_Js `.stage` / `detail` 的组件皮肤；画中画与全屏切换的交互留待阶段 3 | 视口/舞台占位（画中画或全屏二选一作为主帧，另一形态标注为待定）；顶栏（标题 + 返回/关闭占位）；工具胶囊；右侧或底部信息面板（模型元信息字段占位、操作按钮）；可选加载/空态占位 | **展示模块布局（画中画/全屏/面板位置）与 GLB/贴图展示行为属阶段 3**；样张只提供占位视口与控件位置，不加载 three.js/GLB；不放解剖或电路模型 |
 **#90 视觉修订（2026-12-23 Owner 反馈）**：在 §3.5 骨架上增补 ——（1）全样张补充 Lucide 1.94.0 开源矢量图标（ISC，部分 Feather MIT）与 CSS / 图标装饰，精简占位文案；不使用 emoji、不手绘图标路径。（2）`catalog` / `catalog-empty` 重写：参考 Rehab 主菜单 v0.9 的伪三维卡片轮转（左侧索引轨、12 卡透视轮转、底部刻度、键盘 / 滚轮 / 拖拽切换），HTML/CSS/JS 与文案全部重写；`catalog` 即主菜单页。（3）`roam` / `task` / `task-paused` / `task-done` 作为 Unity WebGL 实例示意、`display` 作为 Three.js 实例示意：暗色显示 `start-dark.webp`、亮色显示 `start-light.webp`，来源、SHA-256 与许可见样张 README §3.4。七状态覆盖、冻结的业务边界与不绑定真实逻辑不变；详见 #90。
 
+**#92 Float 折叠与过渡（2026-12-23 Owner 反馈）**：`roam` / `task` / `display` 三帧的 `.float-window` 共用同一套折叠样式与交互：默认隐藏，由帮助按钮打开为 320px 展开态；标题区的折叠 / 展开按钮切换为 280px 紧凑胶囊（`--float-w-compact`、`--radius-pill`），隐藏 eyebrow，正文行用 `grid-template-rows:1fr→0fr` 与 opacity 收束并设 `inert`。打开 / 关闭（`is-entering` / `is-leaving`）用 opacity + `translateY` + `scale`；折叠 / 展开用 width、padding、gap、圆角、正文行与 chevron 旋转，时长沿用 `--dur-dialog` 320ms / `--ease-out`；关闭过渡结束后再隐藏节点。折叠按钮同步 `aria-expanded` / `aria-label` / `aria-controls` 与「折叠 / 展开」文案；折叠下 Esc / 关闭后焦点归还帮助按钮，再次打开回到展开态。`prefers-reduced-motion` / `[data-motion='reduced']` 下时长归零、过渡停用但状态与内容保留；竖屏 #85 降级不变。`?float=expanded|collapsed` 仅用于直接显示评审 / 截图状态；细节与 12 张补充截图见样张 README §3.5 / §6。
+
 **样张页面组织（本方案约定）**
 
 - `docs/design/mockups/index.html`：样张总览与导航。展示提炼说明摘要、七状态入口、令牌速览、状态 × 来源映射、覆盖矩阵、已知限制与「占位样张，不绑定业务」声明；可并列显示明暗两帧（利用 `[data-theme]` 可作用在子树）。不引入构建工具，双击即可打开。
@@ -245,9 +247,9 @@
 ### 3.7 截图与评审说明（条件执行）
 
 - **依据**：#19 允许「按现有调研决定是否截图」。调研事实：v2_Js 有 17 张 1920×1080 预览与无头渲染脚本；Rehab 有 9 页 1600×900 历史截图。两者都把截图作为评审辅助。因此**建议**在阶段 2 产出截图，但不是硬门槛；是否产出及最终帧清单属未决（§6）。
-- **建议范围**：七状态各 1 张主帧 × 明暗两套（共至少 14 张）为基准；建议子态（`loading-failed`、`login-error`、`catalog-empty`、`task-paused`、`task-done`）按评审需要追加；实产 12 帧 × 2 主题 = 24 张 1920×1080 PNG，文件名 `<帧ID>-<theme>.png`（含帧 ID 与主题），写入 `preview/`；另产出 `preview/viewports/<帧ID>-dark-1024x768.png` 与 `<帧ID>-dark-720x1280.png` 共 14 张视口抽查截图（7 主帧 × 2 视口）。
+- **建议范围**：七状态各 1 张主帧 × 明暗两套（共至少 14 张）为基准；建议子态（`loading-failed`、`login-error`、`catalog-empty`、`task-paused`、`task-done`）按评审需要追加；实产 12 帧 × 2 主题 = 24 张 1920×1080 PNG，文件名 `<帧ID>-<theme>.png`（含帧 ID 与主题），写入 `preview/`；另产出 `preview/viewports/<帧ID>-dark-1024x768.png` 与 `<帧ID>-dark-720x1280.png` 共 14 张视口抽查截图（7 主帧 × 2 视口）；#92 另产出 `preview/float/<帧ID>-float-<expanded|collapsed>-<theme>.png` 12 张（`roam` / `task` / `display` × 2 状态 × 2 主题）。
 - **建议方法**：复用 v2_Js 的无头思路但脚本重写：本机 PowerShell 脚本定位 Chrome/Edge（支持环境变量覆盖），逐帧独立临时用户目录（放在仓库外，运行后清理），打开 `mockups.html?shot=<id>&theme=<dark|light>` 截图；不引入 npm 依赖、不下载浏览器；脚本固定传 `--force-prefers-reduced-motion` 与 `--virtual-time-budget=3000`，轮询截图落盘；强制减少动效以避开动画中间态（静帧覆盖减少动效分支，正常动效不体现在静帧中）；若环境没有可用浏览器，跳过截图并在阶段报告写明「未截图（未验证）」，不得把截图写成已通过。
-- **评审入口**：`index.html` 用于总览与对照明暗；`mockups.html?state=...&theme=...` 用于逐帧评审；参数口径需在样张 README 记录（参考 Rehab 的 `theme/motion/lang/tab/state/open` 与 v2_Js 的 `?screen=`/`?theme=`/`?shot=` 做法，只保留本项目需要的 `state/theme/shot/only`）。
+- **评审入口**：`index.html` 用于总览与对照明暗；`mockups.html?state=...&theme=...` 用于逐帧评审；参数口径需在样张 README 记录（参考 Rehab 的 `theme/motion/lang/tab/state/open` 与 v2_Js 的 `?screen=`/`?theme=`/`?shot=` 做法，只保留本项目需要的 `state/theme/shot/only`，以及 #92 评审截图用的 `float`）。
 
 ### 3.8 目录与文件约定（阶段 2 实施时）
 
@@ -257,7 +259,7 @@ docs/design/
   mockups/                   # 阶段 2 静态样张根（不参与构建、不进入产品包）
     README.md                # 打开方式、来源与提炼、状态×来源映射、覆盖矩阵、类清单、已知限制
     index.html               # 样张总览与导航（离线可开）
-    mockups.html             # 单帧/分节样张页（?state=&theme=&shot=&only=）
+    mockups.html             # 单帧/分节样张页（?state=&theme=&shot=&only=&float=）
     styles/
       tokens.css             # 唯一令牌源（明暗两组、尺度、层级、动效、布局、玻璃、断点）
       base.css               # 复位与标签级排版、焦点、滚动条、减少动效
@@ -268,13 +270,14 @@ docs/design/
       overview.css           # 总览页样式（.overview__*），仅 index.html 引用，不进入产品层
       components/            # 一组件一文件（panel/topbar/control/tree/detail/stage/dock/state/dialog/toast/statusbar/deco/instance）
       screens/               # 一状态一文件（loading/welcome/login/catalog/roam/task/display）
-    mockups.js               # 可选：极小评审脚本（参数解析、状态/主题/弹窗/主菜单卡组演示）
+    mockups.js               # 可选：极小评审脚本（参数解析、状态/主题/浮窗折叠/主菜单卡组演示）
     assets/icons/            # #90：Lucide 1.94.0 symbol id 映射清单（lucide-icons.json）
     assets/images/           # #90：start-dark.webp / start-light.webp（MIT，主题实例示意）
     assets/licenses/         # #90：Lucide-ISC.txt / Grand-View-Garden-MIT.txt
-    scripts/render-previews.ps1  # 可选：无头截图脚本（支持 -OutDir/-SizeTag 输出视口抽查图）
+    scripts/render-previews.ps1  # 可选：无头截图脚本（支持 -OutDir/-SizeTag/-FloatState 输出视口抽查与 Float 状态图）
     preview/                 # 1920×1080 PNG：<帧ID>-<theme>.png（12 帧 × 明暗两套 = 24 张）
     preview/viewports/       # 视口抽查 PNG：<帧ID>-dark-1024x768.png 与 <帧ID>-dark-720x1280.png（7 主帧 × 2 = 14 张）
+    preview/float/           # #92 Float 状态 PNG：<帧ID>-float-<expanded|collapsed>-<theme>.png（3 场景 × 2 状态 × 2 主题 = 12 张）
 ```
 
 - 本地复核脚本 `.github/scripts/verify-mockups.mjs` 放在样张目录之外（避免样张目录内出现浏览器自动化/网络 API），仅用于本地验证，不进入产品构建或 CI。
@@ -354,7 +357,7 @@ docs/design/
 
 ```bash
 node .github/scripts/check.mjs
-# 浏览器可复跑验证（Node.js 22+；本机 Chrome/Edge；98 项视口/DOM + 52 项静态审计/交互/URL/离线 = 150 项，截图写 .plan/vp）
+# 浏览器可复跑验证（Node.js 22+；本机 Chrome/Edge；98 项视口/DOM + 85 项静态审计/交互/URL/离线/float 过渡 = 183 项，截图写 .plan/vp）
 node .github/scripts/verify-mockups.mjs
 # 样张无外链与无网络/业务调用（排除 README 徽章链接）：
 # 检查 docs/design/mockups 下 html/css/js 是否出现 http(s)、fetch、XMLHttpRequest、WebSocket、@import url
@@ -373,12 +376,13 @@ node .github/scripts/verify-mockups.mjs
 | T-04 | 视口矩阵 | 按 §5.2 的五个视口逐状态检查 | 满足 A5 判据 | 通过（`node .github/scripts/verify-mockups.mjs`：98 项视口/DOM 检查 0 失败——0 文档溢出、0 元素越界、0 点击目标 <30px、0 文本裁切；每帧同时校验 ≥4 个 Lucide 图标、≥1 个装饰、实例图与主题匹配；另以 800×600、1024×768、720×1280 专项验证窄屏；抽查截图见 `preview/viewports/`） |
 | T-05 | 竖屏降级 | 1080×1920 打开各状态 | 侧栏/次要面板按拟定规则收起，主操作可达，无横向滚动 | 通过（`verify-mockups.mjs` 覆盖 1080×1920 与 720×1280 竖屏 12 帧；抽屉展开/收起（关闭时 `visibility:hidden` 不可聚焦）、信息条/详情条展开与 Esc 收起、焦点归还均通过；规则已由 #85 确认） |
 | T-06 | 状态变体（若产出） | 打开 `loading-failed`、`login-error`、`task-paused` 等建议子态 | 状态卡/错误态样式与令牌一致；未产出项在 README 明示 | 通过（5 个建议子态全部产出并纳入 24 张截图；`verify-mockups.mjs` 验证暂停态遮罩/状态卡焦点与 `inert`、状态卡操作轻提示位于遮罩之上；错误/空态在视口矩阵中检查） |
-| T-07 | 交互仅评审用 | 点击工具胶囊、操作坞、主题切换、打开/关闭演示浮窗；主菜单索引 / 箭头 / 按钮 / 侧卡 / 滚轮切换 | 只有视觉反馈/轻提示与卡组状态变化，无数据请求与业务状态变更 | 通过（`verify-mockups.mjs` 静态审计与交互/URL/离线共 52 项 + 98 项视口/DOM = 150 项全部通过：Lucide 符号解析、82 symbol 来自 manifest、无手绘路径、无 emoji、实例图 SHA-256；主菜单 12 卡透视、索引点击、← →、下一张 / 上一张、侧卡聚焦、滚轮切换与轻提示；其余轻提示、浮窗/抽屉/信息条、主题持久化、Esc 返回焦点、状态卡 `inert` 均通过；0 外部请求、0 异常、0 error 日志） |
+| T-07 | 交互仅评审用 | 点击工具胶囊、操作坞、主题切换、打开 / 折叠 / 展开 / 关闭演示浮窗；主菜单索引 / 箭头 / 按钮 / 侧卡 / 滚轮切换 | 只有视觉反馈/轻提示与卡组状态变化，无数据请求与业务状态变更 | 通过（`verify-mockups.mjs` 静态审计与交互/URL/离线/float 过渡共 85 项 + 98 项视口/DOM = 183 项全部通过：Lucide 符号解析、82 symbol 来自 manifest、无手绘路径、无 emoji、实例图 SHA-256；主菜单 12 卡透视、索引点击、← →、下一张 / 上一张、侧卡聚焦、滚轮切换与轻提示；其余轻提示、浮窗/抽屉/信息条、主题持久化、Esc 返回焦点、状态卡 `inert` 均通过；三类 float 的 320 / 280px 折叠 / 再展开过渡、`?float=` 复现均通过；0 外部请求、0 异常、0 error 日志） |
 | T-08 | 来源标注可核对 | 随机抽查 3 个状态的来源标注 | 每个都能在 README 映射表与参考项目文件中复核；原值采用/改造/新建标注准确（抄取仅指原值采用或结构、布局规则借鉴，不复制源码） | 通过（README 状态×来源映射、令牌来源表与帧 `data-source-*` 标注一致；已核对 loading / task / display 等参考路径与处理标签） |
 | T-09 | 无未知许可素材 | 列文件并检查素材来源 | 无参考项目代码/素材副本；CSS / Lucide 图标 / 指定实例图有许可记录 | 通过（Lucide 1.94.0 ISC + Feather MIT 许可全文与 `lucide-icons.json` 随样张附带；`start-dark/light.webp` 为 Grand View Garden MIT 原创图，SHA-256 与来源 manifest 记录，许可全文随附；未复制参考工程源码/素材；无 emoji、无手绘图标、无字体文件、无外链资源） |
 | T-10 | 静态字体接口 | 检查令牌与 `@font-face` 说明 | 若字体未批：明确标注未决，不声称已打包静态字体；若已批：字体文件本地随样张打包、无外链、许可可查 | 部分完成（#84 已拍板使用黑体：`--font-sans` 黑体栈落地，`tokens.css` 顶部保留注释形态 `@font-face` 占位骨架（`FrameworkHei` → `./fonts/FrameworkHei-Regular.woff2`）；字体文件本体待取得明确许可后启用，当前**未打包**，不写成已完成） |
 | T-11 | 编码与门禁 | 运行 `node .github/scripts/check.mjs` | 通过；所有新增文本文件无 BOM/CRLF | 通过（本地 `node .github/scripts/check.mjs` 通过；全部新增文本 UTF-8 无 BOM、LF；PR `static-gate` 以 PR 检查记录为准） |
-| T-12 | 截图复现（若产出） | 执行 `scripts/render-previews.ps1`（指定子集即可） | 产出 PNG 尺寸/命名正确，重复执行结果一致；无临时文件残留 | 通过（脚本默认输出 12 帧 × 2 主题共 24 张 1920×1080 PNG + `-OutDir/-SizeTag` 额外输出 14 张视口抽查 PNG；反复重跑命名/尺寸一致；逐帧独立仓库外临时 profile 已清理；脚本固定 `--force-prefers-reduced-motion` 与 `--virtual-time-budget=3000` 并轮询落盘，在当前 Windows PowerShell 5.1 实际出图） |
+| T-12 | 截图复现（若产出） | 执行 `scripts/render-previews.ps1`（指定子集即可） | 产出 PNG 尺寸/命名正确，重复执行结果一致；无临时文件残留 | 通过（脚本默认输出 12 帧 × 2 主题共 24 张 1920×1080 PNG + `-OutDir/-SizeTag` 额外输出 14 张视口抽查 PNG + `-FloatState expanded|collapsed` 输出 12 张 Float 状态补充 PNG；反复重跑命名/尺寸一致；逐帧独立仓库外临时 profile 已清理；脚本固定 `--force-prefers-reduced-motion` 与 `--virtual-time-budget=3000` 并轮询落盘，在当前 Windows PowerShell 5.1 实际出图） |
+| T-13 | Float 折叠与过渡（#92） | 在 `roam` / `task` / `display` 点帮助按钮，折叠、再展开、Esc / 关闭；检查 reduced-motion 与 `?float=` | 三场景都有 320px 展开态 / 280px 胶囊折叠态与可逆过渡；折叠后正文 `inert`、焦点与 aria 同步；减少动效保留状态；截图可复现 | 通过（`verify-mockups.mjs` 对三类 float 逐一验证：打开 opacity / transform transition、折叠 width / 正文 grid-template-rows / 圆角 running transition、280px × 50px 折叠态、再展开回 320px、折叠下 Esc 与关闭按钮焦点归还、折叠后正文 `inert`；`--force-prefers-reduced-motion` 下无 running transition；`?float=collapsed|expanded` 打开对应评审态；2 项 URL 检查 + 30 项三类流程检查 + 1 项 reduced-motion 检查并入 183 项/0 失败） |
 
 ## 6 风险、未决与应对
 

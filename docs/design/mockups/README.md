@@ -1,7 +1,7 @@
 # 阶段 2 UI Mockup 样张说明
 
 - 读者：阶段 2 评审人、阶段 3 业务界面实现者、阶段 4 Web 基线实现者、项目负责人
-- 状态：2026-12-23，阶段 2 静态样张已产出（7 状态主帧 + 5 个建议子态，共 12 帧；1920×1080 明暗截图）。**#90 视觉修订**：Lucide 开源矢量图标与装饰、目录 / 主菜单伪三维卡片轮转、指定 Unity / Three.js 实例图（按主题切换）。
+- 状态：2026-12-23，阶段 2 静态样张已产出（7 状态主帧 + 5 个建议子态，共 12 帧；1920×1080 明暗截图）。**#90 视觉修订**：Lucide 开源矢量图标与装饰、目录 / 主菜单伪三维卡片轮转、指定 Unity / Three.js 实例图（按主题切换）。**#92 float 折叠修订**：漫游 / 任务 / 展示的帮助浮窗均支持折叠为紧凑胶囊、再展开与可逆过渡；另出 12 张 Float 折叠 / 展开补充截图。
 - 权威方案：[02-ui-mockup.md](../02-ui-mockup.md)；协作手册：[根 AGENTS.md](../../../AGENTS.md)、[docs/AGENTS.md](../../AGENTS.md)、[docs/design/AGENTS.md](../AGENTS.md)
 - 边界：样张只做视觉与布局评审；**不绑定真实业务逻辑**，不发起网络请求，不读取 `Assets/StreamingAssets/Data/`，不调用桥 / CLI / Unity，不进入产品构建，不是第二套前端或第二份数据源。
 
@@ -11,7 +11,7 @@
 
 - 总览与导航：[index.html](index.html)：七状态卡片、明暗令牌速览、来源映射摘要、覆盖矩阵、未决与限制。
 - 单帧评审页：[mockups.html](mockups.html)：默认带评审条与底部来源标注；使用 `?shot=` 时只渲染样张本体（供截图）。
-- 样式与脚本入口：`styles/index.css`（唯一产品样式入口，按层 `@import`）、`styles/tokens.css`（唯一令牌源）、`mockups.js`（极小评审脚本；含主菜单卡片轮转）。
+- 样式与脚本入口：`styles/index.css`（唯一产品样式入口，按层 `@import`）、`styles/tokens.css`（唯一令牌源）、`mockups.js`（极小评审脚本；含主菜单卡片轮转、float 折叠 / 展开与过渡收尾）。
 
 ### URL 参数
 
@@ -22,8 +22,9 @@
 | `shot` | 帧 ID（见覆盖矩阵） | 精确选择帧并进入单帧模式，隐藏评审外壳；只渲染样张本体 |
 | `only` | 状态名 | 只看某一状态：隐藏其它状态页签；与 `shot` 同时出现时以 `shot` 为准 |
 | `theme` | `light` / `dark` | 首帧主题；优先级：`?theme=` → `localStorage` 的 `theme` 键 → `prefers-color-scheme` → 默认 `dark`；URL 指定不落盘，产品内切换才写入 `theme` 键 |
+| `float` | `expanded` / `collapsed` | 仅对 `roam` / `task` / `display` 生效；直接以对应状态显示帮助浮窗，供截图 / 评审。缺省或其它值时不显示（帮助入口仍可正常打开） |
 
-示例：`mockups.html?state=task&variant=paused&theme=light`、`mockups.html?shot=catalog-empty&theme=dark`。
+示例：`mockups.html?state=task&variant=paused&theme=light`、`mockups.html?shot=catalog-empty&theme=dark`、`mockups.html?shot=display&float=collapsed&theme=light`。
 
 ## 2 目录与文件
 
@@ -31,8 +32,8 @@
 docs/design/mockups/
   README.md                     # 本文件：打开方式、来源与许可、令牌来源表、状态×来源映射、覆盖矩阵、类清单、限制与未决
   index.html                    # 总览与导航（评审/索引页，离线可开；同样使用 Lucide 符号）
-  mockups.html                  # 7 状态主帧 + 5 建议子态的静态 HTML 骨架（?state=&variant=&shot=&only=&theme=）
-  mockups.js                    # 极小评审脚本：参数解析、帧/主题切换、主菜单伪三维轮转、轻提示、浮窗、抽屉、信息条
+  mockups.html                  # 7 状态主帧 + 5 建议子态的静态 HTML 骨架（?state=&variant=&shot=&only=&theme=&float=）
+  mockups.js                    # 极小评审脚本：参数解析、帧/主题切换、主菜单伪三维轮转、轻提示、float 开合 / 折叠 / 过渡收尾、抽屉、信息条
   assets/
     icons/lucide-icons.json     # 82 个 symbol id 对应 Lucide 1.94.0 原始文件名 / 许可清单
     images/start-dark.webp      # 指定暗色实例图（2200×1238，MIT）
@@ -50,9 +51,10 @@ docs/design/mockups/
     components/                 # 一组件一文件：panel / control / topbar / tree / detail / stage / dock / state / dialog / toast / statusbar / deco / instance
     screens/                    # 一状态一文件：loading / welcome / login / catalog / roam / task / display
   scripts/
-    render-previews.ps1         # 可选无头截图脚本：Chrome/Edge 逐帧独立仓库外临时 profile，输出 1920×1080 PNG
+    render-previews.ps1         # 可选无头截图脚本：Chrome/Edge 逐帧独立仓库外临时 profile，输出 1920×1080 PNG；-FloatState 可复现 float 展开 / 折叠
   preview/                      # 1920×1080 PNG：<帧ID>-<theme>.png（12 帧 × 明暗两套，共 24 张）
   preview/viewports/            # 视口抽查 PNG（7 主帧 × dark）：<帧ID>-dark-1024x768.png 与 <帧ID>-dark-720x1280.png（共 14 张）
+  preview/float/                # #92 Float 状态补充 PNG：<帧ID>-float-<expanded|collapsed>-<theme>.png（roam / task / display × 2 状态 × 2 主题，共 12 张）
 ```
 
 - 本地复核脚本位于 `.github/scripts/verify-mockups.mjs`（在样张目录之外，避免样张目录内出现浏览器自动化/网络 API）；需要 Node.js 22+ 与本机 Chrome/Edge，仅本地验证使用，不参与产品构建或 CI。
@@ -115,6 +117,16 @@ docs/design/mockups/
 - 图片用法：`roam` / `task` / `task-paused` / `task-done` 的 Unity WebGL 实例示意与 `display` 的 Three.js 实例示意共用同一对主题图——暗色显示 `start-dark.webp`、亮色显示 `start-light.webp`；仅切换本地图片资源，不加主题滤镜。图片仅作阶段 2 的实例示意，不代表阶段 3 三维运行效果或产品业务视觉资产。
 - 新增的 `--c-accent` / `--c-accent-soft` 是样张辅助强调色，不构成产品品牌终值决定；新增图标徽章、轨道节点、取景框和特性胶囊均为 CSS + Lucide 图标。
 
+### 3.5 #92 Float 折叠与过渡（2026-12-23）
+
+- 负责人反馈：漫游、任务、展示三种场景的 float 都应有折叠样式与过渡动画；沿用现有无遮罩帮助浮窗，不新增业务。
+- 共用组件：`roam` / `task` / `display` 的 `.float-window` 结构一致（标题区含 Lucide 帮助图标徽章、`帮助浮窗（占位）`、`FLOAT 01 · 漫游` / `FLOAT 02 · 任务` / `FLOAT 03 · 展示` eyebrow；右侧为带文字的折叠 / 展开按钮与关闭按钮）。浮窗默认隐藏，由顶部帮助按钮打开为展开态（`--float-w:320px`）。
+- 折叠态：`data-float-state='collapsed'`，右锚定的 280px 胶囊（`--float-w-compact`、`--radius-pill`）；内边距与间距收紧、图标徽章转为品牌实心、eyebrow 隐藏；正文与操作行用 `.float-window__body` 的 `grid-template-rows:1fr→0fr` 与 opacity 收束，并设 `inert`；折叠按钮文案改为「展开」，`aria-expanded` / `aria-label` / `aria-controls` 同步。
+- 过渡：打开 / 关闭的 `.is-entering` / `.is-leaving` 使用 opacity、`translateY` 与 `scale(var(--scale-float-from))`（`--dur-dialog` 320ms、`--ease-out`）；折叠 / 展开过渡宽度、内边距、gap、圆角、chevron 旋转与正文行高 / 透明度。关闭过渡结束后再隐藏节点；折叠态按 Esc / 关闭后焦点归还帮助按钮，再打开时回到展开态。
+- 减少动效：`prefers-reduced-motion: reduce` 或 `[data-motion='reduced']` 下时长令牌归零并停用过渡，仍可折叠、展开与关闭，状态语义与内容保留；竖屏仍按 #85 的既有降级（float 隐藏，改由信息条承载）。
+- 评审 / 截图入口：`?float=expanded|collapsed`（仅 `roam` / `task` / `display`）可直接显示对应状态；补充 `preview/float/` 12 张（3 场景 × 2 状态 × 明暗两套）。
+- 边界：无网络请求、无业务数据、无新增依赖；脚本中的一次性 `setTimeout` 只用于关闭过渡结束后的隐藏收尾。
+
 
 ## 4 令牌来源表
 
@@ -141,6 +153,7 @@ docs/design/mockups/
 | 减少动效 | `@media (prefers-reduced-motion: reduce)` 与 `[data-motion='reduced']` 将时长令牌归零，保留状态色与内容 | Rehab `tokens.css` / `README.md` 减少动效口径；v2_Js `prefers-reduced-motion` | 改造 |
 | 可选覆盖变量 | `--tint`、`--progress-value`、`--ring-value`、`--light-x/--light-y` | v2_Js `--tint` 与指针高光变量（静态样张仅允许内联静态演示值） | 原值采用思路 + 改造（给出默认值） |
 | #90 视觉修订令牌 | `--menu-rail-w`、`--menu-deck-w/h`、`--menu-no-size`、`--menu-title-size`、`--deco-orbit-size`、`--deco-node-size`、`--welcome-emblem*`、`--login-card-w/aside-w/orbit-size`、`--loading-orbit-size`、`--stage-frame-*`、`--stage-marker*` | #90 视觉修订（主菜单伪三维 / 轨道装饰 / 登录分栏 / 实例舞台） | 新建（样张专用；`--c-accent` 不构成品牌终值） |
+| #92 Float 折叠令牌 | `--float-w-compact:280px`、`--scale-float-from:0.97`（沿用 `--float-w:320px`、`--dur-dialog:320ms`、`--ease-out`、`--radius-pill`、`--c-brand` 等） | #92 Float 折叠修订（紧凑胶囊宽度、开合起始缩放） | 新建（样张专用；不构成后续产品终值） |
 | 评审/总览外层 | `--doc-*`、`--spec-*`、`--mockup-thumb-h` 等 | 本项目新建 | 新建（只服务 `spec.css` / `overview.css`，不进入产品层与后续 `web/` 移植） |
 
 ## 5 状态 × 来源映射
@@ -156,11 +169,11 @@ docs/design/mockups/
 | `login-error` | 登录 / 建议子态（错误） | 新建：同登录主帧 + 危险色错误提示 + Lucide 告警 / 重试图标 | 新建：同登录主帧 + 顶部错误提示条与字段级错误位 | 新建：`.login__alert` 与 `.field__error` 错误态样式 | 错误提示与字段值均为占位；不实现真实校验逻辑 |
 | `catalog` | 目录 / 主菜单（#90 重写） | 改造：v2_Js 玻璃 / 控件 / 标签 / 令牌 + Lucide 图标；卡片皮肤按本项目令牌新建 | **重写**：借鉴 Rehab 主菜单 v0.9 的伪三维卡片轮转（`app.html` / `app-v2.css` / `app-v2.js`）；单窗应用壳：左侧索引轨 + 中央透视卡组 + 底部刻度 | 新建：12 卡环形轮转、`translateX/Y/Z + rotateY + scale`、索引 / 刻度联动、键盘 / 滚轮 / 拖拽切换 | 模块名称、数量与图标语义均为占位；不读取真实目录数据、不绑定真实路由 |
 | `catalog-empty` | 目录 / 主菜单 · 空态 | 改造：同主菜单令牌 + Lucide 图标 | 改造：同主菜单应用壳；主区为空态轨道 + 核心图标占位 | 新建：#90 空态核心图标、轨道节点与刷新 / 筛选操作图标 | 空态说明、0 项与按钮均为占位；不读取真实空列表 |
-| `roam` | 漫游 / 主帧 | 改造：v2_Js 玻璃、工具胶囊、徽标、提示与面板皮肤 + Lucide 图标；#90 指定实例图 | 改造：Rehab `.session` HUD 锚点——顶部左右玻璃栏、左列表、右信息、左下提示、底部提示、右下操作坞 | 新建：Unity WebGL 实例示意（按主题 `start-dark/light`）、图标标记 / 取景框装饰、无遮罩浮窗演示 | 地点、字段、操作提示均为占位；不实现相机、碰撞、大场景加载 |
-| `task` | 任务 / 主帧 | 改造：v2_Js 玻璃、控件、标签、进度条 + Lucide 图标；#90 指定实例图 | 改造：Rehab 实训会话 HUD——步骤轨、提示、读数、字幕、操作坞 | 新建：Unity 实例示意（按主题）、靶标装饰、占位步骤与读数（01–03、00.0、00:00） | 不绑定步骤判定、条件、跳转、计分或真实数据 |
+| `roam` | 漫游 / 主帧 | 改造：v2_Js 玻璃、工具胶囊、徽标、提示与面板皮肤 + Lucide 图标；#90 指定实例图 | 改造：Rehab `.session` HUD 锚点——顶部左右玻璃栏、左列表、右信息、左下提示、底部提示、右下操作坞 | 新建：Unity WebGL 实例示意（按主题 `start-dark/light`）、图标标记 / 取景框装饰、#92 可折叠帮助浮窗（320px / 280px 胶囊、展开 / 折叠 / 收回过渡） | 地点、字段、操作提示均为占位；不实现相机、碰撞、大场景加载 |
+| `task` | 任务 / 主帧 | 改造：v2_Js 玻璃、控件、标签、进度条 + Lucide 图标；#90 指定实例图 | 改造：Rehab 实训会话 HUD——步骤轨、提示、读数、字幕、操作坞 | 新建：Unity 实例示意（按主题）、靶标装饰、占位步骤与读数（01–03、00.0、00:00）、#92 可折叠帮助浮窗（320px / 280px 胶囊、展开 / 折叠 / 收回过渡） | 不绑定步骤判定、条件、跳转、计分或真实数据 |
 | `task-paused` | 任务 / 建议子态（暂停） | 改造：同任务主帧 + 品牌色暂停图标与状态卡令牌 | 改造：Rehab `data-state` 遮罩 + 居中状态卡结构 | 新建：暂停文案与带图标的「继续 / 退出」按钮占位 | 不实现暂停恢复逻辑或计时；状态卡仅演示遮罩与按钮布局 |
 | `task-done` | 任务 / 建议子态（完成） | 改造：同任务主帧 + 完成图标 | 改造：Rehab `data-state=done` 遮罩与状态卡结构 | 新建：完成文案与带图标的结果 / 返回主菜单按钮占位 | 不绑定完成判定、评分或结果数据 |
-| `display` | 展示 / 主帧 | 改造：v2_Js 工具胶囊、徽标、详情字段与面板皮肤 + Lucide 图标；#90 指定实例图 | 改造：Rehab 舞台 + 单侧详情面板；工具胶囊 / 徽标 / 提示沿用本项目 HUD 锚点 | 新建：Three.js 实例示意（按主题 `start-dark/light`）、图标标记 / 取景框装饰、模型信息面板与占位操作（画中画 / 全屏待阶段 3） | 以指定图作 Three.js 实例示意；不引入 three.js / GLB / 贴图，展示布局与三维行为属阶段 3 |
+| `display` | 展示 / 主帧 | 改造：v2_Js 工具胶囊、徽标、详情字段与面板皮肤 + Lucide 图标；#90 指定实例图 | 改造：Rehab 舞台 + 单侧详情面板；工具胶囊 / 徽标 / 提示沿用本项目 HUD 锚点 | 新建：Three.js 实例示意（按主题 `start-dark/light`）、图标标记 / 取景框装饰、模型信息面板与占位操作（画中画 / 全屏待阶段 3）、#92 可折叠帮助浮窗（320px / 280px 胶囊、展开 / 折叠 / 收回过渡） | 以指定图作 Three.js 实例示意；不引入 three.js / GLB / 贴图，展示布局与三维行为属阶段 3 |
 
 ## 6 覆盖矩阵
 
@@ -170,14 +183,15 @@ docs/design/mockups/
 | 欢迎 `welcome` | `welcome` | — | 1 | 品牌徽章、图标轨道节点、特性胶囊、进入主按钮、底部提示、主题 / 版本小控件；无视频 |
 | 登录 `login` | `login` | `login-error` | 2 | 左品牌轨道插画 + 右表单分栏卡、2 个字段、图标主 / 次按钮、页脚、错误提示条与字段错误态 |
 | 目录 / 主菜单 `catalog` | `catalog` | `catalog-empty` | 2 | 顶栏 / 内容区 / 状态栏、左侧索引轨、12 张伪三维卡片、底部刻度、键盘 / 滚轮 / 拖拽切换；空态轨道 |
-| 漫游 `roam` | `roam` | — | 1 | Unity WebGL 实例图示意、顶部左右栏、工具胶囊、徽标、左侧位置列表、右侧信息、提示、操作坞、图标标记、浮窗演示 |
-| 任务 `task` | `task` | `task-paused`、`task-done` | 3 | Unity WebGL 实例图示意、步骤轨、提示面板、读数面板、字幕条、操作坞、靶标装饰、暂停 / 完成状态卡 |
-| 展示 `display` | `display` | — | 1 | Three.js 实例图示意、工具胶囊、徽标、右侧模型信息面板、图标标记、提示、操作坞 |
+| 漫游 `roam` | `roam` | — | 1 | Unity WebGL 实例图示意、顶部左右栏、工具胶囊、徽标、左侧位置列表、右侧信息、提示、操作坞、图标标记、可折叠帮助 float（展开与 280px 胶囊） |
+| 任务 `task` | `task` | `task-paused`、`task-done` | 3 | Unity WebGL 实例图示意、步骤轨、提示面板、读数面板、字幕条、操作坞、靶标装饰、可折叠帮助 float（展开与 280px 胶囊）、暂停 / 完成状态卡 |
+| 展示 `display` | `display` | — | 1 | Three.js 实例图示意、工具胶囊、徽标、右侧模型信息面板、图标标记、提示、操作坞、可折叠帮助 float（展开与 280px 胶囊） |
 | **合计** | **7 主帧** | **5 子态** | **12** | 七状态覆盖下限全部满足；建议子态全部产出 |
 
 - 每帧入口：`mockups.html?shot=<帧 ID>`；每个状态可用 `mockups.html?state=<状态>` 打开主帧，用 `&variant=` 打开子态。
 - 截图：`preview/<帧 ID>-dark.png` 与 `preview/<帧 ID>-light.png`，均为 1920×1080；共 12 帧 × 2 主题 = 24 张，可由 `scripts/render-previews.ps1` 重跑。
 - 视口抽查截图：`preview/viewports/<帧 ID>-dark-1024x768.png` 与 `<帧 ID>-dark-720x1280.png`（7 个主帧 × 2 个视口 = 14 张），由同一脚本以 `-Width/-Height/-OutDir/-SizeTag` 生成；其余视口与交互由 `verify-mockups.mjs` 实测并记录在 PR/issue。
+- Float 状态补充截图：#92 的 `preview/float/<帧 ID>-float-<expanded|collapsed>-<theme>.png`（`roam` / `task` / `display` × 2 状态 × 明暗两套 = 12 张，1920×1080），由同一脚本加 `-FloatState expanded|collapsed` 生成；默认的 24 张主截图仍保持浮窗未打开的主帧状态。
 - 各视口（1920×1080、1440×900、1280×800、1024×768、1080×1920、720×1280）与交互走查结果见阶段 2 实现 PR / issue 记录，不写入本仓库作为过程台账。
 
 ## 7 类清单
@@ -194,7 +208,7 @@ docs/design/mockups/
 - 面板（`panel.css`）：`icon`、`panel`、`panel--detail`、`panel--dialog`、`panel--float`、`panel--hud-bar`、`panel--rail`、`panel--readout`、`panel--tips`、`panel--topbar`、`panel__foot`、`panel__head`、`panel__hint`、`panel__title`
 - 顶栏 / 品牌（`topbar.css`）：`brand-mark`、`brand-mark--lg`、`brand-mark--xl`、`brand-text`、`brand-text__sub`、`brand-text__title`、`hud-bar__actions`、`hud-bar__sub`、`hud-bar__timer`、`hud-bar__title`、`hud-bar__titles`、`icon`、`input`、`sidebar__close`、`topbar__actions`、`topbar__brand`、`topbar__drawer-btn`、`topbar__search`
 - 树 / 步骤轨（`tree.css`）：`rail__progress`、`rail__progress-meta`、`step`、`step--current`、`step--done`、`step--todo`、`step__body`、`step__dot`、`step__meta`、`step__title`、`steps`、`tree`、`tree__group`、`tree__group-title`、`tree__index`、`tree__item`、`tree__item--active`、`tree__label`、`tree__meta`
-- 详情 / 读数 / 提示 / 浮窗（`detail.css`、`dialog.css`）：`btn`、`detail__actions`、`detail__head`、`detail__label`、`detail__list`、`detail__note`、`detail__row`、`detail__section`、`detail__section-title`、`detail__sub`、`detail__tags`、`detail__text`、`detail__title`、`detail__value`、`detail__value--text`、`float-window`、`float-window__actions`、`float-window__body`、`float-window__head`、`float-window__text`、`float-window__title`、`icon`、`readout__legend`、`readout__number`、`readout__range`、`readout__swatch`、`readout__swatch--muted`、`readout__unit`、`readout__value-row`、`readout__wave`、`readout__wave-line`、`tips__actions`、`tips__answer`、`tips__head`、`tips__kind`、`tips__text`、`tips__title`
+- 详情 / 读数 / 提示 / 浮窗（`detail.css`、`dialog.css`）：`btn`、`detail__actions`、`detail__head`、`detail__label`、`detail__list`、`detail__note`、`detail__row`、`detail__section`、`detail__section-title`、`detail__sub`、`detail__tags`、`detail__text`、`detail__title`、`detail__value`、`detail__value--text`、`float-window`、`float-window__actions`、`float-window__body`、`float-window__chevron`、`float-window__content`、`float-window__controls`、`float-window__eyebrow`、`float-window__fold`、`float-window__head`、`float-window__heading`、`float-window__mark`、`float-window__name`、`float-window__text`、`float-window__title`、`icon`、`is-entering`、`is-leaving`、`readout__legend`、`readout__number`、`readout__range`、`readout__swatch`、`readout__swatch--muted`、`readout__unit`、`readout__value-row`、`readout__wave`、`readout__wave-line`、`tips__actions`、`tips__answer`、`tips__head`、`tips__kind`、`tips__text`、`tips__title`
 - 舞台 / 操作坞 / 状态 / 轻提示 / 状态栏（`stage.css`、`dock.css`、`state.css`、`toast.css`、`statusbar.css`）：`btn`、`caption`、`caption__text`、`deco`、`dock`、`dock__btn`、`dock__divider`、`dock__primary`、`hud-mobile-bar`、`hud-mobile-bar__text`、`icon`、`is-active`、`mockup`、`stage-badge`、`stage-hint`、`stage-layer`、`state-card`、`state-card__actions`、`state-card__icon`、`state-card__meta`、`state-card__text`、`state-card__title`、`state-layer`、`statusbar`、`statusbar__dot`、`statusbar__group`、`statusbar__item`、`toast`、`toast__icon`、`toast__text`、`tools`、`tools__btn`
 - 实例舞台（`instance.css`）：`icon`、`instance-frame`、`instance-frame__corner`、`instance-frame__corner--bl`、`instance-frame__corner--br`、`instance-frame__corner--tl`、`instance-frame__corner--tr`、`instance-photo`、`instance-photo--dark`、`instance-photo--light`、`stage-layer--instance`、`stage-marker`、`stage-marker--a`、`stage-marker--accent`、`stage-marker--b`、`stage-marker--c`、`stage-marker--center`、`stage-marker--lower`、`stage-markers`
 - 屏幕 · 载入（`screens/loading.css`）：`brand-text__title`、`icon`、`loading__actions`、`loading__brandline`、`loading__card`、`loading__code`、`loading__content`、`loading__eyebrow`、`loading__foot`、`loading__foot-group`、`loading__foot-item`、`loading__icon`、`loading__icon-orbit`、`loading__orbit`、`loading__progress-wrap`、`loading__ring-badge`、`loading__ring-wrap`、`loading__status`、`loading__status-value`、`loading__text`、`loading__title`、`mockup--loading`、`screen`
@@ -213,14 +227,15 @@ docs/design/mockups/
 
 ## 8 评审脚本边界（`mockups.js`）
 
-- 只做：URL 参数解析（`state` / `variant` / `shot` / `only` / `theme`）、帧选择与页签同步、主题切换与 `theme` 键持久化、轻提示显示/关闭、浮窗开关（焦点进入与归还、Esc 关闭）、目录抽屉开关（焦点进入与归还、Esc 关闭）、竖屏信息条/详情条展开（Esc 收起）、主菜单伪三维卡组切换。
+- 只做：URL 参数解析（`state` / `variant` / `shot` / `only` / `theme` / `float`）、帧选择与页签同步、主题切换与 `theme` 键持久化、轻提示显示/关闭、浮窗打开 / 折叠 / 再展开 / 关闭（焦点进入与归还、Esc 关闭）、目录抽屉开关（焦点进入与归还、Esc 关闭）、竖屏信息条/详情条展开（Esc 收起）、主菜单伪三维卡组切换。
 - 主菜单卡组（#90）：12 张 `.deck-card` 仅保存相对当前卡的横 / 纵深 / Y 轴旋转 / 缩放与 `is-active` / `is-near` / `is-far`；左侧索引、底部刻度、当前序号与进度同步。支持点击索引 / 侧卡、上一张 / 下一张、← →、滚轮与指针左右拖拽；只改 DOM 状态与行内 transform，不绑定真实路由或数据。
-- 不做：任何网络请求、任何业务数据读写、任何步骤/计时/判定/计分逻辑、任何桥/CLI/Unity 调用、第二份数据源；不使用自动计时器或延迟回调。
-- 轻提示 Toast 无自动消失计时，仅通过关闭按钮收起；再次触发轻提示会更新文本；浮窗与抽屉用 `aria-expanded` 同步展开状态；`localStorage` 只允许 `theme` 键。
-- 焦点与模态：浮窗打开时焦点进入浮窗、Esc/关闭后归还触发按钮；竖屏抽屉关闭时 `visibility: hidden` 不可聚焦、打开时焦点进入、Esc 后归还；任务暂停/完成帧切入时初始焦点进入 `.state-card` 主按钮，背景 `.hud` 标记 `inert`；竖屏信息条展开/收起同步 `aria-expanded`。
+- Float 折叠（#92）：三类场景共用 `.float-window`；`data-float-state='expanded'|'collapsed'` 控制 320px 展开态与 280px 紧凑胶囊；`is-entering` / `is-leaving` 配合 CSS 过渡完成打开 / 关闭；折叠后 `.float-window__body` 设 `inert`，折叠按钮同步 `aria-expanded` / `aria-controls` / `aria-label` 与「折叠 / 展开」文案；关闭过渡结束后用一次性 `setTimeout` 隐藏节点并重置为展开态。`?float=expanded|collapsed` 只直接设置评审 / 截图初始态（仅三类沉浸场景有效），不改变默认隐藏与点击打开流程。
+- 不做：任何网络请求、任何业务数据读写、任何步骤/计时/判定/计分逻辑、任何桥/CLI/Unity 调用、第二份数据源；不使用周期自动计时器或业务延迟回调，仅保留关闭过渡结束的一次性 `setTimeout` 收尾。
+- 轻提示 Toast 无自动消失计时，仅通过关闭按钮收起；再次触发轻提示会更新文本；浮窗折叠、浮窗开关与抽屉用 `aria-expanded` 同步状态；`localStorage` 只允许 `theme` 键。
+- 焦点与模态：浮窗打开时焦点进入浮窗（先落在折叠按钮），折叠时如焦点在正文内则回到折叠按钮，Esc/关闭后归还触发按钮，再打开回到展开态；竖屏抽屉关闭时 `visibility: hidden` 不可聚焦、打开时焦点进入、Esc 后归还；任务暂停/完成帧切入时初始焦点进入 `.state-card` 主按钮，背景 `.hud` 标记 `inert`；竖屏信息条展开/收起同步 `aria-expanded`。
 - 无障碍与降级：卡组为原生 `button`，只有当前卡 `tabIndex=0`，其他卡 `tabIndex=-1` 且 `aria-hidden=true`（指针仍可点击侧卡切换）；当前卡 Enter / Space 触发占位轻提示；`prefers-reduced-motion` 下过渡停用但 3D 位置与内容保留。
 - 动效与减少动效：`base.css` 在 `prefers-reduced-motion: reduce` 或 `[data-motion='reduced']` 下停用动画与过渡，令牌时长同步归零；内容与状态色保留。
-- 静态审计（`verify-mockups.mjs`）：内联符号引用全部可解析且 82 个 symbol 全部来自 Lucide 1.94.0 manifest；无手绘 SVG path；全部样张文本无 emoji；两张实例图 SHA-256 与许可文件存在；98 组视口组合中所有帧复核图标、装饰与实例图主题匹配。
+- 静态审计（`verify-mockups.mjs`）：内联符号引用全部可解析且 82 个 symbol 全部来自 Lucide 1.94.0 manifest；无手绘 SVG path；全部样张文本无 emoji；两张实例图 SHA-256 与许可文件存在；98 组视口组合中所有帧复核图标、装饰与实例图主题匹配。浏览器交互复核另覆盖三类 float 的展开（opacity / transform）、折叠与再展开（width / 正文 grid-template-rows / 圆角）、减少动效无过渡、折叠后 `inert`、焦点归还与 `?float=` 复现。
 
 ## 9 本地复核命令
 
@@ -228,7 +243,7 @@ docs/design/mockups/
 # 仓库静态门禁（编码 / CRLF / 相对链接 / 必需文件 / 禁止入库项等）
 node .github/scripts/check.mjs
 
-# 浏览器复核（Node.js 22+，本机 Chrome/Edge；98 项视口/DOM 检查 + 52 项静态审计 / 交互 / URL / 离线检查，共 150 项；
+# 浏览器复核（Node.js 22+，本机 Chrome/Edge；98 项视口/DOM 检查 + 85 项静态审计 / 交互 / URL / 离线 / float 过渡检查，共 183 项；
 # 截图与结果写到已忽略的 .plan/vp/；不发起外部网络请求）
 node .github/scripts/verify-mockups.mjs
 
@@ -241,6 +256,10 @@ powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-prev
 # 重跑视口抽查截图（1024×768 与 720×1280 的 7 个主帧，dark）
 powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -OutDir preview/viewports -SizeTag '-1024x768' -Width 1024 -Height 768 -Themes dark -Frames @('loading-progress','welcome','login','catalog','roam','task','display')
 powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -OutDir preview/viewports -SizeTag '-720x1280' -Width 720 -Height 1280 -Themes dark -Frames @('loading-progress','welcome','login','catalog','roam','task','display')
+
+# 重出 #92 Float 展开 / 折叠补充截图（3 场景 × 2 状态 × 2 主题 = 12 张，写到 preview/float/）
+powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -OutDir preview/float -Frames @('roam','task','display') -Themes @('dark','light') -FloatState expanded
+powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-previews.ps1 -OutDir preview/float -Frames @('roam','task','display') -Themes @('dark','light') -FloatState collapsed
 ```
 
 - `render-previews.ps1` 固定传入 `--force-prefers-reduced-motion` 与 `--virtual-time-budget=3000`，让静帧避开动画中间态、等待脚本执行完成，提高可复现性；它覆盖的是 `prefers-reduced-motion: reduce` 分支，正常动效不体现在静帧中。Chrome 写盘进度在 stderr，脚本已做兼容处理并轮询落盘；本机用 PowerShell 5.1 实际跑通。
@@ -257,11 +276,12 @@ powershell -ExecutionPolicy Bypass -File docs/design/mockups/scripts/render-prev
 - **展示模块布局（待阶段 3）**：画中画 / 全屏形态、Three.js / GLB / 贴图展示行为与面板位置属阶段 3；当前 `display` 以指定 `start-dark/light` 图作 Three.js 实例示意，只提供工具胶囊、模型信息面板与占位操作，不加载 three.js / GLB。
 - **实例图是替代示意而非运行时**：`roam` / `task` / `task-paused` / `task-done`（Unity WebGL 示意）与 `display`（Three.js 示意）都按主题静态显示 `start-dark.webp` / `start-light.webp`，不启动 Unity、Three.js 或任何运行时；图片不代表最终场景或阶段 3 行为。
 - **主菜单是静态样张原型**：`catalog` 的伪三维卡片轮转只做前端视觉与键盘 / 指针交互演示，不绑定真实模块数据、路由或权限；参考 Rehab 的无许可工程只提炼结构方法并重写。
+- **Float 折叠为静态样张原型（#92）**：`roam` / `task` / `display` 的帮助浮窗均可折叠为 280px 胶囊并带展开 / 折叠 / 开合过渡，默认仍隐藏并由帮助按钮打开；不接真实帮助、设置或助手内容，不增加拖拽、停靠或业务状态。竖屏继续按 #85 的既有规则隐藏 float。
 - **真实 3D 画面不套主题滤镜（阶段 3/4 约束）**：`data-theme` 只作用于界面层；真实 3D 画面接入后不调色、不加暗角或主题遮罩。当前 `.stage-layer` 的实例照片仅按主题切换本地资源、不套滤镜；任务暂停/完成态的 `.stage-layer` 压暗与 `.state-layer` 遮罩属于交互状态，不是主题滤镜。
 - **CLI 状态（U-06）**：协议、端口、鉴权与开关键名未定；样张不画 CLI 专属状态，不定义协议或字段。
 - **品牌与 Demo 内容（U-07）与 i18n（U-08）**：产品名、标题、品牌色终值、课程/项目/解剖/电路内容均为待定；样张只用占位文案，不做中英切换。
 - **视觉与性能**：未做性能实测；浅色主题玻璃质感弱于深色（已通过面板描边、阴影与文字对比补齐可读性）。不支持 `backdrop-filter` 时，`fallback.css` 把全部玻璃/半透明表面（`.panel`、`.tools`、`.stage-badge`、`.caption`、`.dock`、`.toast`、`.hud-mobile-bar`、`.welcome__corner`、`.welcome__brand`、`.stage-hint`、`.deco-orbit__node`、`.stage-marker`）回退为不透明 `--c-surface`，`.state-layer` 去掉模糊并改用更实的遮罩底色；评审外层 `spec.css`/`overview.css` 各自提供同名回退。
-- **截图范围与动效**：`preview/` 的 24 张主/子态截图为 1920×1080 静帧，`preview/viewports/` 的 14 张为 1024×768 / 720×1280 抽查静帧；脚本以 `--force-prefers-reduced-motion` 生成，覆盖减少动效分支，正常动效未体现在静帧中。其余视口、交互与网络/异常记录由 `verify-mockups.mjs` 实测并记录在阶段 2 PR / issue。
+- **截图范围与动效**：`preview/` 的 24 张主/子态截图为 1920×1080 静帧，`preview/viewports/` 的 14 张为 1024×768 / 720×1280 抽查静帧，`preview/float/` 的 12 张为 #92 三类 float 的展开 / 折叠静帧；脚本以 `--force-prefers-reduced-motion` 生成，覆盖减少动效分支，展开 / 折叠 / 开合过渡本身由 `verify-mockups.mjs` 实测，不体现在静帧中。其余视口、交互与网络/异常记录由 `verify-mockups.mjs` 实测并记录在阶段 2 PR / issue。
 - **不涉及**：不修改 `Assets/`、`Packages/`、`ProjectSettings/` 或任何 Unity 资产；不创建 Vite/Electron 工程或 `package.json`；样张只服务阶段 2 评审，后续移植以阶段 4 的 `web/src/styles/` 为唯一真源。
 
 ---

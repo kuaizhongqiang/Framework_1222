@@ -1,0 +1,170 @@
+/* 评审外壳样式（仅 mockups.html 使用，不进入产品层 index.css，不供后续阶段移植）
+   .spec-* 前缀只用于评审导航与帧标注；单帧截图模式（body[data-mode='shot']）下隐藏。 */
+
+.mock-body {
+  overflow: hidden;
+}
+
+.spec-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-spec-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--spec-bar-h);
+  padding: 0 var(--space-4);
+  border-bottom: var(--bw-1) solid color-mix(in srgb, var(--c-text-1) 12%, var(--c-transparent));
+  background: color-mix(in srgb, var(--c-surface) 88%, var(--c-transparent));
+  backdrop-filter: blur(var(--glass-blur-soft));
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft));
+  color: var(--c-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+}
+
+.spec-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  color: var(--c-text-1);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.spec-bar__brand .icon {
+  color: var(--c-brand);
+}
+
+.spec-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.spec-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-icon);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-2);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.spec-tab:hover {
+  background: color-mix(in srgb, var(--c-text-1) 6%, var(--c-transparent));
+  color: var(--c-text-1);
+  text-decoration: none;
+}
+
+.spec-tab.is-active {
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+  font-weight: var(--fw-semibold);
+}
+
+.spec-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.spec-bar .btn {
+  text-decoration: none;
+  font-size: var(--fs-12);
+}
+
+.spec-theme-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+}
+
+.mock-viewport {
+  position: fixed;
+  top: var(--spec-bar-h);
+  right: 0;
+  bottom: var(--spec-note-h);
+  left: 0;
+  z-index: var(--z-scene);
+  overflow: hidden;
+  background: var(--c-bg);
+}
+
+.spec-note {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-spec-bar);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: var(--space-1) var(--space-4);
+  height: var(--spec-note-h);
+  padding: var(--space-2) var(--space-4);
+  overflow: auto;
+  border-top: var(--bw-1) solid color-mix(in srgb, var(--c-text-1) 12%, var(--c-transparent));
+  background: color-mix(in srgb, var(--c-surface) 90%, var(--c-transparent));
+  color: var(--c-text-2);
+  font-size: var(--fs-11);
+  line-height: var(--spec-note-line);
+}
+
+.spec-note__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.spec-note__k {
+  flex: none;
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  letter-spacing: var(--ls-wide);
+}
+
+.spec-note__v {
+  color: var(--c-text-1);
+}
+
+/* 单帧模式：只保留产品样张本体，铺满视口，用于逐帧评审与截图 */
+body[data-mode='shot'] .spec-bar,
+body[data-mode='shot'] .spec-note {
+  display: none;
+}
+
+body[data-mode='shot'] .mock-viewport {
+  inset: 0;
+}
+
+body[data-mode='shot'] .spec-tabs,
+body[data-mode='shot'] .spec-bar__tools {
+  display: none;
+}
+
+/* 只看单个状态时隐藏其它状态页签 */
+body[data-only] .spec-tab:not(.is-active) {
+  display: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .spec-bar,
+  .spec-note {
+    background: var(--c-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

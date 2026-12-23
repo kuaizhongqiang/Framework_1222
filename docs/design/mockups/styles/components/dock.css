@@ -1,0 +1,71 @@
+/* 组件：右下操作坞（圆形图标按钮 + 主操作圆形按钮；无遮罩浮在舞台右下） */
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--dock-pad);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  box-shadow:
+    var(--shadow-1),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 45%, var(--c-transparent));
+}
+
+.dock__btn {
+  display: grid;
+  place-items: center;
+  width: var(--dock-btn);
+  height: var(--dock-btn);
+  border: var(--bw-1) solid var(--c-transparent);
+  border-radius: var(--radius-round);
+  background: var(--c-transparent);
+  color: var(--c-text-2);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.dock__btn:hover {
+  background: color-mix(in srgb, var(--c-text-1) 8%, var(--c-transparent));
+  color: var(--c-text-1);
+}
+
+.dock__btn.is-active {
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+}
+
+.dock__primary {
+  display: grid;
+  place-items: center;
+  width: var(--dock-size);
+  height: var(--dock-size);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-highlight) 35%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  background: var(--c-brand);
+  color: var(--c-brand-ink);
+  box-shadow:
+    0 var(--space-2) var(--space-4) calc(var(--space-2) * -1) color-mix(in srgb, var(--c-brand) 80%, var(--c-transparent)),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 40%, var(--c-transparent));
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
+}
+
+.dock__primary:hover {
+  background: var(--c-brand);
+  color: var(--c-brand-ink);
+  filter: brightness(var(--hover-brightness));
+}
+
+.dock__divider {
+  flex: none;
+  width: var(--bw-1);
+  height: var(--space-5);
+  margin: 0 var(--space-1);
+  background: color-mix(in srgb, var(--c-text-1) 12%, var(--c-transparent));
+}

@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI 样张 · 单帧评审（阶段 2）</title>
+  <script>
+    (function () {
+      var query = new URLSearchParams(window.location.search);
+      var theme = query.get('theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        try {
+          theme = window.localStorage.getItem('theme');
+        } catch (error) {
+          theme = null;
+        }
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/spec.css">
+</head>
+<body class="mock-body" data-mode="review">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="art-roam" viewBox="0 0 120 120"><circle cx="60" cy="60" r="38"/><path d="M60 38l10 22-10 22-10-22z"/><path d="M60 14v10M60 96v10M14 60h10M96 60h10"/></symbol>
+    <symbol id="art-task" viewBox="0 0 120 120"><rect x="30" y="24" width="60" height="76" rx="8"/><path d="M48 24v-6h24v6"/><path d="M44 52l6 6 12-14"/><path d="M68 52h10M44 76l6 6 12-14"/><path d="M68 76h10"/></symbol>
+    <symbol id="art-display" viewBox="0 0 120 120"><path d="M60 14l38 22v48L60 106 22 84V36z"/><path d="M22 36l38 22 38-22M60 58v48"/></symbol>
+    <symbol id="art-empty" viewBox="0 0 120 120"><path d="M24 42l36-18 36 18v42L60 102 24 84z"/><path d="M24 42l36 18 36-18M60 60v42M48 70h24"/></symbol>
+  </svg>
+
+  <header class="spec-bar">
+    <div class="spec-bar__brand">
+      <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+      <span>UI 样张评审</span>
+    </div>
+    <nav class="spec-tabs" aria-label="状态切换">
+      <a class="spec-tab" data-tab="loading" href="mockups.html?state=loading">载入</a>
+      <a class="spec-tab" data-tab="welcome" href="mockups.html?state=welcome">欢迎</a>
+      <a class="spec-tab" data-tab="login" href="mockups.html?state=login">登录</a>
+      <a class="spec-tab" data-tab="catalog" href="mockups.html?state=catalog">目录</a>
+      <a class="spec-tab" data-tab="roam" href="mockups.html?state=roam">漫游</a>
+      <a class="spec-tab" data-tab="task" href="mockups.html?state=task">任务</a>
+      <a class="spec-tab" data-tab="display" href="mockups.html?state=display">展示</a>
+    </nav>
+    <div class="spec-bar__tools">
+      <a class="btn btn--small btn--ghost" href="index.html">总览</a>
+      <button type="button" class="btn btn--small btn--ghost" data-action="toggle-theme">主题：<span class="spec-theme-label" data-theme-label>深色</span></button>
+    </div>
+  </header>
+
+  <div class="mock-viewport" id="mock-viewport">
+
+    <!-- 载入 · 进度（主帧） -->
+    <section class="frame mockup mockup--loading" data-frame="loading-progress" data-state="loading" data-variant="progress" data-title="载入 · 进度"
+      data-source-style="改造：v2_Js 玻璃面板 / 进度条 / 圆环令牌"
+      data-source-layout="改造：v2_Js 全屏舞台 + Rehab .boot 居中卡片与页脚"
+      data-source-new="新建：项目标题、进度读数与阶段元信息占位"
+      data-source-ref="v2_Js panel.css·screen-loading.css；Rehab boot-v3.css·screens.css §启动"
+      data-placeholder="阶段名 / 数值 / 版本均为占位；不接真实加载器">
+      <div class="screen">
+        <div class="stage-layer" aria-hidden="true"></div>
+        <div class="loading__orbit deco" aria-hidden="true"></div>
+        <div class="loading__content">
+          <div class="panel loading__card">
+            <div class="ring" style="--ring-value: 64%" aria-hidden="true">
+              <div class="ring__content">
+                <span class="ring__value">64%</span>
+                <span class="ring__label">载入进度占位</span>
+              </div>
+            </div>
+            <p class="loading__eyebrow">Stage 2 · Loading Placeholder</p>
+            <h1 class="loading__title">资源载入中（占位）</h1>
+            <p class="loading__text">说明文本占位：此处展示载入提示与等待说明，不连接真实加载器、不读取业务数据。</p>
+            <div class="loading__progress-wrap">
+              <div class="progress progress--flow" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="载入进度占位">
+                <div class="progress__fill" style="--progress-value: 64%"></div>
+              </div>
+              <div class="loading__status">
+                <span>资源校验占位</span>
+                <span class="loading__status-value">64% · 示例阶段 2/3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="loading__foot">
+          <div class="loading__foot-group"><span>版本 0.0.0 · 占位</span><span>构建信息占位</span></div>
+          <div class="loading__foot-group"><span>画质档位占位</span><span>载入状态：示例</span></div>
+        </footer>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 载入 · 失败（建议子态） -->
+    <section class="frame mockup mockup--loading" data-frame="loading-failed" data-state="loading" data-variant="failed" data-title="载入 · 失败" hidden
+      data-source-style="改造：v2_Js 令牌与舞台 + 危险色 / 圆环样式"
+      data-source-layout="改造：Rehab .boot 失败卡结构 + v2_Js 全屏舞台"
+      data-source-new="新建：重试 / 二维回退按钮与错误码占位"
+      data-source-ref="v2_Js tokens.css·panel.css；Rehab boot-v3.css·screens.css §启动失败态"
+      data-placeholder="错误码与文案均为占位；不执行重试或回退逻辑">
+      <div class="screen">
+        <div class="stage-layer" aria-hidden="true"></div>
+        <div class="loading__orbit deco" aria-hidden="true"></div>
+        <div class="loading__content">
+          <div class="panel loading__card">
+            <span class="loading__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-alert"></use></svg></span>
+            <p class="loading__eyebrow">Stage 2 · Loading Failed Placeholder</p>
+            <h1 class="loading__title">载入未完成（占位）</h1>
+            <p class="loading__text">说明文本占位：资源载入失败时的错误说明与后续提示；此处不执行真实重试、网络请求或诊断。</p>
+            <span class="loading__code">ERR-0000 · 示例错误码占位</span>
+            <div class="loading__actions">
+              <button type="button" class="btn btn--primary" data-action="toast" data-toast="重试操作（占位）">重试（占位）</button>
+              <button type="button" class="btn btn--ghost" data-action="toast" data-toast="二维回退占位操作">二维回退（占位）</button>
+            </div>
+          </div>
+        </div>
+        <footer class="loading__foot">
+          <div class="loading__foot-group"><span>版本 0.0.0 · 占位</span><span>构建信息占位</span></div>
+          <div class="loading__foot-group"><span>错误代码占位</span><span>状态：失败示例</span></div>
+        </footer>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 欢迎（主帧） -->
+    <section class="frame mockup mockup--welcome" data-frame="welcome" data-state="welcome" data-variant="default" data-title="欢迎" hidden
+      data-source-style="改造：v2_Js .screen--start 的主按钮 / 闪烁提示 / 右上角小控件"
+      data-source-layout="改造：v2_Js 全屏舞台骨架，去掉开场视频与白色收尾遮罩"
+      data-source-new="新建：项目标题占位文案与纯 CSS 装饰环"
+      data-source-ref="v2_Js screen-start.css·control.css；Rehab boot-v3.css 就绪态提示语义"
+      data-placeholder="产品名、版本与提示均为占位；无视频 / 品牌素材">
+      <div class="welcome__corner">
+        <span class="watermark">版本占位</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+      </div>
+      <div class="screen">
+        <div class="stage-layer" aria-hidden="true"></div>
+        <div class="welcome__orbit deco" aria-hidden="true"></div>
+        <div class="welcome__content">
+          <p class="welcome__eyebrow">Framework Showcase · Placeholder</p>
+          <h1 class="welcome__title">产品标题占位</h1>
+          <p class="welcome__subtitle">说明文本占位：欢迎页用于呈现产品标题、进入入口与简短说明；不包含开场视频、真实品牌名或登录业务。</p>
+          <button type="button" class="btn btn--primary btn--large welcome__enter" data-action="toast" data-toast="进入操作（占位）">进入（占位）</button>
+        </div>
+        <p class="welcome__hint">提示文本占位 · 按下主按钮进入（占位）</p>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 登录（主帧） -->
+    <section class="frame mockup mockup--login" data-frame="login" data-state="login" data-variant="default" data-title="登录" hidden
+      data-source-style="新建：复用 v2_Js .panel--dialog 与 control.css 控件皮肤"
+      data-source-layout="新建：整屏无壳居中玻璃卡 + 页脚；字段布局参考 Rehab .field"
+      data-source-new="新建：登录页骨架、字段与错误提示位"
+      data-source-ref="v2_Js panel.css·control.css；Rehab components.css .field 规则；方案 §3.5 登录行"
+      data-placeholder="中性登录表单占位；#86：不实现校验 / 认证 / 跳转">
+      <div class="screen">
+        <div class="stage-layer" aria-hidden="true"></div>
+        <div class="login__wrap">
+          <div class="panel panel--dialog login__card">
+            <div class="login__brand">
+              <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-layers"></use></svg></span>
+              <div class="brand-text">
+                <span class="brand-text__title">产品标题占位</span>
+                <span class="brand-text__sub">LOGIN PLACEHOLDER</span>
+              </div>
+            </div>
+            <div class="login__head">
+              <h1 class="login__title">登录（占位）</h1>
+              <p class="login__text">说明文本占位：此处为中性登录表单视觉占位，不实现认证、校验或真实账号体系。</p>
+            </div>
+            <div class="form" role="group" aria-label="登录表单占位">
+              <div class="field">
+                <label class="field__label" for="login-user">账号占位</label>
+                <div class="field__control">
+                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                  <input class="input input--with-icon" id="login-user" name="login-user" type="text" autocomplete="off" placeholder="请输入账号占位">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="login-pass">口令占位</label>
+                <div class="field__control">
+                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  <input class="input input--with-icon" id="login-pass" name="login-pass" type="password" autocomplete="off" placeholder="请输入口令占位">
+                </div>
+              </div>
+              <div class="login__row">
+                <label class="check"><input class="check__box" type="checkbox"> 记住选项（占位）</label>
+                <span class="field__hint">帮助链接占位</span>
+              </div>
+              <div class="login__actions">
+                <button type="button" class="btn btn--primary btn--large" data-action="toast" data-toast="登录操作（占位）">登录（占位）</button>
+                <button type="button" class="btn btn--ghost btn--large" data-action="toast" data-toast="返回操作（占位）">返回（占位）</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="login__foot">
+          <span>版本 0.0.0 · 版权信息占位</span>
+          <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+        </footer>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 登录 · 错误态（建议子态） -->
+    <section class="frame mockup mockup--login" data-frame="login-error" data-state="login" data-variant="error" data-title="登录 · 错误态" hidden
+      data-source-style="新建：同登录主帧 + 危险色错误提示（令牌）"
+      data-source-layout="新建：同登录主帧 + 顶部提示条与字段级错误位"
+      data-source-new="新建：错误提示样式（.login__alert / .field__error）"
+      data-source-ref="v2_Js tokens.css 危险色；Rehab components.css .field__error"
+      data-placeholder="错误文案为占位；不实现真实校验或认证逻辑">
+      <div class="screen">
+        <div class="stage-layer" aria-hidden="true"></div>
+        <div class="login__wrap">
+          <div class="panel panel--dialog login__card">
+            <div class="login__brand">
+              <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-layers"></use></svg></span>
+              <div class="brand-text">
+                <span class="brand-text__title">产品标题占位</span>
+                <span class="brand-text__sub">LOGIN ERROR PLACEHOLDER</span>
+              </div>
+            </div>
+            <div class="login__head">
+              <h1 class="login__title">登录（占位）</h1>
+              <p class="login__text">说明文本占位：演示错误提示位与字段错误态的中性样式。</p>
+            </div>
+            <div class="login__alert" role="alert">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span>示例错误提示：账号或口令无效（占位）。</span>
+            </div>
+            <div class="form" role="group" aria-label="登录表单占位（错误态）">
+              <div class="field">
+                <label class="field__label" for="login-error-user">账号占位</label>
+                <div class="field__control">
+                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                  <input class="input input--with-icon" id="login-error-user" name="login-error-user" type="text" autocomplete="off" placeholder="请输入账号占位" aria-invalid="true" aria-describedby="login-error-field-msg">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="login-error-pass">口令占位</label>
+                <div class="field__control">
+                  <svg class="icon field__icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  <input class="input input--with-icon" id="login-error-pass" name="login-error-pass" type="password" autocomplete="off" placeholder="请输入口令占位" aria-invalid="true" aria-describedby="login-error-field-msg">
+                </div>
+                <p class="field__error" id="login-error-field-msg"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg>字段错误提示占位</p>
+              </div>
+              <div class="login__row">
+                <label class="check"><input class="check__box" type="checkbox"> 记住选项（占位）</label>
+                <span class="field__hint">帮助链接占位</span>
+              </div>
+              <div class="login__actions">
+                <button type="button" class="btn btn--primary btn--large" data-action="toast" data-toast="重试登录（占位）">重试（占位）</button>
+                <button type="button" class="btn btn--ghost btn--large" data-action="toast" data-toast="返回操作（占位）">返回（占位）</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="login__foot">
+          <span>版本 0.0.0 · 版权信息占位</span>
+          <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+        </footer>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 目录（主帧） -->
+    <section class="frame mockup mockup--catalog" data-frame="catalog" data-state="catalog" data-variant="default" data-title="目录" hidden
+      data-source-style="原值采用令牌：v2_Js 玻璃 / 控件 / 标签 + 项目重写卡片"
+      data-source-layout="改造：Rehab 应用壳（顶栏 / 内容区 / 状态栏）+ 左索引 / 主区 / 右详情"
+      data-source-new="新建：条目卡片、选中态、紧凑主操作（窄屏）"
+      data-source-ref="v2_Js tokens.css·panel.css·control.css；Rehab shell.css·screens.css §主菜单 / 应用壳"
+      data-placeholder="分类、条目、数量与字段均为占位；无真实目录数据">
+      <div class="app">
+        <header class="panel panel--topbar app__topbar">
+          <div class="topbar__brand">
+            <button type="button" class="btn btn--icon btn--quiet btn--round topbar__drawer-btn" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-sidebar" aria-label="展开分类抽屉"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></span>
+            <div class="brand-text">
+              <span class="brand-text__title">应用标题占位 · 目录</span>
+              <span class="brand-text__sub">CATALOG PLACEHOLDER</span>
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <label class="topbar__search" aria-label="搜索占位">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input class="input" type="search" id="catalog-search" placeholder="搜索占位">
+            </label>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+            <span class="avatar" aria-hidden="true">占</span>
+          </div>
+        </header>
+        <div class="app__body">
+          <aside class="panel panel--rail app__sidebar" id="catalog-sidebar" aria-label="目录分类占位">
+            <div class="panel__head">
+              <span class="panel__title">目录分类占位</span>
+              <div class="hud-bar__actions">
+                <span class="panel__hint">[ 00 ]</span>
+                <button type="button" class="btn btn--icon btn--quiet btn--round sidebar__close" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-sidebar" aria-label="收起分类抽屉"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+              </div>
+            </div>
+            <div class="tree">
+              <div class="tree__group">
+                <span class="tree__group-title">分组一 · 占位</span>
+                <button type="button" class="tree__item tree__item--active" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">01</span><span class="tree__label">分类名称占位 01</span><span class="tree__meta">06</span></button>
+                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">02</span><span class="tree__label">分类名称占位 02</span><span class="tree__meta">04</span></button>
+                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">03</span><span class="tree__label">分类名称占位 03</span><span class="tree__meta">03</span></button>
+              </div>
+              <div class="tree__group">
+                <span class="tree__group-title">分组二 · 占位</span>
+                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">04</span><span class="tree__label">分类名称占位 04</span><span class="tree__meta">02</span></button>
+                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">05</span><span class="tree__label">分类名称占位 05</span><span class="tree__meta">01</span></button>
+              </div>
+            </div>
+            <div class="panel__foot">
+              <div class="rail__progress">
+                <div class="rail__progress-meta"><span>进度占位</span><span>40%</span></div>
+                <div class="progress progress--thin"><div class="progress__fill" style="--progress-value: 40%"></div></div>
+              </div>
+            </div>
+          </aside>
+          <main class="panel app__main catalog__main">
+            <div class="catalog__head">
+              <div class="catalog__heading">
+                <h1 class="catalog__title">条目列表占位</h1>
+                <span class="catalog__sub">共 6 项 · 示例数据占位</span>
+              </div>
+              <div class="catalog__toolbar">
+                <div class="seg" role="group" aria-label="列表筛选占位">
+                  <button type="button" class="seg__item seg__item--active" aria-pressed="true">全部占位</button>
+                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">分类占位</button>
+                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">状态占位</button>
+                </div>
+                <button type="button" class="btn btn--primary btn--small catalog__compact-action" data-action="toast" data-toast="打开条目（占位）">打开条目（占位）</button>
+              </div>
+            </div>
+            <div class="catalog__grid">
+              <button type="button" class="catalog-card catalog-card--selected" data-action="toast" data-toast="条目卡片占位 01">
+                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
+                <span class="catalog-card__name">条目名称占位 01</span>
+                <span class="catalog-card__meta">编号 00-01 · 占位</span>
+                <span class="catalog-card__tags"><span class="tag">标签占位</span><span class="tag tag--muted">分类占位</span></span>
+                <span class="catalog-card__check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
+              </button>
+              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 02">
+                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
+                <span class="catalog-card__name">条目名称占位 02</span>
+                <span class="catalog-card__meta">编号 00-02 · 占位</span>
+                <span class="catalog-card__tags"><span class="tag tag--muted">分类占位</span></span>
+              </button>
+              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 03">
+                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
+                <span class="catalog-card__name">条目名称占位 03</span>
+                <span class="catalog-card__meta">编号 00-03 · 占位</span>
+                <span class="catalog-card__tags"><span class="tag">标签占位</span></span>
+              </button>
+              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 04">
+                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
+                <span class="catalog-card__name">条目名称占位 04</span>
+                <span class="catalog-card__meta">编号 00-04 · 占位</span>
+                <span class="catalog-card__tags"><span class="tag tag--muted">分类占位</span><span class="tag tag--muted">标签占位</span></span>
+              </button>
+              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 05">
+                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
+                <span class="catalog-card__name">条目名称占位 05</span>
+                <span class="catalog-card__meta">编号 00-05 · 占位</span>
+                <span class="catalog-card__tags"><span class="tag">标签占位</span></span>
+              </button>
+              <button type="button" class="catalog-card" data-action="toast" data-toast="条目卡片占位 06">
+                <span class="catalog-card__thumb" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-image"></use></svg></span>
+                <span class="catalog-card__name">条目名称占位 06</span>
+                <span class="catalog-card__meta">编号 00-06 · 占位</span>
+                <span class="catalog-card__tags"><span class="tag tag--muted">分类占位</span></span>
+              </button>
+            </div>
+          </main>
+          <aside class="panel panel--detail app__detail" aria-label="条目详情占位">
+            <div class="detail__head">
+              <div class="detail__section">
+                <h2 class="detail__title">条目详情占位 01</h2>
+                <span class="detail__sub">编号 00-01 · 详情占位</span>
+              </div>
+              <span class="tag">选中占位</span>
+            </div>
+            <p class="detail__text">详情说明文本占位：此处展示选中条目的说明、标签与字段，不读取真实数据。</p>
+            <div class="detail__tags"><span class="tag">标签占位</span><span class="tag tag--muted">分类占位</span><span class="tag tag--muted">状态占位</span></div>
+            <div class="detail__section">
+              <span class="detail__section-title">字段占位</span>
+              <div class="detail__list">
+                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
+                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
+                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
+              </div>
+            </div>
+            <div class="detail__note">占位说明：详情字段为视觉占位，不读取真实数据，也不代表真实目录结构。</div>
+            <div class="detail__actions">
+              <button type="button" class="btn btn--primary" data-action="toast" data-toast="打开条目（占位）">打开条目（占位）</button>
+              <button type="button" class="btn btn--ghost" data-action="toast" data-toast="次要操作（占位）">次要操作（占位）</button>
+            </div>
+          </aside>
+        </div>
+        <footer class="statusbar app__statusbar">
+          <div class="statusbar__group"><span class="statusbar__dot" aria-hidden="true"></span><span class="statusbar__item">版本 0.0.0 占位</span></div>
+          <div class="statusbar__group"><span class="statusbar__item statusbar__item--optional">数据源：静态占位</span><span class="statusbar__item">状态：示例占位</span></div>
+        </footer>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 目录 · 空态（建议子态） -->
+    <section class="frame mockup mockup--catalog" data-frame="catalog-empty" data-state="catalog" data-variant="empty" data-title="目录 · 空态" hidden
+      data-source-style="原值采用令牌：同目录主帧（玻璃 / 控件 / 标签）"
+      data-source-layout="改造：同目录应用壳；主区为空态占位块"
+      data-source-new="新建：空态图形占位与刷新按钮样式"
+      data-source-ref="v2_Js tokens.css·control.css；Rehab shell.css；方案 §3.5 目录空态"
+      data-placeholder="空态文案与按钮均为占位；不读取真实空列表">
+      <div class="app">
+        <header class="panel panel--topbar app__topbar">
+          <div class="topbar__brand">
+            <button type="button" class="btn btn--icon btn--quiet btn--round topbar__drawer-btn" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-empty-sidebar" aria-label="展开分类抽屉"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></span>
+            <div class="brand-text">
+              <span class="brand-text__title">应用标题占位 · 目录</span>
+              <span class="brand-text__sub">CATALOG EMPTY PLACEHOLDER</span>
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <label class="topbar__search" aria-label="搜索占位">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input class="input" type="search" id="catalog-empty-search" placeholder="搜索占位">
+            </label>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+            <span class="avatar" aria-hidden="true">占</span>
+          </div>
+        </header>
+        <div class="app__body">
+          <aside class="panel panel--rail app__sidebar" id="catalog-empty-sidebar" aria-label="目录分类占位">
+            <div class="panel__head">
+              <span class="panel__title">目录分类占位</span>
+              <div class="hud-bar__actions">
+                <span class="panel__hint">[ 00 ]</span>
+                <button type="button" class="btn btn--icon btn--quiet btn--round sidebar__close" data-action="toggle-drawer" aria-expanded="false" aria-controls="catalog-empty-sidebar" aria-label="收起分类抽屉"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+              </div>
+            </div>
+            <div class="tree">
+              <div class="tree__group">
+                <span class="tree__group-title">分组一 · 占位</span>
+                <button type="button" class="tree__item tree__item--active" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">01</span><span class="tree__label">分类名称占位 01</span><span class="tree__meta">00</span></button>
+                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">02</span><span class="tree__label">分类名称占位 02</span><span class="tree__meta">00</span></button>
+                <button type="button" class="tree__item" data-action="toast" data-toast="分类选中（占位）"><span class="tree__index">03</span><span class="tree__label">分类名称占位 03</span><span class="tree__meta">00</span></button>
+              </div>
+            </div>
+            <div class="panel__foot">
+              <div class="rail__progress">
+                <div class="rail__progress-meta"><span>进度占位</span><span>0%</span></div>
+                <div class="progress progress--thin"><div class="progress__fill" style="--progress-value: 0%"></div></div>
+              </div>
+            </div>
+          </aside>
+          <main class="panel app__main catalog__main">
+            <div class="catalog__head">
+              <div class="catalog__heading">
+                <h1 class="catalog__title">条目列表占位</h1>
+                <span class="catalog__sub">共 0 项 · 空态示例占位</span>
+              </div>
+              <div class="catalog__toolbar">
+                <div class="seg" role="group" aria-label="列表筛选占位">
+                  <button type="button" class="seg__item seg__item--active" aria-pressed="true">全部占位</button>
+                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">分类占位</button>
+                  <button type="button" class="seg__item" aria-pressed="false" data-action="toast" data-toast="筛选切换（占位）">状态占位</button>
+                </div>
+                <button type="button" class="btn btn--primary btn--small catalog__compact-action" data-action="toast" data-toast="刷新列表（占位）">刷新列表（占位）</button>
+              </div>
+            </div>
+            <div class="catalog-empty">
+              <svg class="catalog-empty__art" aria-hidden="true"><use href="#art-empty"></use></svg>
+              <h2 class="catalog-empty__title">暂无条目（占位）</h2>
+              <p class="catalog-empty__text">空态说明文本占位：此处展示空列表时的说明与主操作入口，不读取真实数据。</p>
+              <button type="button" class="btn btn--primary" data-action="toast" data-toast="刷新列表（占位）">刷新列表（占位）</button>
+            </div>
+          </main>
+          <aside class="panel panel--detail app__detail" aria-label="条目详情占位">
+            <div class="detail__head">
+              <div class="detail__section">
+                <h2 class="detail__title">未选择条目（占位）</h2>
+                <span class="detail__sub">详情占位 · 空态</span>
+              </div>
+              <span class="tag tag--muted">空态</span>
+            </div>
+            <p class="detail__text">详情说明文本占位：当前没有选中条目时的详情占位。</p>
+            <div class="detail__section">
+              <span class="detail__section-title">字段占位</span>
+              <div class="detail__list">
+                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">—</span></div>
+                <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">—</span></div>
+              </div>
+            </div>
+            <div class="detail__actions">
+              <button type="button" class="btn btn--primary" disabled>打开条目（占位）</button>
+              <button type="button" class="btn btn--ghost" disabled>次要操作（占位）</button>
+            </div>
+          </aside>
+        </div>
+        <footer class="statusbar app__statusbar">
+          <div class="statusbar__group"><span class="statusbar__dot" aria-hidden="true"></span><span class="statusbar__item">版本 0.0.0 占位</span></div>
+          <div class="statusbar__group"><span class="statusbar__item statusbar__item--optional">数据源：静态占位</span><span class="statusbar__item">状态：空态示例</span></div>
+        </footer>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 漫游（主帧） -->
+    <section class="frame mockup mockup--roam" data-frame="roam" data-state="roam" data-variant="default" data-title="漫游" hidden
+      data-source-style="原值采用令牌：v2_Js 玻璃 / 工具胶囊 / 徽标 / 提示样式"
+      data-source-layout="改造：Rehab .session HUD 锚点（顶栏 / 左列表 / 右信息 / 左下提示 / 底部提示 / 右下操作坞）"
+      data-source-new="新建：纯 CSS 视口占位、枚举占位与浮窗演示"
+      data-source-ref="v2_Js stage.css·panel.css·control.css；Rehab screens.css §实训会话 HUD"
+      data-placeholder="地点、说明、工具按钮均为占位；不实现相机 / 碰撞 / 场景加载">
+      <div class="stage-layer" aria-hidden="true">
+        <div class="stage-viewport">
+          <svg class="stage-art" aria-hidden="true"><use href="#art-roam"></use></svg>
+          <span class="stage-viewport__label">3D 视口占位 · 漫游场景待阶段 3 接入</span>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud__bars">
+          <div class="panel panel--hud-bar hud__bar--left">
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="返回操作（占位）" aria-label="返回占位"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+            <span class="divider" aria-hidden="true"></span>
+            <div class="hud-bar__titles">
+              <span class="hud-bar__title">场景标题占位</span>
+              <span class="hud-bar__sub">漫游 · 位置标题占位</span>
+            </div>
+          </div>
+          <div class="panel panel--hud-bar hud__bar--right">
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="标注操作（占位）" aria-label="标注占位"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="全屏操作（占位）" aria-label="全屏占位"><svg class="icon" aria-hidden="true"><use href="#i-fullscreen"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-float" aria-expanded="false" aria-controls="roam-float" aria-label="打开帮助浮窗占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+        <div class="tools" role="group" aria-label="视口工具占位">
+          <button type="button" class="tools__btn" data-action="toast" data-toast="旋转视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rotate"></use></svg>旋转占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="复位视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-reset"></use></svg>复位占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="聚焦视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-focus"></use></svg>聚焦占位</button>
+          <button type="button" class="tools__btn is-active" data-action="toast" data-toast="全屏切换（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-fullscreen"></use></svg>全屏占位</button>
+        </div>
+        <span class="stage-badge">漫游 · 占位徽标</span>
+        <aside class="panel panel--rail hud__rail" aria-label="位置列表占位">
+          <div class="panel__head">
+            <span class="panel__title">位置列表占位</span>
+            <span class="panel__hint">[ 04 ]</span>
+          </div>
+          <div class="tree">
+            <div class="tree__group">
+              <span class="tree__group-title">点位分组占位</span>
+              <button type="button" class="tree__item tree__item--active" data-action="toast" data-toast="位置选中（占位）"><span class="tree__index">01</span><span class="tree__label">位置名称占位 01</span></button>
+              <button type="button" class="tree__item" data-action="toast" data-toast="位置选中（占位）"><span class="tree__index">02</span><span class="tree__label">位置名称占位 02</span></button>
+              <button type="button" class="tree__item" data-action="toast" data-toast="位置选中（占位）"><span class="tree__index">03</span><span class="tree__label">位置名称占位 03</span></button>
+              <button type="button" class="tree__item" data-action="toast" data-toast="位置选中（占位）"><span class="tree__index">04</span><span class="tree__label">位置名称占位 04</span></button>
+            </div>
+          </div>
+          <div class="panel__foot">
+            <div class="rail__progress">
+              <div class="rail__progress-meta"><span>已浏览占位</span><span>1 / 4</span></div>
+              <div class="progress progress--thin"><div class="progress__fill" style="--progress-value: 25%"></div></div>
+            </div>
+          </div>
+        </aside>
+        <aside class="panel panel--readout hud__readout" aria-label="信息面板占位">
+          <div class="panel__head">
+            <span class="panel__title">信息面板占位</span>
+            <span class="panel__hint">INFO</span>
+          </div>
+          <div class="detail__list">
+            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
+            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
+            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
+          </div>
+          <p class="detail__text">说明文本占位：右侧展示当前点位或展品的占位信息，不绑定真实内容。</p>
+        </aside>
+        <aside class="panel panel--tips hud__tips" id="roam-info-panel" aria-label="提示面板占位">
+          <div class="tips__head">
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tag tag--muted">01 / 04</span>
+          </div>
+          <h2 class="tips__title">提示标题占位</h2>
+          <p class="tips__text">提示说明文本占位：此处展示漫游界面的操作提示或说明，不绑定业务内容。</p>
+          <div class="tips__actions"><button type="button" class="btn btn--ghost btn--small" data-action="toast" data-toast="提示操作（占位）">操作占位</button></div>
+        </aside>
+        <p class="stage-hint">操作提示占位：拖拽旋转视角 · 点击点位查看信息（占位）</p>
+        <div class="dock" role="group" aria-label="操作坞占位">
+          <button type="button" class="dock__btn" data-action="toast" data-toast="概览操作（占位）" aria-label="概览占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="设置操作（占位）" aria-label="设置占位"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+          <span class="dock__divider" aria-hidden="true"></span>
+          <button type="button" class="dock__primary" data-action="toast" data-toast="主操作（占位）" aria-label="主操作占位"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        </div>
+        <div class="hud-mobile-bar">
+          <span class="hud-mobile-bar__text">信息条占位 · 漫游</span>
+          <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="roam-info-panel">展开信息条</button>
+        </div>
+        <div class="panel panel--float float-window" id="roam-float" role="dialog" aria-label="帮助浮窗占位" hidden>
+          <div class="float-window__head">
+            <span class="float-window__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-help"></use></svg>帮助浮窗（占位）</span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="float-window__body">
+            <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作，可按 Esc 或关闭按钮关闭；内容为占位文本。</p>
+            <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 任务（主帧） -->
+    <section class="frame mockup mockup--task" data-frame="task" data-state="task" data-variant="running" data-task-state="running" data-title="任务" hidden
+      data-source-style="原值采用令牌：v2_Js 玻璃 / 控件 / 标签 / 进度条"
+      data-source-layout="改造：Rehab 实训会话 HUD（步骤轨 / 提示 / 读数 / 字幕条 / 操作坞）"
+      data-source-new="新建：步骤与读数占位文案（不绑定判定 / 条件 / 跳转）"
+      data-source-ref="v2_Js tokens.css·panel.css·control.css；Rehab screens.css §实训会话"
+      data-placeholder="步骤名、计时、读数与字幕均为占位；不实现步骤逻辑或计分">
+      <div class="stage-layer" aria-hidden="true">
+        <div class="stage-viewport">
+          <svg class="stage-art" aria-hidden="true"><use href="#art-task"></use></svg>
+          <span class="stage-viewport__label">3D 视口占位 · 任务步骤待阶段 5 接入</span>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud__bars">
+          <div class="panel panel--hud-bar hud__bar--left">
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="返回操作（占位）" aria-label="返回占位"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+            <span class="divider" aria-hidden="true"></span>
+            <div class="hud-bar__titles">
+              <span class="hud-bar__title">任务标题占位</span>
+              <span class="hud-bar__sub">步骤 1 / 3 占位 · 示例步骤</span>
+            </div>
+          </div>
+          <div class="panel panel--hud-bar hud__bar--right">
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="暂停操作（占位）" aria-label="暂停占位"><svg class="icon icon--thick" aria-hidden="true"><use href="#i-pause"></use></svg></button>
+            <span class="hud-bar__timer hud-action--secondary">00:00 占位</span>
+            <span class="divider hud-action--secondary" aria-hidden="true"></span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="内容列表（占位）" aria-label="内容列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="知识提示（占位）" aria-label="知识提示占位"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-float" aria-expanded="false" aria-controls="task-float" aria-label="打开帮助浮窗占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+        <div class="tools" role="group" aria-label="视口工具占位">
+          <button type="button" class="tools__btn" data-action="toast" data-toast="旋转视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rotate"></use></svg>旋转占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="复位视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-reset"></use></svg>复位占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="聚焦视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-focus"></use></svg>聚焦占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="全屏切换（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-fullscreen"></use></svg>全屏占位</button>
+        </div>
+        <span class="stage-badge">任务 · 占位徽标</span>
+        <aside class="panel panel--rail hud__rail" aria-label="步骤轨占位">
+          <div class="panel__head">
+            <span class="panel__title">步骤轨占位</span>
+            <div class="hud-bar__actions">
+              <span class="panel__hint">1 / 3</span>
+              <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="收起步骤轨（占位）" aria-label="收起步骤轨占位"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            </div>
+          </div>
+          <div class="rail__progress">
+            <div class="rail__progress-meta"><span>任务进度占位</span><span>33%</span></div>
+            <div class="progress progress--thin"><div class="progress__fill" style="--progress-value: 33%"></div></div>
+          </div>
+          <div class="steps">
+            <div class="step step--done">
+              <span class="step__dot"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div class="step__body"><span class="step__title">步骤名称占位 01</span><span class="step__meta">已完成 · 占位</span></div>
+            </div>
+            <div class="step step--current" aria-current="step">
+              <span class="step__dot">2</span>
+              <div class="step__body"><span class="step__title">步骤名称占位 02</span><span class="step__meta">进行中 · 占位</span></div>
+            </div>
+            <div class="step step--todo">
+              <span class="step__dot">3</span>
+              <div class="step__body"><span class="step__title">步骤名称占位 03</span><span class="step__meta">待办 · 占位</span></div>
+            </div>
+          </div>
+        </aside>
+        <aside class="panel panel--readout hud__readout" aria-label="读数面板占位">
+          <div class="panel__head">
+            <span class="panel__title">读数面板占位</span>
+            <span class="panel__hint">READOUT</span>
+          </div>
+          <svg class="readout__arc" viewBox="0 0 200 86" aria-hidden="true"><path d="M14 78a86 86 0 0 1 172 0"/></svg>
+          <div class="task__readout">
+            <div class="readout__value-row"><span class="readout__number">00.0</span><span class="readout__unit">单位占位</span></div>
+            <div class="readout__range">量程 0 – 100 · 示例占位</div>
+          </div>
+          <div class="readout__legend"><span class="readout__swatch" aria-hidden="true"></span><span>图例占位</span><span class="readout__swatch readout__swatch--muted" aria-hidden="true"></span><span>参考占位</span></div>
+          <div class="detail__list">
+            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
+            <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
+          </div>
+        </aside>
+        <aside class="panel panel--tips hud__tips" id="task-info-panel" aria-label="提示面板占位">
+          <div class="tips__head">
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tag tag--muted">步骤 2 / 3</span>
+          </div>
+          <h2 class="tips__title">提示标题占位</h2>
+          <p class="tips__text">提示正文占位文本：此处展示当前步骤的说明或提示，不绑定步骤判定与跳转语义。</p>
+          <div class="tips__answer"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg><span>示例答案占位：说明文本占位（不构成真实答案）。</span></div>
+          <div class="tips__actions"><button type="button" class="btn btn--ghost btn--small" data-action="toast" data-toast="查看提示（占位）">查看提示（占位）</button></div>
+        </aside>
+        <p class="caption"><span class="caption__text">字幕 / 旁白占位文本：此处显示当前步骤的旁白或说明（占位）。</span></p>
+        <div class="dock" role="group" aria-label="操作坞占位">
+          <button type="button" class="dock__btn" data-action="toast" data-toast="步骤列表（占位）" aria-label="步骤列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="提示操作（占位）" aria-label="提示占位"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="设置操作（占位）" aria-label="设置占位"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+          <span class="dock__divider" aria-hidden="true"></span>
+          <button type="button" class="dock__primary" data-action="toast" data-toast="开始步骤（占位）" aria-label="开始步骤占位"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        </div>
+        <div class="hud-mobile-bar">
+          <span class="hud-mobile-bar__text">步骤信息占位 · 任务</span>
+          <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="task-info-panel">展开信息条</button>
+        </div>
+        <div class="panel panel--float float-window" id="task-float" role="dialog" aria-label="帮助浮窗占位" hidden>
+          <div class="float-window__head">
+            <span class="float-window__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-help"></use></svg>帮助浮窗（占位）</span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="float-window__body">
+            <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作，可按 Esc 或关闭按钮关闭；内容为占位文本。</p>
+            <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 任务 · 暂停（建议子态） -->
+    <section class="frame mockup mockup--task" data-frame="task-paused" data-state="task" data-variant="paused" data-task-state="paused" data-title="任务 · 暂停" hidden
+      data-source-style="改造：同任务主帧 + 危险 / 品牌色状态图标"
+      data-source-layout="改造：Rehab data-state 遮罩与居中状态卡结构"
+      data-source-new="新建：占位状态文案与继续 / 退出按钮"
+      data-source-ref="Rehab screens.css §会话状态；v2_Js panel.css·control.css"
+      data-placeholder="暂停文案与计时均为占位；不绑定暂停逻辑或数据">
+      <div class="stage-layer" aria-hidden="true">
+        <div class="stage-viewport">
+          <svg class="stage-art" aria-hidden="true"><use href="#art-task"></use></svg>
+          <span class="stage-viewport__label">3D 视口占位 · 任务步骤待阶段 5 接入</span>
+        </div>
+      </div>
+      <div class="hud" inert>
+        <div class="hud__bars">
+          <div class="panel panel--hud-bar hud__bar--left">
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="返回操作（占位）" aria-label="返回占位"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+            <span class="divider" aria-hidden="true"></span>
+            <div class="hud-bar__titles">
+              <span class="hud-bar__title">任务标题占位</span>
+              <span class="hud-bar__sub">步骤 1 / 3 占位 · 已暂停示例</span>
+            </div>
+          </div>
+          <div class="panel panel--hud-bar hud__bar--right">
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="恢复操作（占位）" aria-label="恢复占位"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+            <span class="hud-bar__timer hud-action--secondary">00:00 占位</span>
+            <span class="divider hud-action--secondary" aria-hidden="true"></span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+        <aside class="panel panel--rail hud__rail" aria-label="步骤轨占位">
+          <div class="panel__head">
+            <span class="panel__title">步骤轨占位</span>
+            <span class="panel__hint">1 / 3</span>
+          </div>
+          <div class="steps">
+            <div class="step step--done">
+              <span class="step__dot"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div class="step__body"><span class="step__title">步骤名称占位 01</span><span class="step__meta">已完成 · 占位</span></div>
+            </div>
+            <div class="step step--current" aria-current="step">
+              <span class="step__dot">2</span>
+              <div class="step__body"><span class="step__title">步骤名称占位 02</span><span class="step__meta">已暂停 · 占位</span></div>
+            </div>
+            <div class="step step--todo">
+              <span class="step__dot">3</span>
+              <div class="step__body"><span class="step__title">步骤名称占位 03</span><span class="step__meta">待办 · 占位</span></div>
+            </div>
+          </div>
+        </aside>
+        <aside class="panel panel--readout hud__readout" aria-label="读数面板占位">
+          <div class="panel__head">
+            <span class="panel__title">读数面板占位</span>
+            <span class="panel__hint">PAUSED</span>
+          </div>
+          <div class="task__readout">
+            <div class="readout__value-row"><span class="readout__number">00.0</span><span class="readout__unit">单位占位</span></div>
+            <div class="readout__range">量程 0 – 100 · 示例占位</div>
+          </div>
+          <div class="readout__legend"><span class="readout__swatch" aria-hidden="true"></span><span>图例占位</span></div>
+        </aside>
+        <aside class="panel panel--tips hud__tips" id="task-paused-info-panel" aria-label="提示面板占位">
+          <div class="tips__head">
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tag tag--muted">步骤 2 / 3</span>
+          </div>
+          <h2 class="tips__title">提示标题占位</h2>
+          <p class="tips__text">提示正文占位文本：暂停状态下仍保留的提示面板占位。</p>
+        </aside>
+        <p class="caption"><span class="caption__text">字幕 / 旁白占位文本：暂停状态下保留的底部字幕占位。</span></p>
+        <div class="dock" role="group" aria-label="操作坞占位">
+          <button type="button" class="dock__btn" data-action="toast" data-toast="步骤列表（占位）" aria-label="步骤列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="设置操作（占位）" aria-label="设置占位"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+          <span class="dock__divider" aria-hidden="true"></span>
+          <button type="button" class="dock__primary" data-action="toast" data-toast="继续任务（占位）" aria-label="继续任务占位"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        </div>
+        <div class="hud-mobile-bar">
+          <span class="hud-mobile-bar__text">步骤信息占位 · 任务暂停</span>
+          <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="task-paused-info-panel">展开信息条</button>
+        </div>
+      </div>
+      <div class="state-layer">
+        <div class="panel state-card" role="dialog" aria-modal="true" aria-labelledby="task-paused-title">
+          <span class="state-card__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-pause"></use></svg></span>
+          <h2 class="state-card__title" id="task-paused-title">任务已暂停（占位）</h2>
+          <p class="state-card__text">说明文本占位：恢复后将继续当前步骤；此处只演示暂停状态的遮罩、状态卡与按钮布局。</p>
+          <span class="state-card__meta">PAUSED · PLACEHOLDER</span>
+          <div class="state-card__actions">
+            <button type="button" class="btn btn--primary" data-action="toast" data-toast="继续任务（占位）">继续（占位）</button>
+            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="退出任务（占位）">退出（占位）</button>
+          </div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 任务 · 完成（建议子态） -->
+    <section class="frame mockup mockup--task" data-frame="task-done" data-state="task" data-variant="done" data-task-state="done" data-title="任务 · 完成" hidden
+      data-source-style="改造：同任务主帧 + 品牌色完成图标"
+      data-source-layout="改造：Rehab data-state=done 遮罩与状态卡结构"
+      data-source-new="新建：占位完成文案与查看结果 / 返回按钮"
+      data-source-ref="Rehab screens.css §会话状态；v2_Js panel.css·control.css"
+      data-placeholder="完成文案与结果为占位；不绑定计分或判定逻辑">
+      <div class="stage-layer" aria-hidden="true">
+        <div class="stage-viewport">
+          <svg class="stage-art" aria-hidden="true"><use href="#art-task"></use></svg>
+          <span class="stage-viewport__label">3D 视口占位 · 任务步骤待阶段 5 接入</span>
+        </div>
+      </div>
+      <div class="hud" inert>
+        <div class="hud__bars">
+          <div class="panel panel--hud-bar hud__bar--left">
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="返回操作（占位）" aria-label="返回占位"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+            <span class="divider" aria-hidden="true"></span>
+            <div class="hud-bar__titles">
+              <span class="hud-bar__title">任务标题占位</span>
+              <span class="hud-bar__sub">步骤 3 / 3 占位 · 已完成示例</span>
+            </div>
+          </div>
+          <div class="panel panel--hud-bar hud__bar--right">
+            <span class="hud-bar__timer hud-action--secondary">00:00 占位</span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+        <aside class="panel panel--rail hud__rail" aria-label="步骤轨占位">
+          <div class="panel__head">
+            <span class="panel__title">步骤轨占位</span>
+            <span class="panel__hint">3 / 3</span>
+          </div>
+          <div class="steps">
+            <div class="step step--done">
+              <span class="step__dot"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div class="step__body"><span class="step__title">步骤名称占位 01</span><span class="step__meta">已完成 · 占位</span></div>
+            </div>
+            <div class="step step--done">
+              <span class="step__dot"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div class="step__body"><span class="step__title">步骤名称占位 02</span><span class="step__meta">已完成 · 占位</span></div>
+            </div>
+            <div class="step step--done">
+              <span class="step__dot"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div class="step__body"><span class="step__title">步骤名称占位 03</span><span class="step__meta">已完成 · 占位</span></div>
+            </div>
+          </div>
+        </aside>
+        <aside class="panel panel--readout hud__readout" aria-label="读数面板占位">
+          <div class="panel__head">
+            <span class="panel__title">读数面板占位</span>
+            <span class="panel__hint">DONE</span>
+          </div>
+          <div class="task__readout">
+            <div class="readout__value-row"><span class="readout__number">00.0</span><span class="readout__unit">单位占位</span></div>
+            <div class="readout__range">量程 0 – 100 · 示例占位</div>
+          </div>
+          <div class="readout__legend"><span class="readout__swatch" aria-hidden="true"></span><span>图例占位</span></div>
+        </aside>
+        <aside class="panel panel--tips hud__tips" id="task-done-info-panel" aria-label="提示面板占位">
+          <div class="tips__head">
+            <span class="tips__kind"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>提示类型占位</span>
+            <span class="tag tag--muted">步骤 3 / 3</span>
+          </div>
+          <h2 class="tips__title">提示标题占位</h2>
+          <p class="tips__text">提示正文占位文本：完成状态下保留的提示面板占位。</p>
+        </aside>
+        <p class="caption"><span class="caption__text">字幕 / 旁白占位文本：完成状态下保留的底部字幕占位。</span></p>
+        <div class="dock" role="group" aria-label="操作坞占位">
+          <button type="button" class="dock__btn" data-action="toast" data-toast="步骤列表（占位）" aria-label="步骤列表占位"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></button>
+          <span class="dock__divider" aria-hidden="true"></span>
+          <button type="button" class="dock__primary" data-action="toast" data-toast="查看结果（占位）" aria-label="查看结果占位"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></button>
+        </div>
+        <div class="hud-mobile-bar">
+          <span class="hud-mobile-bar__text">步骤信息占位 · 任务完成</span>
+          <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="task-done-info-panel">展开信息条</button>
+        </div>
+      </div>
+      <div class="state-layer">
+        <div class="panel state-card" role="dialog" aria-modal="true" aria-labelledby="task-done-title">
+          <span class="state-card__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-check"></use></svg></span>
+          <h2 class="state-card__title" id="task-done-title">任务完成（占位）</h2>
+          <p class="state-card__text">说明文本占位：当前任务流程已结束，可查看结果或返回目录；此处只演示完成状态的遮罩、状态卡与按钮布局。</p>
+          <span class="state-card__meta">COMPLETED · PLACEHOLDER</span>
+          <div class="state-card__actions">
+            <button type="button" class="btn btn--primary" data-action="toast" data-toast="查看结果（占位）">查看结果（占位）</button>
+            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="返回目录（占位）">返回目录（占位）</button>
+          </div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 展示（主帧） -->
+    <section class="frame mockup mockup--display" data-frame="display" data-state="display" data-variant="default" data-title="展示" hidden
+      data-source-style="原值采用令牌：v2_Js 工具胶囊 / 徽标 / 详情字段 / 玻璃面板"
+      data-source-layout="改造：Rehab 舞台 + 单侧详情面板；工具胶囊 / 底部提示位置沿用本方案 HUD 锚点"
+      data-source-new="新建：纯 CSS 视口占位与模型信息面板占位（画中画 / 全屏形态待阶段 3）"
+      data-source-ref="v2_Js stage.css·panel.css·detail.css；Rehab screens.css §实训会话 HUD；方案 §3.5 展示行"
+      data-placeholder="模型、字段、按钮均为占位；不引入 three.js / GLB / 贴图">
+      <div class="stage-layer" aria-hidden="true">
+        <div class="stage-viewport">
+          <svg class="stage-art" aria-hidden="true"><use href="#art-display"></use></svg>
+          <span class="stage-viewport__label">展示视口占位 · 画中画 / 全屏形态待阶段 3 定</span>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud__bars">
+          <div class="panel panel--hud-bar hud__bar--left">
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="toast" data-toast="关闭展示（占位）" aria-label="关闭展示占位"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+            <span class="divider" aria-hidden="true"></span>
+            <div class="hud-bar__titles">
+              <span class="hud-bar__title">展示标题占位</span>
+              <span class="hud-bar__sub">展示 · 模型视口占位</span>
+            </div>
+          </div>
+          <div class="panel panel--hud-bar hud__bar--right">
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toast" data-toast="画中画切换（占位）" aria-label="画中画切换占位"><svg class="icon" aria-hidden="true"><use href="#i-fullscreen"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--secondary" data-action="toggle-float" aria-expanded="false" aria-controls="display-float" aria-label="打开帮助浮窗占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+            <button type="button" class="btn btn--icon btn--quiet btn--round hud-action--more" data-action="toast" data-toast="更多操作（占位）" aria-label="更多占位"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+        <div class="tools" role="group" aria-label="视口工具占位">
+          <button type="button" class="tools__btn" data-action="toast" data-toast="旋转视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-rotate"></use></svg>旋转占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="复位视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-reset"></use></svg>复位占位</button>
+          <button type="button" class="tools__btn is-active" data-action="toast" data-toast="聚焦视图（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-focus"></use></svg>聚焦占位</button>
+          <button type="button" class="tools__btn" data-action="toast" data-toast="全屏切换（占位）"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-fullscreen"></use></svg>全屏占位</button>
+        </div>
+        <span class="stage-badge">展示 · 占位徽标</span>
+        <aside class="panel panel--detail hud__detail" id="display-info-panel" aria-label="模型信息占位">
+          <div class="panel__head">
+            <span class="panel__title">模型信息占位</span>
+            <span class="tag">占位</span>
+          </div>
+          <div class="detail__head">
+            <div class="detail__section">
+              <h2 class="detail__title">模型标题占位</h2>
+              <span class="detail__sub">编号 00-00 · 展示占位</span>
+            </div>
+          </div>
+          <p class="detail__text">说明文本占位：此处展示模型说明与元信息字段，不加载模型、贴图或真实数据。</p>
+          <div class="detail__tags"><span class="tag">标签占位</span><span class="tag tag--muted">分类占位</span></div>
+          <div class="detail__section">
+            <span class="detail__section-title">元信息字段占位</span>
+            <div class="detail__list">
+              <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 01</span></div>
+              <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value">值占位 02</span></div>
+              <div class="detail__row"><span class="detail__label">字段名称占位</span><span class="detail__value detail__value--text">文本占位</span></div>
+            </div>
+          </div>
+          <div class="detail__note">占位说明：展示模块布局与三维展示行为属阶段 3；本样张只给占位视口与控件位置。</div>
+          <div class="detail__actions">
+            <button type="button" class="btn btn--primary" data-action="toast" data-toast="播放演示（占位）">播放演示（占位）</button>
+            <button type="button" class="btn btn--ghost" data-action="toast" data-toast="重置视角（占位）">重置视角（占位）</button>
+          </div>
+        </aside>
+        <p class="stage-hint">操作提示占位：拖拽旋转 / 滚轮缩放 / 双击聚焦（占位）</p>
+        <div class="dock" role="group" aria-label="操作坞占位">
+          <button type="button" class="dock__btn" data-action="toast" data-toast="重置操作（占位）" aria-label="重置占位"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="帮助操作（占位）" aria-label="帮助占位"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></button>
+          <button type="button" class="dock__btn" data-action="toast" data-toast="设置操作（占位）" aria-label="设置占位"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+          <span class="dock__divider" aria-hidden="true"></span>
+          <button type="button" class="dock__primary" data-action="toast" data-toast="主操作（占位）" aria-label="主操作占位"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        </div>
+        <div class="hud-mobile-bar">
+          <span class="hud-mobile-bar__text">模型信息占位 · 展示</span>
+          <button type="button" class="btn btn--small btn--ghost" data-action="toggle-info" aria-expanded="false" aria-controls="display-info-panel">展开信息条</button>
+        </div>
+        <div class="panel panel--float float-window" id="display-float" role="dialog" aria-label="帮助浮窗占位" hidden>
+          <div class="float-window__head">
+            <span class="float-window__title"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-help"></use></svg>帮助浮窗（占位）</span>
+            <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-float" aria-label="关闭浮窗"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="float-window__body">
+            <p class="float-window__text">浮窗示例：无遮罩、不阻塞舞台操作，可按 Esc 或关闭按钮关闭；内容为占位文本。</p>
+            <div class="float-window__actions"><button type="button" class="btn btn--ghost btn--small" data-action="dismiss-float">知道了（占位）</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite" hidden>
+        <svg class="icon toast__icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span class="toast__text" data-toast-text>占位提示</span>
+        <button type="button" class="btn btn--icon btn--quiet btn--round" data-action="dismiss-toast" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="spec-note" aria-label="评审标注">
+    <div class="spec-note__item"><span class="spec-note__k">帧</span><span class="spec-note__v" data-spec="frame">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">标题</span><span class="spec-note__v" data-spec="frame-title">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">状态</span><span class="spec-note__v" data-spec="state">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">主题</span><span class="spec-note__v" data-spec="theme">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">视觉</span><span class="spec-note__v" data-spec="style">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">布局</span><span class="spec-note__v" data-spec="layout">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">新建</span><span class="spec-note__v" data-spec="fresh">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">参考</span><span class="spec-note__v" data-spec="ref">—</span></div>
+    <div class="spec-note__item"><span class="spec-note__k">占位</span><span class="spec-note__v" data-spec="placeholder">—</span></div>
+  </aside>
+
+  <script src="mockups.js"></script>
+</body>
+</html>

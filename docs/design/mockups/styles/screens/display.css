@@ -1,0 +1,16 @@
+/* 屏幕：展示（display）
+   沉浸骨架取 Rehab 舞台 + 单侧信息面板；工具胶囊 / 徽标 / 底部提示 / 详情字段取 v2_Js .stage / detail 皮肤。
+   展示模块布局（画中画 / 全屏、面板位置）与 Three.js / GLB 行为属阶段 3，样张只给占位视口与控件位置。 */
+
+.mockup--display .hud__detail .detail__actions {
+  flex-direction: column;
+}
+
+.mockup--display .hud__detail .detail__actions .btn {
+  flex: none;
+  width: 100%;
+}
+
+.mockup--display .stage-viewport__label {
+  bottom: var(--space-4);
+}

@@ -1,0 +1,180 @@
+/* 组件：.panel —— 玻璃面板基座与变体
+   质感 = 半透明底 + backdrop-filter + 135° 斜面高光 + 镜面径向高光 + 多层内发光 + 色散边。
+   视觉取 v2_Js panel.css 的令牌与方法，类名与尺寸按本项目重写。 */
+
+.panel {
+  position: relative;
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--glass);
+  background-image: linear-gradient(
+    135deg,
+    var(--glass-sheen) 0%,
+    color-mix(in srgb, var(--c-highlight) 4%, var(--c-transparent)) 40%,
+    var(--c-transparent) 62%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-brightness));
+  box-shadow:
+    0 0 0 var(--bw-1) color-mix(in srgb, var(--c-text-1) 6%, var(--c-transparent)),
+    var(--shadow-1),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 45%, var(--c-transparent)),
+    inset 0 calc(var(--bw-1) * -1) 0 var(--edge-dark),
+    var(--inner-glow);
+  color: var(--c-text-1);
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+/* 镜面径向高光：跟随指针（--light-x/--light-y），静态时落在左上；纯装饰 */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    var(--panel-specular-size) circle at var(--light-x, var(--panel-light-x)) var(--light-y, var(--panel-light-y)),
+    var(--specular) 0%,
+    var(--c-transparent) var(--panel-specular-stop)
+  );
+  mix-blend-mode: screen;
+}
+
+/* 色散边：左右 ±1px 冷暖边，模拟玻璃边缘 */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--bw-1) * -1);
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset calc(var(--bw-1) * -1) 0 0 var(--chroma-a),
+    inset var(--bw-1) 0 0 var(--chroma-b);
+}
+
+/* 内容抬到高光层之上 */
+.panel > * {
+  position: relative;
+  z-index: var(--z-panel-content);
+}
+
+/* 变体：居中对话框（欢迎/登录/状态卡等；宽度由调用方令牌决定） */
+.panel--dialog {
+  width: var(--dialog-w);
+  padding: var(--space-8);
+  gap: var(--space-5);
+  box-shadow:
+    0 0 0 var(--bw-1) color-mix(in srgb, var(--c-text-1) 6%, var(--c-transparent)),
+    var(--shadow-3),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 50%, var(--c-transparent)),
+    inset 0 calc(var(--bw-1) * -1) 0 var(--edge-dark),
+    var(--inner-glow);
+}
+
+/* 变体：应用壳顶栏（横向一行） */
+.panel--topbar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--topbar-h);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+/* 变体：HUD 顶部玻璃条（左右两栏） */
+.panel--hud-bar {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--topbar-h);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+/* 变体：左侧栏 / 步骤轨 */
+.panel--rail {
+  padding: var(--space-3);
+  gap: var(--space-3);
+}
+
+/* 变体：详情 / 信息面板 */
+.panel--detail {
+  padding: var(--space-4);
+  gap: var(--space-4);
+}
+
+/* 变体：读数 / 信息读数面板 */
+.panel--readout {
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+/* 变体：提示面板 */
+.panel--tips {
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+/* 变体：浮窗（无遮罩、可关闭；z 高于面板） */
+.panel--float {
+  z-index: var(--z-float);
+  width: var(--float-w);
+  max-height: var(--hud-tips-max);
+  padding: var(--space-4);
+  gap: var(--space-3);
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 0 var(--bw-1) color-mix(in srgb, var(--c-text-1) 8%, var(--c-transparent)),
+    var(--shadow-2),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 42%, var(--c-transparent)),
+    inset 0 calc(var(--bw-1) * -1) 0 var(--edge-dark),
+    var(--inner-glow);
+}
+
+/* 面板标题栏：左标题 + 右提示 */
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--bw-1) solid color-mix(in srgb, var(--c-text-1) 8%, var(--c-transparent));
+}
+
+.panel__title {
+  color: var(--c-text-2);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+}
+
+.panel__hint {
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+}
+
+.panel__foot {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: var(--bw-1) solid color-mix(in srgb, var(--c-text-1) 8%, var(--c-transparent));
+}
+
+/* 兜底：不支持实时模糊时改为不透明面，保证可读性（feature query 内为结构字面量） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel {
+    background-color: var(--c-surface);
+  }
+}

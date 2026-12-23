@@ -1,0 +1,192 @@
+/* 屏幕：目录（catalog / catalog-empty）
+   应用壳布局取 Rehab 单窗口壳（顶栏 / 内容区 / 状态栏 + 左侧索引 + 主区 + 右侧详情）；
+   玻璃、卡片与选中态皮肤取 v2_Js 令牌；空态与compact 主操作按钮为本项目新建占位。 */
+
+.catalog__main {
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.catalog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.catalog__heading {
+  display: grid;
+  gap: calc(var(--space-1) / 2);
+  min-width: 0;
+}
+
+.catalog__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.catalog__sub {
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+.catalog__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 详情面板在 <=1080 收起时，主区顶部的紧凑主操作（仅该断点可见） */
+.catalog__compact-action {
+  display: none;
+}
+
+.catalog__grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-w), 1fr));
+  align-content: start;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow: auto;
+  padding-right: var(--space-1);
+}
+
+.catalog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-text-1) 10%, var(--c-transparent));
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--c-surface) 42%, var(--c-transparent));
+  color: var(--c-text-1);
+  text-align: left;
+  box-shadow: var(--inner-glow-soft);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.catalog-card:hover {
+  border-color: color-mix(in srgb, var(--c-brand) 50%, var(--c-transparent));
+  transform: translateY(calc(var(--bw-1) * -1));
+}
+
+.catalog-card--selected,
+.catalog-card--selected:hover {
+  border-color: var(--c-brand);
+  background: color-mix(in srgb, var(--c-brand-soft) 55%, var(--c-transparent));
+  transform: none;
+  box-shadow:
+    0 0 0 var(--bw-1) color-mix(in srgb, var(--c-brand) 30%, var(--c-transparent)),
+    var(--shadow-1);
+}
+
+.catalog-card__thumb {
+  display: grid;
+  place-items: center;
+  height: var(--thumb-h);
+  overflow: hidden;
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-brand) 28%, var(--c-transparent));
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--c-brand) 16%, var(--c-transparent)), var(--c-transparent) 70%),
+    color-mix(in srgb, var(--c-brand-soft) 55%, var(--c-transparent));
+  color: color-mix(in srgb, var(--c-brand) 60%, var(--c-text-3));
+}
+
+.catalog-card__name {
+  color: var(--c-text-1);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.catalog-card__meta {
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+}
+
+.catalog-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.catalog-card__check {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--c-brand);
+  color: var(--c-brand-ink);
+  box-shadow: var(--shadow-small);
+}
+
+.catalog-empty {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.catalog-empty__art {
+  width: var(--empty-art);
+  height: var(--empty-art);
+  fill: none;
+  stroke: color-mix(in srgb, var(--c-brand) 55%, var(--c-text-3));
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--art-dash);
+}
+
+.catalog-empty__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.catalog-empty__text {
+  max-width: var(--prose-w);
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+@media (max-width: 1080px) {
+  .catalog__compact-action {
+    display: inline-flex;
+  }
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .catalog__compact-action {
+    display: none;
+  }
+
+  .catalog__grid {
+    padding-right: 0;
+  }
+}

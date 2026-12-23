@@ -1,0 +1,429 @@
+/* 第 0 层：设计令牌（Design Tokens）—— 阶段 2 样张唯一令牌源
+   规则：
+   1) 只有本文件允许出现颜色、尺寸、阴影、时长等字面量；其它样式只引用 var(--*) 或基于令牌的派生计算（calc()/color-mix()/min()/max()/clamp()）。
+   2) 明暗差异只写在 [data-theme='light'] 与 [data-theme='dark'] 两组变量中；选择器不绑定 :root，便于样张页同页并列明暗两帧。
+   3) 字体：负责人 2026-12-23 拍板使用黑体（#84）。--font-sans 采用中文黑体族 + 系统无衬线回退（黑体语汇，不使用衬线标题）；
+      静态字体文件本体仍需在取得有明确许可的字体文件后，再按 @font-face 接口放入 styles/fonts/ 打包，未取得文件前不声称已打包。
+      获批字体文件后，在文件顶部加入 @font-face，并把字体族名放到 --font-sans 首位。
+   4) 令牌命名与分组以 v2_Js src/styles/tokens.css 为骨架（原值采用），补入 Rehab 壳层/HUD 尺寸、宽高比与减少动效口径（改造/新建）。
+   5) 本文件只声明自定义属性，不包含组件选择器，也不写元素样式。 */
+
+/* ===== 静态字体 @font-face 接入占位（#84：使用黑体；字体文件待取得明确许可后启用） =====
+@font-face {
+  font-family: 'FrameworkHei';
+  src: url('./fonts/FrameworkHei-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+启用步骤：取得许可字体文件后取消本段注释，将字体文件放入 styles/fonts/，并把 'FrameworkHei' 放到 --font-sans 首位；当前不加载任何字体文件。
+========================================================================================== */
+
+:root {
+  /* 字体族（#84 拍板：使用黑体；静态字体文件待取得许可后经 @font-face 打包） */
+  --font-sans: 'Microsoft YaHei', 'Heiti SC', 'PingFang SC', 'Noto Sans CJK SC', 'SimHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* 字号 / 行高 / 字重 / 字距（v2_Js 原值采用） */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --lh-tight: 1.25;
+  --lh-base: 1.55;
+  --lh-loose: 1.7;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --ls-tight: -0.01em;
+  --ls-normal: 0;
+  --ls-wide: 0.06em;
+  --ls-caps: 0.12em;
+
+  /* 间距：8 个令牌，4 的倍数，无 7/9（v2_Js 原值采用） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* 圆角（v2_Js 原值采用） */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* 边框与描边宽度 */
+  --bw-1: 1px;
+  --bw-2: 2px;
+  --bw-3: 3px;
+
+  /* 动效（前三条 v2_Js 原值；其余按对话框/整页/浮窗关系补齐） */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --dur-dialog: 320ms;
+  --dur-page: 560ms;
+  --dur-long: 900ms;
+  --dur-pulse: 1400ms;
+  --dur-zero: 0ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --scale-enter-from: 0.994;
+
+  /* 层级（v2_Js 一套；spec/overview 为评审外层，不参与产品实现） */
+  --z-scene: 0;
+  --z-scene-ui: 1;
+  --z-panel-content: 1;
+  --z-panel: 2;
+  --z-float: 3;
+  --z-toast: 20;
+  --z-overlay: 30;
+  --z-spec-bar: 40;
+
+  /* 布局骨架尺寸 */
+  --pad: 16px;
+  --topbar-h: 56px;
+  --sidebar-w: 288px;
+  --detail-w: 360px;
+  --statusbar-h: 32px;
+  --hud-rail-w: 272px;
+  --hud-readout-w: 252px;
+  --hud-tips-w: 396px;
+  --hud-detail-w: 320px;
+  --hud-side-w: var(--hud-readout-w);
+  --hud-side-none: 0px;
+  --spec-bar-h: 44px;
+  --spec-note-h: 88px;
+
+  /* 玻璃与光学（v2_Js 原值采用；颜色值在主题块） */
+  --glass-blur: 22px;
+  --glass-sat: 175%;
+  --glass-brightness: 1.08;
+  --glass-blur-soft: 16px;
+  --glass-sat-soft: 165%;
+  --glass-blur-xs: 10px;
+  --overlay-blur: 4px;
+  --panel-specular-size: 240px;
+  --panel-specular-stop: 62%;
+  --panel-light-x: 26%;
+  --panel-light-y: 8%;
+
+  /* 场景与舞台 */
+  --scene-grid-size: 46px;
+  --scene-mask-inner: 26%;
+  --scene-mask-outer: 76%;
+  --scene-glow-blur: 8px;
+  --scene-glow-bleed: -12%;
+  --stage-grid-size: 64px;
+  --stage-art-size: clamp(96px, 16vw, 220px);
+  --op-art: 0.92;
+  --art-dash: 6 5;
+
+  /* 图标 */
+  --icon-size: 16px;
+  --icon-size-sm: 14px;
+  --icon-size-lg: 20px;
+  --icon-size-xl: 28px;
+  --icon-stroke: 1.75;
+  --icon-stroke-thick: 2.25;
+
+  /* 舞台 HUD 浮件 */
+  --tools-offset: 36px;
+  --tools-gap: var(--space-1);
+  --hint-max-w: min(46%, calc(100% - (var(--hud-tips-w) + var(--dock-size) + var(--pad) * 2 + var(--space-4)) * 2));
+  --hint-shadow-y: var(--bw-1);
+  --hint-shadow-blur: var(--space-2);
+  --caption-w: min(520px, calc(100% - var(--hud-tips-w) - var(--dock-size) - var(--pad) * 4 - var(--space-8)));
+  --hud-rail-clear: 196px;
+  --hud-tips-max: 46vh;
+  --portrait-detail-h: 32vh;
+  --portrait-drawer-max: 58%;
+  --portrait-tips-max: 42vh;
+  --dock-size: 46px;
+  --dock-btn: 36px;
+  --dock-pad: var(--space-1);
+  --viewport-w: min(64%, 760px);
+  --viewport-h: clamp(260px, 54vh, 560px);
+
+  /* 目录 / 列表 */
+  --card-min-w: 300px;
+  --thumb-h: clamp(72px, 12vh, 120px);
+  --thumb-ratio: 16 / 9;
+  --empty-art: clamp(64px, 8vw, 96px);
+  --search-w: 216px;
+  --avatar-size: 28px;
+  --brand-mark: 32px;
+  --brand-mark-lg: 40px;
+
+  /* 表单 / 控件 / 进度 */
+  --btn-icon: 32px;
+  --ctl-h: 34px;
+  --ctl-h-sm: 26px;
+  --ctl-h-lg: 42px;
+  --input-h: 44px;
+  --chk-size: 16px;
+  --progress-h: 8px;
+  --progress-h-thin: 2px;
+  --range-thumb: 14px;
+  --scrollbar-w: 8px;
+  --scrollbar-h: 8px;
+  --focus-w: 2px;
+  --focus-offset: 2px;
+  --step-dot: 24px;
+  --step-line-x: calc(var(--space-1) + var(--step-dot) / 2);
+
+  /* 对话框 / 浮窗 / 提示 / 状态卡 */
+  --dialog-w: min(560px, 92vw);
+  --loading-card-w: min(480px, 92vw);
+  --loading-progress-w: min(500px, 78vw);
+  --ring-size: clamp(96px, 11vw, 128px);
+  --ring-stroke: 5px;
+  --ring-inner: calc(var(--ring-size) - var(--ring-stroke) * 2);
+  --state-card-w: min(440px, calc(100% - var(--pad) * 2));
+  --state-icon: 40px;
+  --state-action-w: 132px;
+  --float-w: 320px;
+  --toast-w: min(420px, calc(100% - var(--pad) * 2));
+
+  /* 欢迎页 */
+  --welcome-max-w: 760px;
+  --prose-w: 46ch;
+  --welcome-btn-w: 180px;
+  --welcome-hint-bottom: 92px;
+  --welcome-hint-w: min(544px, 80vw);
+  --orbit-size: clamp(280px, 36vw, 520px);
+  --orbit-inner: clamp(180px, 24vw, 340px);
+  --hint-pulse-min: 0.45;
+
+  /* 可选覆盖变量：由静态内联样式演示选中/进度值；默认值仍集中在令牌文件 */
+  --tint: var(--c-brand);
+  --progress-value: 0%;
+  --ring-value: 0%;
+  --light-x: var(--panel-light-x);
+  --light-y: var(--panel-light-y);
+
+  /* 不透明度 / 状态 */
+  --op-disabled: 0.42;
+  --op-muted: 0.62;
+  --op-soft: 0.74;
+  --op-art-soft: 0.55;
+  --op-hair: 0.06;
+  --op-hover: 0.05;
+  --scrim-blur: 1px;
+  --scrim-brightness: 0.66;
+  --hover-brightness: 1.07;
+  --scrim-saturate: 1.05;
+
+  /* 总览 / 评审外层（不进入产品 CSS 与后续 web/ 移植） */
+  --doc-max-w: 1160px;
+  --doc-pad: clamp(16px, 3vw, 32px);
+  --doc-gap: 24px;
+  --doc-min-card: 300px;
+  --swatch-size: 36px;
+  --spec-tab-h: 28px;
+  --spec-note-line: 1.4;
+  --mockup-thumb-h: 150px;
+}
+
+/* 明暗两套语义色 / 玻璃 / 阴影 / 场景光（值取 v2_Js tokens.css；补充的 overlay/highlight/shade 为改造项） */
+[data-theme='light'] {
+  /* 基础色 */
+  --c-bg: #e9f1fb;
+  --c-bg-deep: #ccdcf0;
+  --c-surface: #ffffff;
+  --c-text-1: #16202d;
+  --c-text-2: #5b6d82;
+  --c-text-3: #8b9aab;
+  --c-line: #dbe4ee;
+  --c-brand: #1f7ae0;
+  --c-brand-ink: #ffffff;
+  --c-brand-soft: #e7f1fd;
+  --c-danger: #d9544a;
+  --c-danger-soft: rgb(217 84 74 / 12%);
+  --c-highlight: #ffffff;
+  --c-shade: #0f2038;
+  --c-mask: #000000;
+  --c-transparent: transparent;
+  --c-overlay: rgb(15 32 56 / 38%);
+
+  /* 玻璃层 */
+  --glass: rgb(255 255 255 / 40%);
+  --glass-strong: rgb(255 255 255 / 68%);
+  --glass-border: rgb(255 255 255 / 60%);
+  --glass-sheen: rgb(255 255 255 / 22%);
+  --specular: rgb(255 255 255 / 30%);
+  --chroma-a: rgb(255 120 120 / 14%);
+  --chroma-b: rgb(110 160 255 / 14%);
+  --edge-dark: rgb(0 0 0 / 10%);
+
+  /* 阴影（外投影）与内发光（受光/环境反弹） */
+  --shadow-1: 0 18px 42px -20px rgb(15 32 56 / 28%), 0 3px 10px rgb(15 32 56 / 8%);
+  --shadow-2: 0 30px 72px -26px rgb(15 32 56 / 36%), 0 6px 16px rgb(15 32 56 / 10%);
+  --shadow-3: 0 40px 90px -30px rgb(15 32 56 / 42%);
+  --shadow-small: 0 2px 6px rgb(15 32 56 / 10%);
+  --inner-glow: inset 0 1px 0 rgb(255 255 255 / 85%), inset 0 -58px 74px -58px rgb(31 122 224 / 30%);
+  --inner-glow-soft: inset 0 1px 0 rgb(255 255 255 / 50%), inset 0 -1px 0 rgb(0 0 0 / 8%);
+
+  /* 场景光 */
+  --glow-a: rgb(42 124 255 / 55%);
+  --glow-b: rgb(255 158 74 / 38%);
+  --scene-grid: rgb(31 122 224 / 11%);
+  --scene-bg: linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-deep) 100%);
+
+  /* 进度条 / 滑条 */
+  --track: rgb(22 32 45 / 10%);
+
+  --glass-brightness: 1.08;
+}
+
+[data-theme='dark'] {
+  --c-bg: #0c1420;
+  --c-bg-deep: #070d15;
+  --c-surface: #131f2d;
+  --c-text-1: #e7eef8;
+  --c-text-2: #9cb0c6;
+  --c-text-3: #71869d;
+  --c-line: #26384c;
+  --c-brand: #3f9bf0;
+  --c-brand-ink: #06101c;
+  --c-brand-soft: #17334d;
+  --c-danger: #ef6a5f;
+  --c-danger-soft: rgb(239 106 95 / 14%);
+  --c-highlight: #c8e6ff;
+  --c-shade: #000000;
+  --c-mask: #000000;
+  --c-transparent: transparent;
+  --c-overlay: rgb(0 0 0 / 56%);
+
+  --glass: rgb(17 29 43 / 58%);
+  --glass-strong: rgb(20 34 50 / 80%);
+  --glass-border: rgb(126 178 232 / 20%);
+  --glass-sheen: rgb(180 220 255 / 10%);
+  --specular: rgb(200 230 255 / 22%);
+  --chroma-a: rgb(255 120 120 / 12%);
+  --chroma-b: rgb(110 160 255 / 14%);
+  --edge-dark: rgb(0 0 0 / 28%);
+
+  --shadow-1: 0 18px 44px -18px rgb(0 0 0 / 62%), 0 2px 10px rgb(0 0 0 / 40%);
+  --shadow-2: 0 32px 80px -26px rgb(0 0 0 / 78%);
+  --shadow-3: 0 44px 100px -30px rgb(0 0 0 / 85%);
+  --shadow-small: 0 2px 8px rgb(0 0 0 / 45%);
+  --inner-glow: inset 0 1px 0 rgb(170 210 245 / 18%), inset 0 -64px 84px -64px rgb(63 155 240 / 42%);
+  --inner-glow-soft: inset 0 1px 0 rgb(170 210 245 / 14%), inset 0 -1px 0 rgb(0 0 0 / 22%);
+
+  --glow-a: rgb(63 155 240 / 32%);
+  --glow-b: rgb(106 220 196 / 20%);
+  --scene-grid: rgb(63 155 240 / 12%);
+  --scene-bg: linear-gradient(180deg, #101d2b 0%, #0a121c 100%);
+
+  --track: rgb(255 255 255 / 12%);
+  --glass-brightness: 1.03;
+}
+
+/* 宽高比与宽度断点：统一变量取值为一套，布局规则只写结构不写数值（对应 02-ui-mockup.md §3.4） */
+@media (max-aspect-ratio: 17/10) {
+  :root {
+    --detail-w: 320px;
+    --hud-rail-w: 252px;
+    --hud-readout-w: 232px;
+    --hud-tips-w: 348px;
+    --viewport-w: min(70%, 720px);
+  }
+}
+
+@media (max-aspect-ratio: 29/20) {
+  :root {
+    --detail-w: 280px;
+    --hud-rail-w: 232px;
+    --hud-readout-w: 216px;
+    --hud-tips-w: 300px;
+    --viewport-w: min(78%, 640px);
+    --viewport-h: clamp(220px, 46vh, 440px);
+    --card-min-w: 168px;
+  }
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --detail-w: 320px;
+    --hud-rail-w: 252px;
+    --hud-readout-w: 232px;
+    --hud-tips-w: 348px;
+    --card-min-w: 180px;
+  }
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --sidebar-w: 262px;
+    --hud-rail-w: 240px;
+    --hud-tips-w: 320px;
+    --card-min-w: 170px;
+    --caption-w: min(460px, 44vw);
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --hud-rail-w: 220px;
+    --hud-tips-w: 280px;
+    --hud-readout-w: 208px;
+    --caption-w: 42vw;
+    --welcome-btn-w: 160px;
+  }
+}
+
+@media (max-height: 700px) {
+  :root {
+    --viewport-h: clamp(200px, 42vh, 360px);
+    --thumb-h: clamp(56px, 10vh, 88px);
+    --orbit-size: clamp(220px, 30vw, 360px);
+    --orbit-inner: clamp(140px, 20vw, 240px);
+  }
+}
+
+/* 竖屏：细则仍属未决（U-03 / #85），此处仅实现 02-ui-mockup.md §3.4 第 6 条的拟定最低规则 */
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  :root {
+    --viewport-w: min(88%, 760px);
+    --viewport-h: clamp(280px, 44vh, 680px);
+    --sidebar-w: 280px;
+    --card-min-w: 220px;
+  }
+}
+
+/* 减少动效：系统偏好与 data-motion="reduced" 都归零时长，保留状态色与内容 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-dialog: 0ms;
+    --dur-page: 0ms;
+    --dur-long: 0ms;
+    --dur-pulse: 0ms;
+  }
+}
+
+[data-motion='reduced'] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+  --dur-dialog: 0ms;
+  --dur-page: 0ms;
+  --dur-long: 0ms;
+  --dur-pulse: 0ms;
+}

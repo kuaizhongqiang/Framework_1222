@@ -1,0 +1,36 @@
+/* 组件：应用壳底部状态栏（版本 / 状态等占位；不定义 CLI 状态或协议） */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--statusbar-h);
+  padding: 0 var(--space-2);
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+.statusbar__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.statusbar__item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusbar__dot {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--c-brand);
+  box-shadow: 0 0 var(--space-2) color-mix(in srgb, var(--c-brand) 70%, var(--c-transparent));
+}

@@ -1,0 +1,59 @@
+/* 组件：轻提示 Toast（仅演示视觉反馈；无自动计时，仅通过关闭按钮收起） */
+
+.toast {
+  position: absolute;
+  bottom: calc(var(--pad) + var(--space-10));
+  left: 50%;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--toast-w);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  transform: translateX(-50%);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-sat-soft)) brightness(var(--glass-brightness));
+  box-shadow:
+    var(--shadow-2),
+    inset 0 var(--bw-1) 0 color-mix(in srgb, var(--c-highlight) 42%, var(--c-transparent));
+  color: var(--c-text-1);
+  font-size: var(--fs-13);
+  animation: toast-in var(--dur-dialog) var(--ease-out) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.toast__icon {
+  flex: none;
+  color: var(--c-brand);
+}
+
+.toast__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .toast {
+    top: calc(var(--pad) + var(--topbar-h) + var(--space-2));
+    right: var(--pad);
+    bottom: auto;
+    left: var(--pad);
+    max-width: none;
+    transform: none;
+    border-radius: var(--radius-md);
+  }
+}

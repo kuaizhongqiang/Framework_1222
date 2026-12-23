@@ -1,0 +1,172 @@
+/* 组件：HUD 浮层折叠（#92）
+   roam / task / display 的顶部左右栏、视口工具与侧边 / 提示 / 详情面板共用一个折叠机制：
+   mockups.js 初始化时给目标加 .hud-fold，把可收起内容包入 .hud-fold__body > .hud-fold__content，并追加 .hud-fold__toggle。
+   展开 / 折叠只改 data-hud-fold 与 inert / aria；宽度、padding、gap、圆角、横向列轨或纵向行轨与透明度由 CSS 过渡完成。 */
+
+.hud-fold {
+  transition:
+    width var(--dur-dialog) var(--ease-out),
+    padding var(--dur-dialog) var(--ease-out),
+    gap var(--dur-dialog) var(--ease-out),
+    border-radius var(--dur-dialog) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.hud-fold[data-hud-fold='collapsed'] {
+  gap: 0;
+}
+
+.hud-fold__body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  gap: inherit;
+  min-width: 0;
+  min-height: 0;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--dur-dialog) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.hud-fold__content {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hud-fold--row > .hud-fold__body {
+  grid-template-rows: auto;
+  grid-template-columns: minmax(0, 1fr);
+  transition:
+    grid-template-columns var(--dur-dialog) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.hud-fold--row > .hud-fold__body > .hud-fold__content {
+  flex-direction: row;
+  align-items: center;
+}
+
+.hud-fold[data-hud-fold='collapsed'] > .hud-fold__body {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-fold--row[data-hud-fold='collapsed'] > .hud-fold__body {
+  grid-template-rows: auto;
+  grid-template-columns: 0fr;
+}
+
+.hud-fold__head {
+  min-width: 0;
+  transition:
+    padding-bottom var(--dur-dialog) var(--ease-out),
+    border-color var(--dur-dialog) var(--ease-out);
+}
+
+.hud-fold[data-hud-fold='collapsed'] .hud-fold__head {
+  padding-bottom: 0;
+  border-bottom-color: var(--c-transparent);
+}
+
+.hud-fold__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.hud-fold__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hud-fold[data-hud-fold='collapsed'] .hud-fold__meta {
+  display: none;
+}
+
+.hud-fold__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--btn-icon);
+  min-height: var(--btn-icon);
+  padding: 0 var(--space-2);
+  border: var(--bw-1) solid var(--c-transparent);
+  border-radius: var(--radius-pill);
+  background: var(--c-transparent);
+  color: var(--c-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.hud-fold__toggle:hover {
+  background: color-mix(in srgb, var(--c-text-1) 7%, var(--c-transparent));
+  color: var(--c-text-1);
+}
+
+.hud-fold[data-hud-fold='collapsed'] .hud-fold__toggle {
+  border-color: color-mix(in srgb, var(--c-brand) 28%, var(--c-transparent));
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+}
+
+.hud-fold__chevron {
+  transform: rotate(180deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.hud-fold[data-hud-fold='collapsed'] .hud-fold__chevron {
+  transform: rotate(0deg);
+}
+
+.hud__bar--left.hud-fold[data-hud-fold='collapsed'] {
+  gap: var(--space-1);
+}
+
+.hud__rail.hud-fold[data-hud-fold='collapsed'],
+.hud__readout.hud-fold[data-hud-fold='collapsed'],
+.hud__tips.hud-fold[data-hud-fold='collapsed'],
+.hud__detail.hud-fold[data-hud-fold='collapsed'] {
+  width: var(--hud-fold-w);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+@media (max-width: 1080px) {
+  .hud-bar__sub,
+  .hud-bar__timer {
+    display: none;
+  }
+
+  .tools__btn {
+    gap: 0;
+    padding: 0 var(--space-2);
+    font-size: 0;
+  }
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .hud > .hud__tips.hud-fold[data-hud-fold='collapsed'],
+  .hud > .hud__detail.hud-fold[data-hud-fold='collapsed'] {
+    width: auto;
+  }
+}

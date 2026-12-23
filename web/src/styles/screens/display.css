@@ -1,0 +1,75 @@
+/* 屏幕：展示（display）
+   沉浸骨架取 Rehab 舞台 + 单侧信息面板；工具胶囊 / 徽标 / 底部提示 / 详情字段取 v2_Js .stage / detail 皮肤。
+   #90：舞台以指定 start-dark/light 图作 Three.js 实例示意；展示模块布局（画中画 / 全屏）、Three.js 与 GLB 行为仍属阶段 3。 */
+
+.mockup--display .hud__detail .detail__actions {
+  flex-direction: column;
+}
+
+.mockup--display .hud__detail .detail__actions .btn {
+  flex: none;
+  width: 100%;
+}
+
+/* ===== 阶段 3 展示页：真实展示宿主、状态遮罩与控件映射（只引用既有令牌） ===== */
+
+/* 展示模块把 canvas 挂载到 [data-display-host]（.stage-layer 仍是 HUD 之下的最底层，不套主题滤镜）。 */
+.display-stage {
+  background: var(--scene-bg);
+}
+
+/* 展示舞台只显示真实 canvas（或载入时的纯背景）；不叠加 .stage-layer 的网格/柔光伪元素，避免盖住 canvas。 */
+.display-stage::before,
+.display-stage::after {
+  display: none;
+}
+
+/* 加载 / 错误 / 空条目遮罩：结构与 .state-layer 相同，但由 data-display-state 控制，不影响展示模块的 canvas。 */
+.display-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad);
+  background: color-mix(in srgb, var(--c-shade) 38%, var(--c-transparent));
+  backdrop-filter: blur(var(--overlay-blur));
+  -webkit-backdrop-filter: blur(var(--overlay-blur));
+}
+
+.mockup--display[data-display-state='loading'] .display-layer,
+.mockup--display[data-display-state='error'] .display-layer,
+.mockup--display[data-display-state='missing'] .display-layer,
+.mockup--display[data-display-state='empty'] .display-layer {
+  display: flex;
+}
+
+.display-layer .display-card {
+  width: var(--state-card-w);
+  align-items: center;
+  text-align: center;
+  animation: state-card-in var(--dur-dialog) var(--ease-spring) both;
+}
+
+.display-loading-spin {
+  animation: display-spin var(--dur-long) linear infinite;
+}
+
+@keyframes display-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.display-switcher {
+  width: 100%;
+}
+
+/* 展示未就绪时缩放 / 重置控件禁用（视觉与语义一致）。 */
+.mockup--display .tools__btn:disabled,
+.mockup--display .dock__btn:disabled,
+.mockup--display .dock__primary:disabled {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}

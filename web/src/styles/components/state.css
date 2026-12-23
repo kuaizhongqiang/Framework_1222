@@ -1,0 +1,99 @@
+/* 组件：状态层与状态卡（任务暂停 / 完成等阻塞态；遮罩 + 居中卡片，一屏一个）
+   布局取 Rehab .session__state-layer / .session__state-card 的边界，皮肤取本项目玻璃面板。 */
+
+.state-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad);
+  background: var(--c-overlay);
+  backdrop-filter: blur(var(--overlay-blur));
+  -webkit-backdrop-filter: blur(var(--overlay-blur));
+}
+
+.mockup[data-task-state='paused'] .state-layer,
+.mockup[data-task-state='done'] .state-layer,
+.mockup[data-task-state='failed'] .state-layer {
+  display: flex;
+}
+
+/* 状态打开时舞台压暗模糊，不调色真实画面（后续 3D 接入沿用此口径） */
+.mockup[data-task-state='paused'] .stage-layer,
+.mockup[data-task-state='done'] .stage-layer,
+.mockup[data-task-state='failed'] .stage-layer {
+  filter: brightness(var(--scrim-brightness)) blur(var(--scrim-blur));
+}
+
+.state-card {
+  width: var(--state-card-w);
+  padding: var(--space-6);
+  gap: var(--space-3);
+  align-items: center;
+  text-align: center;
+  border-radius: var(--radius-xl);
+  animation: state-card-in var(--dur-dialog) var(--ease-spring) both;
+}
+
+@keyframes state-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.state-card__icon {
+  display: grid;
+  place-items: center;
+  width: var(--state-icon);
+  height: var(--state-icon);
+  border-radius: var(--radius-pill);
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+}
+
+.state-card__title {
+  color: var(--c-text-1);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.state-card__text {
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+.state-card__meta {
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-wide);
+}
+
+.state-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.state-card__actions .btn {
+  min-width: var(--state-action-w);
+}
+
+/* 状态卡上的按钮反馈：轻提示需盖在遮罩之上（DOM 顺序在状态层之后） */
+.mockup[data-task-state='paused'] .toast,
+.mockup[data-task-state='done'] .toast,
+.mockup[data-task-state='failed'] .toast {
+  z-index: var(--z-overlay);
+}

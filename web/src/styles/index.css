@@ -1,0 +1,31 @@
+/* 产品样张样式入口：按「令牌 → 基座 → 布局 → 组件 → 屏幕」顺序引入。
+   只有 tokens.css 允许出现字面量；评审外壳样式（spec.css / overview.css）不在此入口内。 */
+
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+
+@import './components/panel.css';
+@import './components/control.css';
+@import './components/topbar.css';
+@import './components/tree.css';
+@import './components/detail.css';
+@import './components/stage.css';
+@import './components/dock.css';
+@import './components/state.css';
+@import './components/dialog.css';
+@import './components/hud-fold.css';
+@import './components/toast.css';
+@import './components/statusbar.css';
+@import './components/deco.css';
+@import './components/instance.css';
+
+@import './screens/loading.css';
+@import './screens/welcome.css';
+@import './screens/login.css';
+@import './screens/catalog.css';
+@import './screens/roam.css';
+@import './screens/task.css';
+@import './screens/display.css';
+
+@import './fallback.css';

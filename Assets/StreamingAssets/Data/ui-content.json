@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "stage": "阶段 3 · 静态预览",
+    "version": "版本 0.1.0 · 界面演示",
+    "build": "阶段 3 · 静态预览",
+    "copyright": "Framework_1222 · 界面演示占位"
+  },
+  "common": {
+    "themeToggle": "切换明暗主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "help": "帮助",
+    "close": "关闭",
+    "back": "返回",
+    "retry": "重试",
+    "toastDefault": "操作已触发（界面演示）",
+    "dismissToast": "关闭提示",
+    "fold": "折叠",
+    "unfold": "展开",
+    "foldFloat": "折叠浮窗",
+    "unfoldFloat": "展开浮窗",
+    "closeFloat": "关闭浮窗"
+  },
+  "contentError": {
+    "title": "界面内容加载失败",
+    "text": "未能读取或校验界面内容数据（ui-content.json），界面无法渲染。请检查数据文件后重试。",
+    "codePrefix": "错误代码",
+    "retry": "重新加载界面数据"
+  },
+  "loading": {
+    "progress": {
+      "brandTitle": "Framework Runtime",
+      "brandSub": "STAGE 3 · LOADING PLACEHOLDER",
+      "eyebrow": "Stage 3 · 载入状态演示",
+      "title": "界面资源已就绪（载入外壳演示）",
+      "text": "界面内容与目录数据已加载；此页仅演示载入状态的视觉外壳，不代表真实 WebGL 运行时加载。",
+      "ringValue": 64,
+      "ringLabel": "载入进度演示",
+      "features": [
+        { "icon": "i-database", "text": "界面数据" },
+        { "icon": "i-shield", "text": "校验与许可", "accent": true },
+        { "icon": "i-layers", "text": "展示条目" }
+      ],
+      "progressLabel": "载入进度演示",
+      "statusText": "载入状态演示",
+      "statusValue": "64% · 演示进度",
+      "actions": [
+        { "label": "进入主菜单", "icon": "i-arrow-up-right", "action": "state:catalog", "primary": true },
+        { "label": "重新载入界面数据", "icon": "i-refresh", "action": "reload" }
+      ],
+      "footLeft": [
+        { "icon": "i-cube", "text": "版本 0.1.0 · 界面演示" },
+        { "icon": "i-command", "text": "阶段 3 · 静态预览" }
+      ],
+      "footRight": [
+        { "icon": "i-gauge", "text": "画质档位：演示" },
+        { "icon": "i-activity", "text": "状态：界面演示" }
+      ]
+    },
+    "failed": {
+      "brandTitle": "Framework Runtime",
+      "brandSub": "STAGE 3 · LOADING FAILED PLACEHOLDER",
+      "eyebrow": "Stage 3 · 载入失败示例",
+      "title": "载入未完成（状态演示）",
+      "text": "此页演示载入失败时的错误提示样式；可重新读取界面数据，或前往欢迎页。",
+      "code": "ERR-DEMO · 失败状态演示",
+      "actions": [
+        { "label": "重试（重新读取界面数据）", "icon": "i-refresh", "action": "retry", "primary": true },
+        { "label": "前往欢迎页", "icon": "i-home", "action": "state:welcome" }
+      ],
+      "footLeft": [
+        { "icon": "i-cube", "text": "版本 0.1.0 · 界面演示" },
+        { "icon": "i-command", "text": "阶段 3 · 静态预览" }
+      ],
+      "footRight": [
+        { "icon": "i-alert", "text": "错误代码：演示" },
+        { "icon": "i-activity", "text": "状态：失败演示" }
+      ]
+    }
+  },
+  "welcome": {
+    "brandTitle": "Framework Showcase",
+    "brandSub": "界面模块 · 阶段 3 预览",
+    "watermark": "版本 0.1.0",
+    "eyebrow": "Framework Showcase · Placeholder",
+    "title": "在一个界面里预览、体验与展示",
+    "subtitle": "Framework_1222 界面模块的七状态外壳与交互演示；界面文案来自界面数据文件，展示条目来自目录数据。",
+    "enter": { "label": "进入主菜单", "icon": "i-arrow-up-right", "to": "catalog" },
+    "secondary": { "label": "登录占位", "icon": "i-login", "to": "login" },
+    "features": [
+      { "icon": "i-cube", "text": "三维视口" },
+      { "icon": "i-layers", "text": "统一界面" },
+      { "icon": "i-monitor", "text": "多端运行", "accent": true }
+    ],
+    "hint": "按主按钮进入主菜单 · 界面状态演示"
+  },
+  "login": {
+    "brandTitle": "Framework Showcase",
+    "brandSub": "LOGIN PLACEHOLDER",
+    "brandSubError": "LOGIN ERROR PLACEHOLDER",
+    "asideAria": "产品标识与登录特性占位",
+    "asideLead": "统一入口 · 专注体验（界面占位）",
+    "featuresAria": "登录特性占位",
+    "features": [
+      { "icon": "i-shield", "title": "安全访问", "sub": "身份占位" },
+      { "icon": "i-layers", "title": "统一入口", "sub": "单点进入占位", "accent": true },
+      { "icon": "i-monitor", "title": "多端同步", "sub": "桌面 / Web 占位" }
+    ],
+    "title": "登录（界面占位）",
+    "text": "中性登录入口，不接入认证；本页仅演示表单与错误态样式。",
+    "textError": "演示错误提示条与字段错误态；不会校验输入或进行认证。",
+    "formAria": "登录表单占位",
+    "formAriaError": "登录表单占位（错误态）",
+    "fields": [
+      { "id": "login-user", "label": "账号占位", "icon": "i-user", "type": "text", "placeholder": "请输入账号占位" },
+      { "id": "login-pass", "label": "口令占位", "icon": "i-lock", "type": "password", "placeholder": "请输入口令占位" }
+    ],
+    "remember": "记住选项（占位）",
+    "help": { "label": "帮助占位", "icon": "i-key", "toast": "帮助操作（界面演示）" },
+    "toggleError": "查看错误态",
+    "toggleDefault": "返回默认态",
+    "primary": { "label": "登录（界面占位）", "icon": "i-login" },
+    "primaryError": { "label": "重试（界面占位）", "icon": "i-refresh" },
+    "primaryToast": "仅界面演示：未接入认证，不执行登录",
+    "primaryErrorToast": "仅界面演示：错误态不会重试认证",
+    "secondary": { "label": "返回欢迎页", "icon": "i-back", "to": "welcome" },
+    "alert": "示例错误提示：账号或口令无效（占位）。",
+    "fieldError": "字段错误提示占位",
+    "foot": "版本 0.1.0 · 版权信息占位"
+  },
+  "catalog": {
+    "brandTitle": "主菜单",
+    "brandSub": "FIND · 展示条目目录",
+    "brandSubEmpty": "FIND · 暂无条目",
+    "drawerOpen": "展开主菜单索引",
+    "drawerClose": "收起主菜单索引",
+    "searchLabel": "搜索展示条目",
+    "searchPlaceholder": "搜索条目名称或分类",
+    "indexTitle": "条目索引",
+    "indexAria": "主菜单索引",
+    "eyebrow": "Stage 3 · Menu Deck",
+    "title": "选择一个展示条目",
+    "avatar": "演",
+    "cardEnter": "打开展示",
+    "cardKindFallback": "展示条目",
+    "cardMetaFallback": "展示条目 · 点击当前卡进入",
+    "cardToastOpen": "正在打开展示条目",
+    "cardFocusToast": "已聚焦条目：再点一次进入展示",
+    "railPosition": "当前位置",
+    "railTotalSuffix": " 项",
+    "hints": [
+      { "icon": "i-hand", "text": "拖拽 / 滚动" },
+      { "icon": "i-keyboard", "text": "方向键切换" },
+      { "icon": "i-mouse", "text": "点击侧卡聚焦" }
+    ],
+    "moreActions": [
+      { "label": "帮助（界面演示）", "icon": "i-help", "toast": "帮助操作（界面演示）" }
+    ],
+    "status": {
+      "version": "版本 0.1.0 · 界面演示",
+      "source": "数据源：display-items.json",
+      "state": "状态：界面演示"
+    },
+    "empty": {
+      "eyebrow": "Empty Deck · 暂无条目",
+      "title": "暂无可展示的条目",
+      "text": "展示条目清单为空，或当前搜索没有匹配项。可重新加载目录数据或清除搜索条件。",
+      "actions": [
+        { "label": "重新加载目录", "icon": "i-refresh", "action": "reload", "primary": true },
+        { "label": "清除搜索", "icon": "i-search", "action": "clear-search" }
+      ],
+      "features": [
+        { "icon": "i-layers", "text": "展示条目" },
+        { "icon": "i-database", "text": "display-items.json", "accent": true },
+        { "icon": "i-sparkles", "text": "界面演示" }
+      ]
+    },
+    "error": {
+      "eyebrow": "Catalog Error · 目录数据异常",
+      "title": "目录数据加载失败",
+      "text": "未能读取或校验展示条目清单（display-items.json）；可重试，或前往欢迎页。",
+      "actions": [
+        { "label": "重试加载目录", "icon": "i-refresh", "action": "reload", "primary": true },
+        { "label": "前往欢迎页", "icon": "i-home", "action": "state:welcome" }
+      ],
+      "features": [
+        { "icon": "i-database", "text": "schemaVersion 校验" },
+        { "icon": "i-alert", "text": "可见错误态", "accent": true },
+        { "icon": "i-refresh", "text": "可重试" }
+      ]
+    },
+    "demoNav": {
+      "title": "演示导航",
+      "aria": "界面状态演示导航",
+      "items": [
+        { "label": "欢迎页", "icon": "i-home", "to": "welcome" },
+        { "label": "登录占位", "icon": "i-login", "to": "login" },
+        { "label": "漫游 HUD", "icon": "i-compass", "to": "roam" },
+        { "label": "任务 HUD", "icon": "i-clipboard", "to": "task" }
+      ]
+    }
+  },
+  "roam": {
+    "title": "漫游 · HUD 外壳",
+    "sub": "Unity 实例 · 漫游 HUD 占位",
+    "badge": "Unity WebGL · 宿主占位",
+    "backLabel": "返回主目录",
+    "topActions": [
+      { "icon": "i-eye", "label": "标注占位", "toast": "标注操作（界面演示）", "secondary": true },
+      { "icon": "i-fullscreen", "label": "全屏占位", "toast": "全屏操作（界面演示）", "secondary": true }
+    ],
+    "moreLabel": "更多占位",
+    "moreToast": "更多操作（界面演示）",
+    "toolsAria": "视口工具占位",
+    "tools": [
+      { "icon": "i-rotate", "label": "旋转占位", "toast": "旋转视图（界面演示）" },
+      { "icon": "i-reset", "label": "复位占位", "toast": "复位视图（界面演示）" },
+      { "icon": "i-focus", "label": "聚焦占位", "toast": "聚焦视图（界面演示）" },
+      { "icon": "i-fullscreen", "label": "全屏占位", "toast": "全屏切换（界面演示）", "active": true }
+    ],
+    "rail": {
+      "aria": "位置列表占位",
+      "title": "位置列表占位",
+      "hint": "[ 04 ]",
+      "groupTitle": "点位分组占位",
+      "items": [
+        { "index": "01", "label": "位置名称占位 01" },
+        { "index": "02", "label": "位置名称占位 02" },
+        { "index": "03", "label": "位置名称占位 03" },
+        { "index": "04", "label": "位置名称占位 04" }
+      ],
+      "itemToast": "位置选中（界面演示）",
+      "footLabel": "已浏览占位",
+      "footValue": "1 / 4",
+      "progress": 25
+    },
+    "readout": {
+      "aria": "信息面板占位",
+      "title": "信息面板占位",
+      "hint": "INFO",
+      "rows": [
+        { "label": "字段名称占位", "value": "值占位 01" },
+        { "label": "字段名称占位", "value": "值占位 02" },
+        { "label": "字段名称占位", "value": "文本占位", "text": true }
+      ],
+      "text": "当前点位的说明占位。"
+    },
+    "tips": {
+      "aria": "提示面板占位",
+      "kind": "提示类型占位",
+      "tag": "01 / 04",
+      "title": "提示标题占位",
+      "text": "拖拽视角或点击点位查看信息（占位）。",
+      "action": { "label": "操作占位", "icon": "i-arrow-up-right", "toast": "提示操作（界面演示）" }
+    },
+    "hint": "拖拽旋转 · 点击点位查看信息（占位）",
+    "dockAria": "操作坞占位",
+    "dock": [
+      { "icon": "i-layers", "label": "概览占位", "toast": "概览操作（界面演示）" },
+      { "icon": "i-help", "label": "帮助占位", "action": "toggle-float" },
+      { "icon": "i-settings", "label": "设置占位", "toast": "设置操作（界面演示）" }
+    ],
+    "dockPrimary": { "icon": "i-play", "label": "主操作占位", "toast": "主操作（界面演示）" },
+    "mobile": { "text": "信息条占位 · 漫游", "expand": "展开信息条", "collapse": "收起信息条" },
+    "float": {
+      "name": "帮助浮窗（占位）",
+      "eyebrow": "FLOAT 01 · 漫游",
+      "text": "浮窗示例：无遮罩、不阻塞舞台操作；可用标题栏按钮折叠为紧凑标题条，再展开查看说明，也可按 Esc 或关闭按钮关闭。",
+      "ok": "知道了（占位）"
+    },
+    "host": {
+      "title": "漫游宿主占位区",
+      "text": "阶段 3 Web 仅提供 HUD 外壳与宿主挂载点；相机、碰撞与场景加载由漫游模块与阶段 4 集成接入。"
+    }
+  },
+  "task": {
+    "title": "任务 · HUD 外壳",
+    "sub": {
+      "running": "Unity 实例 · 步骤 1 / 3 占位",
+      "paused": "Unity 实例 · 暂停示例",
+      "done": "Unity 实例 · 完成示例"
+    },
+    "badge": "Unity WebGL · 宿主占位",
+    "backLabel": "返回主目录",
+    "topActions": [
+      { "icon": "i-pause", "label": "暂停占位", "toast": "暂停操作（界面演示）", "secondary": true, "thick": true },
+      { "icon": "i-layers", "label": "内容列表占位", "toast": "内容列表（界面演示）", "secondary": true },
+      { "icon": "i-book", "label": "知识提示占位", "toast": "知识提示（界面演示）", "secondary": true }
+    ],
+    "resume": { "icon": "i-play", "label": "恢复占位", "toast": "恢复操作（界面演示）" },
+    "timer": "00:00 占位",
+    "moreLabel": "更多占位",
+    "moreToast": "更多操作（界面演示）",
+    "toolsAria": "视口工具占位",
+    "tools": [
+      { "icon": "i-rotate", "label": "旋转占位", "toast": "旋转视图（界面演示）" },
+      { "icon": "i-reset", "label": "复位占位", "toast": "复位视图（界面演示）" },
+      { "icon": "i-focus", "label": "聚焦占位", "toast": "聚焦视图（界面演示）" },
+      { "icon": "i-fullscreen", "label": "全屏占位", "toast": "全屏切换（界面演示）" }
+    ],
+    "rail": {
+      "aria": "步骤轨占位",
+      "title": "步骤轨占位",
+      "progressLabel": "任务进度占位",
+      "progressValue": "33%",
+      "progress": 33,
+      "progressDoneValue": "100%",
+      "progressDone": 100,
+      "steps": [
+        { "title": "步骤名称占位 01" },
+        { "title": "步骤名称占位 02" },
+        { "title": "步骤名称占位 03" }
+      ],
+      "meta": {
+        "done": "已完成 · 占位",
+        "current": "进行中 · 占位",
+        "paused": "已暂停 · 占位",
+        "todo": "待办 · 占位"
+      }
+    },
+    "readout": {
+      "aria": "读数面板占位",
+      "title": "读数面板占位",
+      "hints": { "running": "READOUT", "paused": "PAUSED", "done": "DONE" },
+      "number": "00.0",
+      "unit": "单位占位",
+      "range": "量程 0 – 100 · 示例占位",
+      "legend": ["图例占位", "参考占位"],
+      "rows": [
+        { "label": "字段名称占位", "value": "值占位 01" },
+        { "label": "字段名称占位", "value": "值占位 02" }
+      ]
+    },
+    "tips": {
+      "aria": "提示面板占位",
+      "kind": "提示类型占位",
+      "tags": { "running": "步骤 2 / 3", "paused": "步骤 2 / 3", "done": "步骤 3 / 3" },
+      "title": "提示标题占位",
+      "texts": {
+        "running": "按提示完成当前步骤（占位）。",
+        "paused": "暂停中 · 提示面板占位。",
+        "done": "已完成 · 提示面板占位。"
+      },
+      "answer": "示例提示：说明占位（非真实答案）。",
+      "action": { "label": "查看提示（占位）", "icon": "i-lightbulb", "toast": "查看提示（界面演示）" }
+    },
+    "captions": {
+      "running": "字幕 / 旁白占位。",
+      "paused": "字幕 / 旁白占位（暂停）。",
+      "done": "字幕 / 旁白占位（完成）。"
+    },
+    "dockAria": "操作坞占位",
+    "dock": {
+      "layers": { "icon": "i-layers", "label": "步骤列表占位", "toast": "步骤列表（界面演示）" },
+      "tips": { "icon": "i-info", "label": "提示占位", "toast": "提示操作（界面演示）" },
+      "settings": { "icon": "i-settings", "label": "设置占位", "toast": "设置操作（界面演示）" }
+    },
+    "dockPrimary": {
+      "running": { "icon": "i-play", "label": "开始步骤占位", "toast": "开始步骤（界面演示）" },
+      "paused": { "icon": "i-play", "label": "继续任务占位", "toast": "继续任务（界面演示）" },
+      "done": { "icon": "i-check", "label": "查看结果占位", "toast": "查看结果（界面演示）" }
+    },
+    "mobile": {
+      "texts": {
+        "running": "步骤信息占位 · 任务",
+        "paused": "步骤信息占位 · 任务暂停",
+        "done": "步骤信息占位 · 任务完成"
+      },
+      "expand": "展开信息条",
+      "collapse": "收起信息条"
+    },
+    "stateCards": {
+      "paused": {
+        "icon": "i-pause",
+        "title": "任务已暂停（占位）",
+        "text": "恢复后将回到当前步骤（占位）。",
+        "meta": "PAUSED · PLACEHOLDER",
+        "primary": { "label": "继续（占位）", "icon": "i-play", "action": "task-variant:running" },
+        "secondary": { "label": "退出（占位）", "icon": "i-x", "action": "state:catalog" }
+      },
+      "done": {
+        "icon": "i-check",
+        "title": "任务完成（占位）",
+        "text": "流程已结束，可查看结果或返回主菜单（占位）。",
+        "meta": "COMPLETED · PLACEHOLDER",
+        "primary": { "label": "查看结果（占位）", "icon": "i-clipboard", "toast": "结果面板占位（界面演示）" },
+        "secondary": { "label": "返回目录（占位）", "icon": "i-home", "action": "state:catalog" }
+      }
+    },
+    "float": {
+      "name": "帮助浮窗（占位）",
+      "eyebrow": "FLOAT 02 · 任务",
+      "text": "浮窗示例：无遮罩、不阻塞舞台操作；可用标题栏按钮折叠为紧凑标题条，再展开查看说明，也可按 Esc 或关闭按钮关闭。",
+      "ok": "知道了（占位）"
+    },
+    "host": {
+      "title": "任务宿主占位区",
+      "text": "阶段 3 Web 仅提供任务 HUD 静态外壳；步骤条件、状态机与任务推进延后到阶段 5，不在此实现。"
+    }
+  },
+  "display": {
+    "title": "展示 · 画中画",
+    "sub": "Three.js · 展示模块",
+    "badge": "Three.js · 实时渲染",
+    "backLabel": "返回主目录",
+    "moreLabel": "更多占位",
+    "moreToast": "更多操作（界面演示）",
+    "toolsAria": "展示视口工具",
+    "tools": [
+      { "action": "zoom-in", "icon": "i-zoom", "label": "放大" },
+      { "action": "zoom-out", "icon": "i-zoom", "label": "缩小" },
+      { "action": "reset", "icon": "i-reset", "label": "重置视角" }
+    ],
+    "infoTitle": "条目信息",
+    "infoTag": "展示条目",
+    "status": { "idle": "载入中", "loading": "载入中", "ready": "就绪", "error": "加载失败", "released": "已释放", "empty": "暂无条目" },
+    "loading": {
+      "icon": "i-loader",
+      "title": "正在载入展示条目…",
+      "text": "模型与贴图全部就绪后才会显示成品画面。",
+      "meta": "LOADING · 载入中"
+    },
+    "error": {
+      "icon": "i-alert",
+      "title": "展示条目加载失败",
+      "text": "展示资源未能完成加载，未显示半成品；可重试当前条目，或返回目录重新选择。",
+      "meta": "ERROR · 加载失败",
+      "retry": { "label": "重试当前条目", "icon": "i-refresh" },
+      "catalog": { "label": "返回目录", "icon": "i-back" }
+    },
+    "missing": {
+      "icon": "i-alert",
+      "title": "展示模块未就绪",
+      "text": "未能加载展示模块入口；界面已保留错误态与重试入口，不会白屏。",
+      "meta": "MODULE UNAVAILABLE",
+      "retry": { "label": "重试加载展示模块", "icon": "i-refresh" },
+      "catalog": { "label": "返回目录", "icon": "i-back" }
+    },
+    "noItems": {
+      "icon": "i-cubes",
+      "title": "没有可展示的条目",
+      "text": "展示条目清单为空或加载失败，请返回目录并检查 display-items.json。",
+      "meta": "EMPTY · 暂无条目",
+      "catalog": { "label": "返回目录", "icon": "i-back" }
+    },
+    "detail": {
+      "subFallback": "编号 — · 展示条目",
+      "summaryFallback": "正在读取条目信息…",
+      "categoryLabel": "分类",
+      "idLabel": "编号",
+      "highlightsTitle": "亮点",
+      "switchLabel": "切换条目",
+      "switchPlaceholder": "选择展示条目",
+      "metaTitle": "条目元信息",
+      "fieldId": "条目编号",
+      "fieldCategory": "分类",
+      "fieldStatus": "展示状态",
+      "note": "拖拽旋转与滚轮缩放由展示模块处理；此处提供界面壳与控件映射（重置视角、缩放、切换条目、重试）。",
+      "reset": { "label": "重置视角", "icon": "i-reset" },
+      "catalog": { "label": "返回目录", "icon": "i-back" }
+    },
+    "hint": "拖拽旋转 · 滚轮缩放 · 双击复位（由展示模块处理）",
+    "dockAria": "展示操作坞",
+    "dock": {
+      "zoom-out": { "icon": "i-zoom", "label": "缩小", "toast": "已缩小一档（FOV 由展示模块调整）" },
+      "reset": { "icon": "i-reset", "label": "重置视角", "toast": "" },
+      "help": { "icon": "i-help", "label": "打开帮助", "action": "toggle-float" },
+      "primary": { "icon": "i-zoom", "label": "放大", "toast": "已放大一档（FOV 由展示模块调整）" }
+    },
+    "mobile": { "text": "条目信息 · 展示", "expand": "展开信息条", "collapse": "收起信息条" },
+    "float": {
+      "name": "帮助浮窗（占位）",
+      "eyebrow": "FLOAT 03 · 展示",
+      "text": "浮窗示例：无遮罩、不阻塞舞台操作；可用标题栏按钮折叠为紧凑标题条，再展开查看说明，也可按 Esc 或关闭按钮关闭。",
+      "ok": "知道了（占位）"
+    },
+    "toasts": {
+      "ready": "展示模块已就绪",
+      "resetDone": "已重置视角与 FOV",
+      "notReady": "展示模块尚未就绪，请稍候或重试",
+      "unavailable": "展示模块暂不可用"
+    },
+    "stageLabel": "展示渲染舞台（Three.js 画中画）"
+  }
+}

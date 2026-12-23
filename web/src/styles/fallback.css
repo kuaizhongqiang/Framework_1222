@@ -1,0 +1,28 @@
+/* 兜底：不支持 backdrop-filter 时将全部玻璃 / 半透明表面回退为不透明面，保证可读性。
+   评审外层 spec.css / overview.css 各自提供同名回退；此文件置于产品入口末尾以覆盖组件层。 */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel,
+  .tools,
+  .stage-badge,
+  .caption,
+  .dock,
+  .toast,
+  .hud-mobile-bar,
+  .welcome__corner,
+  .welcome__brand,
+  .stage-hint,
+  .deco-orbit__node,
+  .stage-marker {
+    background-color: var(--c-surface);
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .state-layer {
+    background: color-mix(in srgb, var(--c-shade) 72%, var(--c-transparent));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

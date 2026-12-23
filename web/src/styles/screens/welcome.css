@@ -1,0 +1,224 @@
+/* 屏幕：欢迎（welcome）
+   骨架取 v2_Js .screen--start（全屏舞台 + 居中主按钮 + 底部闪烁提示 + 右上角小控件）；
+   按阶段 2 边界去掉开场视频与白色收尾遮罩；整体为改造，标题/按钮文案为占位。
+   #90 修订：加入轨道节点、中央品牌徽章与图标特性胶囊，文案精简。 */
+
+.welcome__brand {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-scene-ui);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-bg-deep) 42%, var(--c-transparent));
+  backdrop-filter: blur(var(--glass-blur-xs));
+  -webkit-backdrop-filter: blur(var(--glass-blur-xs));
+}
+
+.welcome__orbit {
+  --deco-orbit-size: var(--orbit-size);
+}
+
+.welcome__content {
+  position: relative;
+  z-index: var(--z-scene-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--welcome-max-w);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.welcome__emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--welcome-emblem);
+  height: var(--welcome-emblem);
+  margin-bottom: var(--space-4);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 34%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in srgb, var(--c-brand) 28%, var(--c-transparent)) 0%,
+    color-mix(in srgb, var(--c-surface) 64%, var(--c-transparent)) 62%,
+    var(--c-transparent) 100%
+  );
+  box-shadow:
+    0 0 var(--space-8) color-mix(in srgb, var(--c-brand) 24%, var(--c-transparent)),
+    var(--shadow-1);
+}
+
+.welcome__emblem::before,
+.welcome__emblem::after {
+  content: '';
+  position: absolute;
+  border-radius: var(--radius-round);
+  pointer-events: none;
+}
+
+.welcome__emblem::before {
+  width: var(--welcome-emblem-ring);
+  height: var(--welcome-emblem-ring);
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-brand) 30%, var(--c-transparent));
+}
+
+.welcome__emblem::after {
+  width: var(--welcome-emblem-ring-inner);
+  height: var(--welcome-emblem-ring-inner);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-accent) 22%, var(--c-transparent));
+}
+
+.welcome__corner {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-scene-ui);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-bg-deep) 42%, var(--c-transparent));
+  backdrop-filter: blur(var(--glass-blur-xs));
+  -webkit-backdrop-filter: blur(var(--glass-blur-xs));
+}
+
+.welcome__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 22%, var(--c-transparent));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-brand-soft) 55%, var(--c-transparent));
+  color: var(--c-brand);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.welcome__title {
+  color: var(--c-text-1);
+  font-size: calc(var(--fs-28) + var(--fs-12));
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  text-shadow: 0 var(--bw-1) var(--space-2) color-mix(in srgb, var(--c-bg) 50%, var(--c-transparent));
+}
+
+.welcome__subtitle {
+  max-width: var(--prose-w);
+  color: var(--c-text-2);
+  font-size: var(--fs-14);
+  line-height: var(--lh-loose);
+}
+
+.welcome__enter {
+  min-width: var(--welcome-btn-w);
+  margin-top: var(--space-2);
+}
+
+/* 阶段 3 新增：欢迎页主次按钮并排（主按钮进入目录、次按钮进入登录占位）。 */
+.welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.welcome__actions .welcome__enter {
+  margin-top: 0;
+}
+
+.welcome__secondary {
+  min-width: var(--welcome-btn-w);
+}
+
+.welcome__enter .icon {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.welcome__enter:hover .icon {
+  transform: translateX(var(--space-1));
+}
+
+.welcome__features {
+  margin-top: var(--space-1);
+}
+
+.welcome__hint {
+  position: absolute;
+  bottom: var(--welcome-hint-bottom);
+  left: 50%;
+  z-index: var(--z-scene-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: var(--welcome-hint-w);
+  padding: var(--space-1) var(--space-4);
+  transform: translateX(-50%);
+  border: var(--bw-1) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-bg) 64%, var(--c-transparent));
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  letter-spacing: var(--ls-wide);
+  text-align: center;
+  text-shadow: 0 var(--bw-1) var(--space-3) color-mix(in srgb, var(--c-bg) 70%, var(--c-transparent));
+  animation: hint-pulse var(--dur-pulse) var(--ease-standard) infinite;
+}
+
+.welcome__hint .icon {
+  color: var(--c-brand);
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: var(--hint-pulse-min);
+  }
+}
+
+@media (max-height: 700px) {
+  .welcome__hint {
+    bottom: var(--space-4);
+  }
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .mockup--welcome .screen {
+    flex-direction: column;
+    padding: var(--pad);
+  }
+
+  .welcome__content {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 0;
+    padding: var(--space-6) 0 0;
+  }
+
+  .welcome__hint {
+    position: static;
+    width: 100%;
+    max-width: var(--welcome-max-w);
+    margin-top: var(--space-4);
+    transform: none;
+  }
+}

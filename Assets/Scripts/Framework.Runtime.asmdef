@@ -1,3 +1,6 @@
 {
-	"name": "Framework.Runtime"
+	"name": "Framework.Runtime",
+	"references": [
+		"Unity.InputSystem"
+	]
 }

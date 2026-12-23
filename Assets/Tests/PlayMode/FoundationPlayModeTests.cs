@@ -4,6 +4,7 @@ using Framework.Runtime.Foundation;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -62,7 +63,7 @@ namespace Framework.Tests.PlayMode
             var eventSystem = _root.GetComponentInChildren<EventSystem>(true);
             Assert.IsNotNull(eventSystem);
             Assert.AreEqual(_root.transform, eventSystem.transform.parent);
-            Assert.IsNotNull(eventSystem.GetComponent<StandaloneInputModule>());
+            Assert.IsNotNull(eventSystem.GetComponent<InputSystemUIInputModule>());
 
             // 配置读取与缓存
             var data = _root.GetService<IDataService>();

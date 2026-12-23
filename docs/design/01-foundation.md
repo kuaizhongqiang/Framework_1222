@@ -3,7 +3,7 @@
 - 读者：项目负责人、阶段 1 实施 agent、后续阶段（2–8）实施 agent、方案审查 agent 与 PR 评审者
 - 类型：实施方案（阶段 1 详细方案）；把 #19 与已关闭决策 issue 的已拍板口径细化为可执行步骤、接口契约与验收方法，不新增已拍板技术决策
 - 权威范围：已拍板口径以 [GitHub #19 首轮实施方案（简版）](https://github.com/kuaizhongqiang/Framework_1222/issues/19) 正文及 2026-12-22 Owner 评论、已关闭决策 issue #4–#10、#12–#18、负责人 2026-12-22 口述补充（F-12，见 §2.1）为准；总体编排见 [总体方案](00-overall-plan.md)，审查判据见 [审查阶段方案](99-review-stage-plan.md)，原始职责见 [requirement.md](../raw/requirement.md) §底座。文中标注“已拍板”的内容来自上述 issue 与负责人口述补充；标注“拟定”的接口签名、数据结构、目录约定、场景/预制体路径与命名、组件字段、默认值与键名均为本方案提出的实现默认，须经 R0 方案审查并在实现首次改动时确认，不代表负责人已拍板
-- 状态：2026-12-23，v1.2；阶段 1 底座已实施（首轮、#78 服务基类/生命周期/静态门面返工、#80 场景切换与常驻结构修正）；验证结果与未验证项见 §5
+- 状态：2026-12-23，v1.3；阶段 1 底座已实施（首轮、#78 服务基类/生命周期/静态门面返工、#80 场景切换与常驻结构修正、#82 输入服务接入新 Input System）；验证结果与未验证项见 §5
 - 适用平台：Windows / WebGL（现阶段不做 VR，唯一运行技术栈按 WebGL 路线；Electron Windows EXE 壳由阶段 4 交付，与远程 Web 共用同一份 Web/WebGL 内容）
 - 不适用范围：VR 的 Unity UI（WebGL/Windows 走 Web UI）；`assistant/` 首版实现；UI Mockup 与界面模块；展示、步骤、漫游、电路接线、电路解算、机械装配等业务模块；`web/` Vite 壳、`desktop/` Electron 壳与 WebGL 构建发布（阶段 4）；电路瞬态与示波器；Demo 题材、场景内容与业务数据 schema（#19 明示进入对应阶段再定）
 - 依赖：#19 与 #4–#10、#12–#18；[总体方案](00-overall-plan.md)、[审查阶段方案](99-review-stage-plan.md)；[原始需求](../raw/requirement.md) §底座；[初步调研报告](../research/01-initial-research.md)、[参考项目复用调研](../research/02-reference-reuse.md)；根 [AGENTS.md](../../AGENTS.md)、[docs/AGENTS.md](../AGENTS.md)、[docs/design/AGENTS.md](AGENTS.md)、[Assets/Scripts/AGENTS.md](../../Assets/Scripts/AGENTS.md)；当前 `Assets/Scripts/Framework.Runtime.asmdef` 与 `Packages/manifest.json`、`Packages/packages-lock.json`
@@ -20,7 +20,7 @@
 
 - `Assets/Scripts/` 只有 `Framework.Runtime.asmdef`（程序集名 `Framework.Runtime`）与 `AGENTS.md`，没有任何 `.cs`、没有测试程序集、没有已定目录分层（`../research/01-initial-research.md` §3.3）。
 - 场景只有 `Assets/Scenes/SampleScene.scene`；`Assets/StreamingAssets/` 目前不存在，`Assets/StreamingAssets/Data/framework-config.json` 也不存在。
-- `Packages/manifest.json` 已声明 `com.unity.test-framework` `1.1.33`，但没有测试 asmdef；未声明 Cinemachine、Input System、Addressables、Highlight。`Packages/packages-lock.json` 中 `com.unity.nuget.newtonsoft-json` 只是 `com.coplaydev.unity-mcp` 的传递依赖（depth 1），未在 `manifest.json` 直接声明。
+- `Packages/manifest.json` 已声明 `com.unity.test-framework` `1.1.33`，但没有测试 asmdef；2026-12-23 按 #5 与负责人确认接入 Input System（`com.unity.inputsystem` `1.14.4-t1`，见 #82）；未声明 Cinemachine、Addressables、Highlight。`Packages/packages-lock.json` 中 `com.unity.nuget.newtonsoft-json` 只是 `com.coplaydev.unity-mcp` 的传递依赖（depth 1），未在 `manifest.json` 直接声明。
 - `web/`、`cli/`、`assistant/` 只有占位 `AGENTS.md`；`desktop/` 尚不存在（阶段 4 建立）。
 - 本文件是方案，不是实现；上述缺口均需在通过 R0 后，由阶段 1 实现任务按流程补齐。
 
@@ -38,7 +38,7 @@
 - 不编造 #19 明示“进对应阶段再定”的 Demo 内容、业务数据 schema 与业务模块拆分。
 - 不实现 `web/` Vite 壳、`desktop/` Electron 壳、WebGL 构建发布与站点 URL 映射（阶段 4 负责，阶段 1 只给数据根、相对路径与开关契约）。
 - 不实现 `assistant/`（#12/#19 首版不实现）。
-- 不安装或定版第三方包（#5）；不引入未经确认的新程序集名称，不改 `Framework.Runtime` asmdef 名称。
+- 除负责人确认接入的 Input System 外，不安装或定版其他第三方包（#5）；不引入未经确认的新程序集名称，不改 `Framework.Runtime` asmdef 名称。
 - 不创建 `TODO`/`DECISION`/`ROADMAP` 类过程台账，不新增业务数据文件。
 
 ## 2. 已拍板口径与来源
@@ -48,7 +48,7 @@
 | 编号 | 来源 | 已拍板内容 | 对阶段 1 的约束 |
 | --- | --- | --- | --- |
 | F-01 | #4、#19 | 现阶段不做 VR；Windows 与 WebGL 基本同一件事，按 WebGL 路线走；界面与运行目标以 WebGL 为准 | 底座服务只面向 Windows / WebGL，不实现 VR 的 Unity UI 分支（WebGL/Windows 走 Web UI）；JS-bridge 只走 WebGL/Chromium 路线 |
-| F-02 | #5、#19 | 第三方包版本由实现侧后续选定，以能编译通过为准；当前不安装、不定版 | 本方案不写死 Cinemachine、Input System、Addressables、JSON 库版本；实施时若需装包，按 #5 选型并同批更新 `manifest.json` 与由 Unity 生成的 `packages-lock.json` |
+| F-02 | #5、#19、#82 | 第三方包版本由实现侧后续选定，以能编译通过为准；当前不安装、不定版（2026-12-23 负责人确认新 Input System，按本授权接入 `com.unity.inputsystem` `1.14.4-t1`，见 #82） | 本方案不写死 Cinemachine、Addressables、JSON 库版本；实施时若需装包，按 #5 选型并同批更新 `manifest.json` 与由 Unity 生成的 `packages-lock.json` |
 | F-03 | #6、#13、#19 | 权威数据源唯一为 `Assets/StreamingAssets/Data/`；文件名英文小写；UTF-8 JSON；顶层 `schemaVersion`；`schemaVersion` 由技术侧拟定并在加载时校验 | 阶段 1 按此建立数据文件规范、校验与加载接口；具体数值与文件拆分由技术侧拟定，不在本方案宣称已由负责人定值 |
 | F-04 | #13、#19 | Unity 与 Web 共读同一相对路径/发布源；Web 发布时把同一份 StreamingAssets 映射为站点 URL，不做第二份真源；运行期对 StreamingAssets 只读，用户数据/保存/缓存写 `PlayerPrefs` / `IndexedDB` 等可写位置 | 数据服务不提供对 StreamingAssets 的写接口；发布映射由阶段 4 实现；阶段 1 保证相对路径与只读契约可被两端共用 |
 | F-05 | #7、#12、#19 | CLI 走 Rehab 路线：Node HTTP CLI 服务 + Unity 轮询客户端；默认不启动；拟定的单个配置开关值 `WebConfig.cliEnabled = false`（拟定位置 `Assets/StreamingAssets/Data/framework-config.json`）是唯一启用条件，打包前后改值即可开关 | 阶段 1 定义配置开关与 Unity 侧服务契约；`cliEnabled` 的键名/路径/嵌套结构均为拟定，#7/#12/#13 未定稿；不得写入其他并行开关 |
@@ -81,7 +81,9 @@
 - 场景与预制体（#80 修正后终态）：`Assets/Scenes/0_Setup.unity`（根 `0_Setup` 下含 `FoundationServices` 预制体实例）；`Assets/Scenes/1_MainContent.unity`（根 `1_MainContent` 仅业务对象）；`Assets/Prefabs/Foundation/FoundationServices.prefab`（根物体挂齐八项服务组件与 `FoundationRoot`，子物体 `MainCamera` 与 `EventSystem`）；均由 Unity 编辑器 API 创建/修改并生成配对 `.meta`。原 `Assets/Scenes/SampleScene.scene` 已按负责人要求移除并在同批清理全部引用。
 - 常驻与启动切换（#80 修正后终态）：`FoundationRoot` 在 `Awake` 脱离启动场景根并对 `FoundationServices` 物体调用 `DontDestroyOnLoad`，不再保留 `keepAliveAcrossScenes` 开关；启动协程按序初始化八项服务并应用配置后，Additive 加载 `1_MainContent` → `ISceneService.SetActiveScene("1_MainContent")` → `ISceneService.UnloadAsync("0_Setup")`，最后进入 `Running`。Build Settings 仅登记 `0_Setup`、`1_MainContent`。
 - 受控入口：`FoundationServices.Get<T>()` / `TryGet<T>()` / `Require<T>()` / `IsReady<T>()`，兼容 `FoundationRoot.Current`、`FoundationRoot.Services`、`FoundationRoot.GetService<T>()`；初始化顺序由各服务的 `InitializationOrder`（10/20/30/40/50/60/70/80）决定，退出时逆序 `Shutdown`（#78 返工后已删除 `FoundationRoot.ServiceOrder` 与 `BindDependencies()`）；所有成员按「序列化参数 → 公开参数 → 私有参数 → 常量 → 事件 → 生命周期 → 静态方法 → 私有方法 → 公开方法 → 工具方法」的 Unity 写作顺序排布。
-- 测试程序集 `Framework.Tests.EditMode`、`Framework.Tests.PlayMode` 与手动协程泵 `CoroutinePump` 已落盘；CLI 线协议/端口/鉴权及第三方包接入仍按 §6.2 保持未决，未写死。
+- 测试程序集 `Framework.Tests.EditMode`、`Framework.Tests.PlayMode` 与手动协程泵 `CoroutinePump` 已落盘；CLI 线协议/端口/鉴权及其余第三方包接入仍按 §6.2 保持未决，未写死（2026-12-23 Input System 已按 #82 接入，见下）。
+
+**输入后端接入（2026-12-23，[issue #82](https://github.com/kuaizhongqiang/Framework_1222/issues/82)）**：负责人确认采用新 Input System。`Packages/manifest.json` / `packages-lock.json` 声明 `com.unity.inputsystem` `1.14.4-t1`；`ProjectSettings.asset` 的 `activeInputHandler` 切到 `2`（Both，启用新输入后端）；`FoundationServices.prefab` 的 `EventSystem` 由 `StandaloneInputModule` 切换为 `InputSystemUIInputModule`；`Framework.Runtime.asmdef` 增加 `Unity.InputSystem` 引用；`FoundationInputService` 默认适配器改为 `InputSystemPollSource`（读取 `Mouse.current` / `Keyboard.current` 并映射到既有 `PointerSnapshot` / `KeyboardSnapshot` 与 `KeyCode` 契约，不再调用旧 `UnityEngine.Input`）；其余 Cinemachine、Addressables、Highlight、JSON 库仍未安装、未定版。
 
 **阶段 1 返工确认（2026-12-23，[issue #78](https://github.com/kuaizhongqiang/Framework_1222/issues/78)）**：针对首轮实现中「服务无抽象/泛型基类、生命周期管理不完整、调用方缺少零场景搜索的服务获取入口」三项问题，按负责人确认的同批返工调整以下实现形态（§2.2 第 2 条与 §3.0、§3.3 随之更新，既有八项服务接口语义、协程口径与 F-12 场景分层不变）：
 - 新增 `FoundationServiceBase<TContract> : MonoBehaviour, IFoundationService`（`TContract : class, IFoundationService`），统一实现状态机、`Initialize`/`Shutdown` 幂等模板方法、受跟踪服务协程与清理动作、日志门面与 Unity 生命周期；八项服务改为 `FoundationServiceBase<I*Service>, I*Service` 的非泛型具体子类（C# 不允许直接从类型参数继承，故具体子类保留接口声明），删除各服务重复的 `_initialized`、`OnDestroy`、状态标记与事件解绑样板。
@@ -92,7 +94,7 @@
 - `FoundationRoot` 在 `Awake` 中先解除与 `0_Setup` 根物体的父子关系，再对 `FoundationServices` 物体调用 `DontDestroyOnLoad`（同时带上其子物体 `MainCamera` 与 `EventSystem`）；删除 `keepAliveAcrossScenes` 字段。启动成功应用配置后 Additive 加载 `1_MainContent`，将其设为活动场景后卸载 `0_Setup`；内容场景加载失败时不卸载 `0_Setup` 并记录 `StartupError`。
 - `ISceneService` 新增 `SetActiveScene(string sceneKey)`（已为活动场景时幂等返回成功；未知键/未加载/切换失败返回类型化错误）；`UnloadAsync` 成功后场景状态回到 `Idle`；默认登记移除 `SampleScene`，仅登记 `0_Setup` 与 `1_MainContent`。
 - `FoundationCameraService` 初始化时优先扫描自身常驻根（`transform.root`）再扫描已加载场景，并按实例去重，确保 `MainCamera` 作为常驻子物体时被正确识别且不重复创建相机/AudioListener。
-- 预制体新增子物体 `MainCamera`（`Camera` + `AudioListener` + `UniversalAdditionalCameraData`，tag `MainCamera`）与 `EventSystem`（`EventSystem` + `StandaloneInputModule`）；`0_Setup` 场景移除独立 `Main Camera`；`EditorBuildSettings` 仅保留 `0_Setup` 与 `1_MainContent`；`Assets/Scenes/SampleScene.scene` 及 `.meta` 删除。
+- 预制体新增子物体 `MainCamera`（`Camera` + `AudioListener` + `UniversalAdditionalCameraData`，tag `MainCamera`）与 `EventSystem`（`EventSystem` + `InputSystemUIInputModule`，2026-12-23 #82 由 `StandaloneInputModule` 切换）；`0_Setup` 场景移除独立 `Main Camera`；`EditorBuildSettings` 仅保留 `0_Setup` 与 `1_MainContent`；`Assets/Scenes/SampleScene.scene` 及 `.meta` 删除。
 
 ## 3. 详细方案
 
@@ -117,7 +119,7 @@
 
 **服务预制体（拟定路径 `Assets/Prefabs/Foundation/FoundationServices.prefab`）**：
 
-- 预制体根物体 `FoundationServices` 为空 GameObject（Transform 与挂载组件，不含业务模型或渲染内容），挂八项服务的 MonoBehaviour 实现（数据、相机、输入、资产、音频、场景、CLI、JS-bridge）与 `FoundationRoot` 组合根；其子物体包含唯一的主相机 `MainCamera`（`Camera` + `AudioListener` + `UniversalAdditionalCameraData`，tag `MainCamera`）与 UI 输入所需的 `EventSystem`（`EventSystem` + `StandaloneInputModule`）。
+- 预制体根物体 `FoundationServices` 为空 GameObject（Transform 与挂载组件，不含业务模型或渲染内容），挂八项服务的 MonoBehaviour 实现（数据、相机、输入、资产、音频、场景、CLI、JS-bridge）与 `FoundationRoot` 组合根；其子物体包含唯一的主相机 `MainCamera`（`Camera` + `AudioListener` + `UniversalAdditionalCameraData`，tag `MainCamera`）与 UI 输入所需的 `EventSystem`（`EventSystem` + `InputSystemUIInputModule`，见 #82）。
 - 每项服务实现既有 `I*Service` 接口与 `IFoundationService`，对应组件实例自身持有本服务的数据、缓存、订阅与协程（数据自持）；服务之间通过接口注入协作，不通过 `FindObjectOfType` 相互发现，不 `new` 出第二份服务实例。
 - 调用方经静态服务门面 `FoundationServices.Get<T>()` / `TryGet<T>()` / `Require<T>()` / `IsReady<T>()` 按接口类型或具体类型 O(1) 获取服务（服务在 `Awake` 自注册、`OnDestroy` 自注销，无需 `FindObjectOfType` / `FindGameObject`），亦可经 `FoundationRoot.Current.GetService<T>()`（转调同一门面）或初始化时的接口注入获取；`FoundationRoot.Services` 仍提供按初始化顺序排列的只读服务列表。
 - Inspector 只暴露最小必需引用（如可注入日志门面、数据根/资产根或配置引用），不摆放业务对象引用；具体字段名、类型与可见性为拟定。
@@ -380,9 +382,9 @@ public readonly struct InteractionEvent
 }
 ```
 
-- 行为约定（拟定）：`CameraControlSuite` 取值为 `None`/`Fps`/`Focus`/`Third`，同一时刻仅一个套件生效，切换时旧套件先释放；输入后端（旧 Input Manager 或 Input System）经内部适配器隔离，包选型按 #5 在实现时决定；`IInteractable` 注册按 ID 去重，未注册对象不收到事件；轮询在 Unity `Update` 驱动。`InteractionEvent` 成员固定为 `Kind`、`Target`（`IInteractable`，无命中为 `null`；目标 ID 经 `Target?.InteractableId` 获取，不另设独立 ID 字段）与 `ScreenPosition`；`InteractionKind` 为 `PointerDown`/`PointerUp`/`Click`（拟定，覆盖后续步骤条件与接线对“按下/点击”的消费需求）。去重规则：每个交互只构造一个 `InteractionEvent`；命中已注册目标时，先同步调用 `Target.OnInteraction(evt)` 一次，再向 `Interaction` 订阅者广播同一事件一次（两个出口各一次、同一事件，无第二轮补发）；未命中时不调用 `OnInteraction`，仅向 `Interaction` 订阅者广播一次 `Target = null` 的事件；约定目标组件只处理 `OnInteraction`、全局观察者只订阅 `Interaction`，不得对同一交互在两个出口重复计数。不提供独立 Drag 事件：拖拽（按下起点、移动位置、释放落点）由业务层用 `PointerSnapshot` 的屏幕坐标与本帧按下/松开查询 + `TryPickInteractable` 组合实现（阶段 6 接线拖拽、阶段 5 拖拽条件同此口径）；若后续确需独立 Drag 事件，按 §4.3 契约变更规则同批增补。`PointerSnapshot` 提供屏幕坐标与本帧按下/松开查询；主相机射线拾取由输入服务统一实现并内部使用 `ICameraService.MainCamera`，后续业务（如步骤条件的 Drag 落点、工具二次点击）只调用 `TryPickInteractable`，不自写第二份射线。FPS/Focus 参考 1130/VRF/MCV 线索但需剥离 Starter Assets 等许可未知内容与业务耦合，不默认复制。
+- 行为约定（拟定）：`CameraControlSuite` 取值为 `None`/`Fps`/`Focus`/`Third`，同一时刻仅一个套件生效，切换时旧套件先释放；输入后端经内部适配器隔离；负责人 2026-12-23 确认采用新 Input System（`com.unity.inputsystem` `1.14.4-t1`，见 #82），默认适配器 `InputSystemPollSource` 读取 `Mouse.current` / `Keyboard.current` 并映射为既有 `PointerSnapshot` / `KeyboardSnapshot`（`KeyCode`），不向业务暴露 Input System 类型；`IInteractable` 注册按 ID 去重，未注册对象不收到事件；轮询在 Unity `Update` 驱动。`InteractionEvent` 成员固定为 `Kind`、`Target`（`IInteractable`，无命中为 `null`；目标 ID 经 `Target?.InteractableId` 获取，不另设独立 ID 字段）与 `ScreenPosition`；`InteractionKind` 为 `PointerDown`/`PointerUp`/`Click`（拟定，覆盖后续步骤条件与接线对“按下/点击”的消费需求）。去重规则：每个交互只构造一个 `InteractionEvent`；命中已注册目标时，先同步调用 `Target.OnInteraction(evt)` 一次，再向 `Interaction` 订阅者广播同一事件一次（两个出口各一次、同一事件，无第二轮补发）；未命中时不调用 `OnInteraction`，仅向 `Interaction` 订阅者广播一次 `Target = null` 的事件；约定目标组件只处理 `OnInteraction`、全局观察者只订阅 `Interaction`，不得对同一交互在两个出口重复计数。不提供独立 Drag 事件：拖拽（按下起点、移动位置、释放落点）由业务层用 `PointerSnapshot` 的屏幕坐标与本帧按下/松开查询 + `TryPickInteractable` 组合实现（阶段 6 接线拖拽、阶段 5 拖拽条件同此口径）；若后续确需独立 Drag 事件，按 §4.3 契约变更规则同批增补。`PointerSnapshot` 提供屏幕坐标与本帧按下/松开查询；主相机射线拾取由输入服务统一实现并内部使用 `ICameraService.MainCamera`，后续业务（如步骤条件的 Drag 落点、工具二次点击）只调用 `TryPickInteractable`，不自写第二份射线。FPS/Focus 参考 1130/VRF/MCV 线索但需剥离 Starter Assets 等许可未知内容与业务耦合，不默认复制。
 - 生命周期：`Initialize` 创建后端适配与输入状态；运行期维护注册表与套件；`Shutdown` 取消所有交互物注册、停用套件与订阅。
-- 最小验证：注入假输入源后，注册/注销；一次命中交互产生同一 `InteractionEvent`，`OnInteraction` 与 `Interaction` 各一次且 `Target`/`Kind`/`ScreenPosition` 正确，未命中仅广播 `Target=null` 一次；鼠标/键盘状态快照映射；套件互斥切换；真实 Input System 包适配与设备输入在选包接入后验证，当前未验证。
+- 最小验证：注入假输入源后，注册/注销；一次命中交互产生同一 `InteractionEvent`，`OnInteraction` 与 `Interaction` 各一次且 `Target`/`Kind`/`ScreenPosition` 正确，未命中仅广播 `Target=null` 一次；鼠标/键盘状态快照映射；套件互斥切换；真实 Input System 包适配已按 #82 接入，由 `InputSystemPollSource` 的 EditMode 设备测试与 PlayMode 启动验证覆盖；真实物理设备输入未单独验证。
 
 #### 3.4.4 资产服务（Asset）
 
@@ -595,20 +597,20 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 
 ## 5. 验收标准与验证方法
 
-> 状态声明（2026-12-23 更新）：下表为验收判据；实际执行结果记录于阶段 1 PR 正文与关联 issue（#22/#23/#24/#27/#28、返工 #78、场景流程修正 #80）。`node .github/scripts/check.mjs` 通过；Unity 编辑器刷新编译 Console 0 错误；EditMode 22/22 通过、PlayMode 2/2 通过（#80 后复跑）；WebGL 浏览器真实桥/CLI 联调、Cinemachine/Input System/AA/AB 第三方包接入仍按 A1/A3/T-PKG-01 标为未验证，补验条件见 §5.3 与 §6.2。
+> 状态声明（2026-12-23 更新）：下表为验收判据；实际执行结果记录于阶段 1 PR 正文与关联 issue（#22/#23/#24/#27/#28、返工 #78、场景流程修正 #80、Input System 接入 #82）。`node .github/scripts/check.mjs` 通过；Unity 编辑器刷新编译 Console 0 错误；EditMode 23/23 通过、PlayMode 2/2 通过（#82 后复跑）；Input System（`com.unity.inputsystem` `1.14.4-t1`）已按 #82 接入并验证编译与 EditMode/PlayMode；WebGL 浏览器真实桥/CLI 联调、Cinemachine/AA/AB 第三方包接入仍按 A1/A3/T-PKG-01 标为未验证，补验条件见 §5.3 与 §6.2。
 
 ### 5.1 验收标准（对应 #19“底座接口/数据结构/最小验证可跑”）
 
 | 编号 | 验收项 | 通过判据 |
 | --- | --- | --- |
-| A1 | 八项服务契约与核心实现 | `Assets/Scripts/Foundation/` 中八项服务均有接口契约与可编译核心实现；Unity 内部 C# 异步接口与实现均按协程口径（`IEnumerator` + `CoroutineOperation<T>`/`StartCoroutine`/可泵送调度），无 `Task`/`async-await`/`CancellationToken` 异步实现（F-11、R-C32）；依赖第三方包的部分（Cinemachine、Input System、AA/AB）按 #5 选型并在 Unity 编译通过后接入，未接入/未验证项标注清楚，不得冒充已完成；`Framework.Runtime` 程序集名未改 |
+| A1 | 八项服务契约与核心实现 | `Assets/Scripts/Foundation/` 中八项服务均有接口契约与可编译核心实现；Unity 内部 C# 异步接口与实现均按协程口径（`IEnumerator` + `CoroutineOperation<T>`/`StartCoroutine`/可泵送调度），无 `Task`/`async-await`/`CancellationToken` 异步实现（F-11、R-C32）；Input System 已按 #82 接入（`com.unity.inputsystem` `1.14.4-t1`，Unity 编译与 EditMode/PlayMode 通过）；Cinemachine、AA/AB 等其余第三方包按 #5 选型并在 Unity 编译通过后接入，未接入/未验证项标注清楚，不得冒充已完成；`Framework.Runtime` 程序集名未改 |
 | A2 | 数据契约 | 数据根、UTF-8 JSON、英文小写文件名与子目录段、顶层 `schemaVersion` 加载校验及与业务原生 `schema` 的共存/包装规则、运行期只读、用户数据写可写存储均有实现与测试；`framework-config.json`（拟定路径）存在且 `schemaVersion` 与 `webConfig.cliEnabled=false` 可加载（`GetWebConfigAsync` 协程操作完成后 `Result` 为类型化结果）；无第二份数据源、无 StreamingAssets 写接口 |
 | A3 | CLI 口径 | `ICliService` 默认 `Disabled`；唯一启用条件为 `WebConfig.cliEnabled`（`ApplyConfig` 注入的 `GetWebConfigAsync` 结果为 `Ok` 且 `Value.cliEnabled` 同时满足）；`Assets/Scripts/` 无本地进程启动调用与 `Task`/`async-await`；阶段 1 交付 Unity 客户端/开关/契约，阶段 4 按阶段 1 契约在 `cli/` 实现 Node 服务端并做宿主适配（协议拍板后）；纯浏览器不拉起进程、Electron 宿主负责生命周期的边界在本文件与实现中一致；未决协议未写死 |
 | A4 | 底座纯净性 | 未引入业务模块、业务数据 schema、Demo 内容、UI/展示/步骤/接线/解算/装配代码；小件仅限通用最小件（EventBus、对象池、JSON/文本 IO 等）且有来源/许可记录，未扩成“基础模块” |
 | A5 | 最小验证可跑 | §5.3 测试清单中标记为阶段 1 可执行的 EditMode 测试在 Unity Test Runner 运行并通过（协程操作由手动协程泵驱动）；PlayMode/集成项在 Unity 可用时执行并留证；未执行项逐条标“未验证”与补验条件 |
 | A6 | Unity 编译与 Console | 编辑器刷新/导入后 Console 无新增编译错误，`.meta` 由 Unity 生成且配对；未实机验证前不得写通过 |
 | A7 | 门禁与流程 | 本地 `node .github/scripts/check.mjs` 通过，PR `static-gate` 绿色，PR 关联 issue 并写明验证证据；R1 阶段退出审查按 [审查阶段方案](99-review-stage-plan.md) 通过后进入阶段 2 |
-| A8 | 场景结构与生命周期 | 按 §3.0 由 Unity 编辑器/MCP 生成/修改并经检查：`Assets/Scenes/0_Setup.unity` 与 `Assets/Scenes/1_MainContent.unity` 存在，`0_Setup` 根对象 `0_Setup` 挂载 `FoundationServices` 预制体实例，`1_MainContent` 根对象 `1_MainContent` 只放业务对象、不挂服务组件；`FoundationServices.prefab` 根物体挂齐八项服务组件与 `FoundationRoot`，子物体含 `MainCamera`（Camera + AudioListener，tag `MainCamera`）与 `EventSystem`（EventSystem + StandaloneInputModule）；八项服务继承 `FoundationServiceBase<I*Service>`、自身持有数据/缓存/订阅/协程，经 `FoundationServices.Get<T>()`（或 `FoundationRoot.Current.GetService<T>()`）按接口零场景搜索获取；状态机 `Created → Initializing → Ready → ShuttingDown → Disposed`（含 `Failed`）、幂等 `Initialize`/`Shutdown`、启动异常隔离与逆序单次 `Shutdown`、受跟踪协程停止与清理动作生效；`FoundationRoot` 脱离 `0_Setup` 场景根并对 `FoundationServices` 执行 `DontDestroyOnLoad`，初始化完成后 Additive 加载并激活 `1_MainContent`、卸载 `0_Setup`，`MainCamera`/`EventSystem` 随常驻物体保留且唯一；`1_MainContent` 切换/重载不丢服务数据；Build Settings 仅登记 `0_Setup`/`1_MainContent`，不残留 `SampleScene`；PlayMode 场景加载验证通过（#80 后已执行） |
+| A8 | 场景结构与生命周期 | 按 §3.0 由 Unity 编辑器/MCP 生成/修改并经检查：`Assets/Scenes/0_Setup.unity` 与 `Assets/Scenes/1_MainContent.unity` 存在，`0_Setup` 根对象 `0_Setup` 挂载 `FoundationServices` 预制体实例，`1_MainContent` 根对象 `1_MainContent` 只放业务对象、不挂服务组件；`FoundationServices.prefab` 根物体挂齐八项服务组件与 `FoundationRoot`，子物体含 `MainCamera`（Camera + AudioListener，tag `MainCamera`）与 `EventSystem`（EventSystem + InputSystemUIInputModule，见 #82）；八项服务继承 `FoundationServiceBase<I*Service>`、自身持有数据/缓存/订阅/协程，经 `FoundationServices.Get<T>()`（或 `FoundationRoot.Current.GetService<T>()`）按接口零场景搜索获取；状态机 `Created → Initializing → Ready → ShuttingDown → Disposed`（含 `Failed`）、幂等 `Initialize`/`Shutdown`、启动异常隔离与逆序单次 `Shutdown`、受跟踪协程停止与清理动作生效；`FoundationRoot` 脱离 `0_Setup` 场景根并对 `FoundationServices` 执行 `DontDestroyOnLoad`，初始化完成后 Additive 加载并激活 `1_MainContent`、卸载 `0_Setup`，`MainCamera`/`EventSystem` 随常驻物体保留且唯一；`1_MainContent` 切换/重载不丢服务数据；Build Settings 仅登记 `0_Setup`/`1_MainContent`，不残留 `SampleScene`；PlayMode 场景加载验证通过（#80 后已执行） |
 
 ### 5.2 验证层次与方法
 
@@ -638,6 +640,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | T-IN-02 | 鼠标/键盘状态快照映射 | EditMode | 假输入源状态映射正确 |
 | T-IN-03 | 相机控制套件互斥切换 | EditMode | 仅一个套件生效，旧套件释放 |
 | T-IN-04 | 主指针本帧按下/松开查询与共享主相机射线拾取、拖拽组合口径 | EditMode | 假输入源与主相机下查询准确；拾取结果与已注册交互物一致；拖拽由 `PointerSnapshot` + `TryPickInteractable` 在业务层组合，输入服务无独立 Drag 事件 |
+| T-IN-05 | 新 Input System 适配器设备快照映射（`InputSystemPollSource`） | EditMode | 无设备时返回空快照不抛异常；InputTestFixture 添加 Mouse/Keyboard 后位置、本帧按下/松开、保持与 `KeyCode` 映射正确（#82 已实现并通过） |
 | T-AS-01 | 资产加载/共享引用/释放/事件顺序/泄漏检查 | EditMode | 手动泵驱动 `LoadAsync` 协程完成后，引用归零卸载，事件顺序符合约定，重复释放报错 |
 | T-AS-02 | 资产缺失失败与错误事件 | EditMode | 手动泵驱动协程完成后返回类型化错误并派发失败事件；取消返回 `ERR_OPERATION_CANCELLED` |
 | T-AU-01 | 音频播放/暂停/恢复/停止状态机与事件 | EditMode | 状态与事件按约定一致 |
@@ -645,7 +648,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | T-SC-01 | 场景状态机、事件、注册/注销/未知场景、并发请求拒绝、设为活动场景 | EditMode | 手动协程泵驱动 `LoadAsync`/`UnloadAsync`/`SwitchAsync` 协程；状态转换正确（卸载成功后回到 `Idle`）；最小配置默认登记 `0_Setup`、`1_MainContent` 且不含 `SampleScene`；重复登记与未知键报错；`SetActiveScene` 未知键/未加载返回类型化错误；并发返回 `ERR_SCENE_BUSY`；取消返回 `ERR_OPERATION_CANCELLED`（已实现并通过） |
 | T-SC-02 | 场景注册表与内容场景切换 | PlayMode | 默认注册表仅含 `0_Setup`/`1_MainContent`，加载 `SampleScene` 返回 `ERR_SCENE_UNKNOWN_KEY`；启动后 `1_MainContent` 为活动场景，`SetActiveScene` 幂等；`SwitchAsync` 重载后常驻服务不重建（已实现并通过） |
 | T-SET-01 | `0_Setup`/`1_MainContent` 场景存在且层级正确 | 编辑器/MCP 检查 + PlayMode | `Assets/Scenes/0_Setup.unity` 根对象 `0_Setup` 下挂 `FoundationServices` 预制体实例（无独立 `Main Camera`）；`Assets/Scenes/1_MainContent.unity` 根对象 `1_MainContent` 只放业务对象、不挂底座服务组件；`SampleScene` 已移除（已检查） |
-| T-SET-02 | `FoundationServices.prefab` 挂齐八项服务组件、`FoundationRoot` 及 `MainCamera`/`EventSystem` 子物体 | 编辑器/MCP 检查 | 预制体 `Assets/Prefabs/Foundation/FoundationServices.prefab` 根物体挂八项服务组件与 `FoundationRoot` 各恰一份；子物体 `MainCamera`（Camera + AudioListener + URP 相机数据，tag `MainCamera`）与 `EventSystem`（EventSystem + StandaloneInputModule）；不含业务内容（已检查） |
+| T-SET-02 | `FoundationServices.prefab` 挂齐八项服务组件、`FoundationRoot` 及 `MainCamera`/`EventSystem` 子物体 | 编辑器/MCP 检查 | 预制体 `Assets/Prefabs/Foundation/FoundationServices.prefab` 根物体挂八项服务组件与 `FoundationRoot` 各恰一份；子物体 `MainCamera`（Camera + AudioListener + URP 相机数据，tag `MainCamera`）与 `EventSystem`（EventSystem + InputSystemUIInputModule，见 #82）；不含业务内容（已检查） |
 | T-SET-03 | 服务数据跨 `1_MainContent` 加载/切换/卸载不丢 | PlayMode | 启动后 `0_Setup` 已卸载、`1_MainContent` 已加载并激活；切换/重载 `1_MainContent` 后 `FoundationRoot.Current` 实例、数据缓存、相机/输入注册等仍由常驻服务持有并可按接口读取（已实现并通过） |
 | T-SET-04 | 生命周期顺序与逆序 `Shutdown` | EditMode/PlayMode | `Awake` 注册服务并仅绑定/读取自身配置引用、不跨服务依赖；`OnEnable` 订阅内部事件；`Start` 中 `FoundationRoot` 启动协程按 `InitializationOrder` 顺序初始化；`Update` 仅输入/CLI 轮询；`OnDisable` 退订；`OnDestroy`/`OnApplicationQuit` 逆序单次 `Shutdown` 八项服务并停受跟踪协程、清缓存/订阅；顺序可观察且无残留订阅与协程（EditMode 已实现 T_SET_04；PlayMode 启动与常驻链路已随 #80 验证） |
 | T-SET-07 | `FoundationServices` 静态门面 | EditMode | 按接口类型与具体类型 O(1) 解析，`TryGet`/`Require`/`IsReady` 正确，`Awake` 自注册、`OnDestroy` 自注销，不依赖 `FindObjectOfType`/`FindGameObject` |
@@ -661,7 +664,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | T-BR-01 | 桥处理器注册/重复注册/注销/入站派发/未知类型 | EditMode | 按行为约定派发或返回错误与诊断 |
 | T-BR-02 | 桥出站消息经传输发送与协程完成 | EditMode | 手动泵驱动 `SendToJsAsync` 的 `CoroutineOperation` 完成后，传输收到类型、负载与请求 ID，`Result` 为响应/错误；取消返回 `ERR_OPERATION_CANCELLED` |
 | T-BR-03 | `FrameworkBridge.jslib` 导出函数名 `FrameworkBridgeEmit`、window 键 `FrameworkBridge.onMessage`、对象名/方法名 `FrameworkBridge`/`OnBridgeMessage` 与 C# 常量一致 | 静态检查 | 两侧名称同批一致 |
-| T-PKG-01 | 第三方包接入项（Cinemachine/Input System/AA/AB） | Unity 编译/PlayMode | 按 #5 选型后接入并运行通过；未接入前保持“未验证” |
+| T-PKG-01 | 第三方包接入项（Input System/Cinemachine/AA/AB） | Unity 编译/PlayMode | Input System 已按 #82 接入（`com.unity.inputsystem` `1.14.4-t1`，编译与 EditMode/PlayMode 通过）；Cinemachine/AA/AB 仍按 #5 未接入、保持“未验证” |
 
 ## 6. 风险、未决与应对
 
@@ -670,7 +673,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | 风险 | 依据 | 应对 |
 | --- | --- | --- |
 | PTC 模式下 Unity MCP 不可用，编译、`.meta` 导入、PlayMode 与可视化验证无法即时完成 | #19 风险段、F-09 | 先交付可静态检查的接口、实现、配置与测试；未执行项在 PR 中逐项标“未验证”并写补验条件；待 MCP/编辑器可用时补做并通过 R1；绝不把未跑项写成通过 |
-| 第三方包（Cinemachine、Input System、Addressables、JSON 库）版本与许可未定，且当前不安装 | #5、F-02、`../research/02-reference-reuse.md` §2 | 契约不依赖具体版本；实现时按 #5 选型并以 `2022.3.62t16` 编译通过为准；需改 `manifest.json` 时与 Unity 更新的 `packages-lock.json` 同批提交；未接入部分标注条件与未验证状态 |
+| 除已接入的 Input System 外，第三方包（Cinemachine、Addressables、JSON 库）版本与许可未定，且当前不安装 | #5、F-02、#82、`../research/02-reference-reuse.md` §2 | 契约不依赖具体版本；实现时按 #5 选型并以 `2022.3.62t16` 编译通过为准；需改 `manifest.json` 时与 Unity 更新的 `packages-lock.json` 同批提交；Input System 已按 #82 接入，其余未接入部分标注条件与未验证状态 |
 | 参考项目许可多数未知（7 个中仅 1130 有根 MIT）；A 级件未在 1222 编译验证 | `../research/02-reference-reuse.md` §1–§4 | 只作线索，不默认复制；复制前核对来源与许可并记录在实现 issue/PR；未知许可不复制、不再分发；B 级管理器须剥离业务耦合后重写，不整文件照搬 |
 | 参考实现已知隐患被带入：VRF AA handle 疑泄漏、`BundleBuilder.sweepStale` 删目标目录其它产物、Rehab 本地服务数组无上限、`StreamingTextLoader` 无缓存/并发策略 | `../research/02-reference-reuse.md` §3、§4 | 资产句柄引用计数与泄漏告警；不引入危险构建工具；CLI 队列设上限并压测；自补缓存与单飞并发策略，作为实现与审查检查项 |
 | CLI 协议/端口/鉴权/CORS 未拍板，阶段 1 无法闭环 Unity 轮询真实链路与阶段 4 服务端 | #7/#12/#19、[总体方案](00-overall-plan.md) §6.3 | 阶段 1 先落开关、默认关闭、服务契约、边界与假传输测试；线级内容在决策 issue 拍板后写入本文 §3.4.7，再由阶段 1 接入 Unity 轮询、阶段 4 在 `cli/` 实现 Node 服务端与宿主；不写死端口/口令 |
@@ -686,7 +689,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 | --- | --- | --- | --- |
 | `WebConfig.cliEnabled` 键名、嵌套结构、`framework-config.json` 路径的最终定稿；`schemaVersion` 数值与数据文件拆分 | #12/#13/#19；键名与路径仅为拟定，#13 授权技术侧拟定数值 | 影响配置加载测试与数据文件规范 | 阶段 1 按 §3.4.1 拟定值实现并补测试；最终定稿走 `type/decision` issue 或实现首改确认，同批更新本文 |
 | CLI 协议、端口、鉴权、浏览器连接方式与 CORS | #7/#12/#19 未定（[总体方案](00-overall-plan.md) §6.3） | 阻止阶段 1 接入 Unity 轮询真实协议与阶段 4 `cli/` Node 服务端/宿主联动验证 | 需另开 `type/decision` + `status/待拍板` issue 跟踪；拍板后先写入本文件 §3.4.7，再由阶段 1 接入 Unity 轮询客户端、阶段 4 按契约在 `cli/` 实现服务端并做宿主/页面适配；拍板前阶段 1 只落默认关闭开关、契约边界与假传输测试 |
-| 第三方包产品/版本/许可：Cinemachine、Input System、Addressables、JSON 库；是否同时做 AA 与传统 AB | #5/#19；#5 授权实现侧以编译通过为准选型 | 影响相机/输入/资产服务的完整实现与验证 | 实现时按 #5 选型并记录编译结果；AA/AB 是否都做未决，先按需接入内置提供者，不预设两套构建 |
+| 第三方包产品/版本/许可：Input System 已按 #82 由负责人确认使用并接入 `com.unity.inputsystem` `1.14.4-t1`；Cinemachine、Addressables、JSON 库与是否同时做 AA/传统 AB 仍未定 | #5/#19/#82；#5 授权实现侧以编译通过为准选型 | 影响相机/资产服务的完整实现与验证；输入服务已解除该未决 | 其余包实现时按 #5 选型并记录编译结果；AA/AB 是否都做未决，先按需接入内置提供者，不预设两套构建 |
 | 相机/输入/资产/音频/场景服务接口命名与细节（本文拟定稿） | 本方案 §3；非负责人已拍板细节 | 决定实现形态 | R0 方案审查确认；实现首改如调整须同批更新本文与测试 |
 | 场景资产路径与命名：`Assets/Scenes/0_Setup.unity`、`Assets/Scenes/1_MainContent.unity` 及根对象 `0_Setup`/`1_MainContent` | F-12 已拍板 `0_Setup`/`1_MainContent` 场景分层方向；实现首改已确认（§2.3） | 影响场景创建、构建场景列表、场景服务默认配置与 PlayMode 场景验证 | 已确认并落地：由 Unity 编辑器/MCP 创建并维护，§3.0、实现与测试同批更新 |
 | 服务预制体路径/命名：`Assets/Prefabs/Foundation/FoundationServices.prefab` | F-12 已拍板“`0_Setup` 中一个预制体空物体挂所有服务”；实现首改已确认路径与命名（§2.3） | 影响预制体创建、挂载与调用入口 | 已确认并落地：根物体含 `MainCamera`/`EventSystem` 子物体，由 Unity 编辑器/MCP 创建并维护 |

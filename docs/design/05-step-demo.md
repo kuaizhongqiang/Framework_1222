@@ -647,7 +647,7 @@ IEnumerator JumpTo(tp, ts, previousProcess):
 | `GlobalControllerMgr.Find("StepConditionUIController"/"QuestionController"/"ToolController")` | 改为 `StepServices.UiPanel` / `QuestionPanel` / `ToolPanel`；缺服务告警跳过 | J-02、§3.4 |
 | `GlobalCameraMgr.Camera` + `Physics.Raycast` + `Mouse.current`（`RaycastHitTarget`/`IsMouseUp`/`IsMouseDown`） | 改为 `IStepPointer`（同一套拾取由输入服务提供，不写第二份射线） | §3.4、§4.2 |
 | `EventBus<GlobalInteractionEventData>` 静态订阅与 `GlobalInteractiveMgr` | 改为 `IStepInteractionSource` 注入；订阅/退订成对且 `ResetCondition` 兜底 | §3.4、§3.5 |
-| `UnityEngine.InputSystem.Mouse` | 1222 未声明 Input System（#5）；不直接引用，经 `IStepPointer` 适配 | F-4、§4.2 |
+| `UnityEngine.InputSystem.Mouse` | 阶段 5 条件不直接引用 Input System 静态 API，经 `IStepPointer` 适配（阶段 1 已按 #82 接入 Input System） | F-4、§4.2 |
 | `InteractiveBase`、`MultimeterGearType`、`lines`/`points`/`gearType`、`tipsId`/`audioId`、`description` | 不迁入；目标字段使用实现阶段 1 `IInteractable` 的 `MonoBehaviour`（替代 VRF `InteractiveBase`） | J-10、§3.3.4、§4.2 |
 | `StepHandler.Awake` 内 `switch` 创建条件 | 移到 `StepManager.Bind` + `StepConditionRegistry`；未知类型报 Error 不降级 | J-03、§3.6 |
 | `StepHandler`/`ProcessingHandler` 运行时改 GameObject 名 | 不改名；`Id`/`DisplayName` 作为属性 | §3.3.3、§3.3.4 |

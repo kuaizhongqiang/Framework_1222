@@ -1,21 +1,29 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Framework.Runtime.Foundation
 {
-    public sealed class UnityInputPollSource : IInputPollSource
+    public sealed class InputSystemPollSource : IInputPollSource
     {
         // 公开参数
         public PointerSnapshot Pointer
         {
             get
             {
+                var mouse = Mouse.current;
+                if (mouse == null)
+                {
+                    return new PointerSnapshot(Vector2.zero, false, false, false);
+                }
+
+                var leftButton = mouse.leftButton;
                 return new PointerSnapshot(
-                    Input.mousePosition,
-                    Input.GetMouseButtonDown(0),
-                    Input.GetMouseButtonUp(0),
-                    Input.GetMouseButton(0));
+                    mouse.position.ReadValue(),
+                    leftButton.wasPressedThisFrame,
+                    leftButton.wasReleasedThisFrame,
+                    leftButton.isPressed);
             }
         }
 
@@ -25,22 +33,145 @@ namespace Framework.Runtime.Foundation
             {
                 var down = new HashSet<KeyCode>();
                 var held = new HashSet<KeyCode>();
-                var values = Enum.GetValues(typeof(KeyCode));
-                for (var i = 0; i < values.Length; i++)
+                var keyboard = UnityEngine.InputSystem.Keyboard.current;
+                if (keyboard == null)
                 {
-                    var key = (KeyCode)values.GetValue(i);
-                    if (Input.GetKeyDown(key))
+                    return new KeyboardSnapshot(down, held);
+                }
+
+                var keys = keyboard.allKeys;
+                for (var i = 0; i < keys.Count; i++)
+                {
+                    var control = keys[i];
+                    if (control == null)
                     {
-                        down.Add(key);
+                        continue;
                     }
 
-                    if (Input.GetKey(key))
+                    KeyCode keyCode;
+                    if (!TryMapKeyCode(control.keyCode, out keyCode))
                     {
-                        held.Add(key);
+                        continue;
+                    }
+
+                    if (control.wasPressedThisFrame)
+                    {
+                        down.Add(keyCode);
+                    }
+
+                    if (control.isPressed)
+                    {
+                        held.Add(keyCode);
                     }
                 }
 
                 return new KeyboardSnapshot(down, held);
+            }
+        }
+
+        // 私有方法
+        private static bool TryMapKeyCode(Key key, out KeyCode keyCode)
+        {
+            switch (key)
+            {
+                case Key.None:
+                    keyCode = KeyCode.None;
+                    return false;
+                case Key.Enter:
+                    keyCode = KeyCode.Return;
+                    return true;
+                case Key.ContextMenu:
+                    keyCode = KeyCode.Menu;
+                    return true;
+                case Key.LeftMeta:
+                    keyCode = KeyCode.LeftCommand;
+                    return true;
+                case Key.RightMeta:
+                    keyCode = KeyCode.RightCommand;
+                    return true;
+                case Key.Digit0:
+                    keyCode = KeyCode.Alpha0;
+                    return true;
+                case Key.Digit1:
+                    keyCode = KeyCode.Alpha1;
+                    return true;
+                case Key.Digit2:
+                    keyCode = KeyCode.Alpha2;
+                    return true;
+                case Key.Digit3:
+                    keyCode = KeyCode.Alpha3;
+                    return true;
+                case Key.Digit4:
+                    keyCode = KeyCode.Alpha4;
+                    return true;
+                case Key.Digit5:
+                    keyCode = KeyCode.Alpha5;
+                    return true;
+                case Key.Digit6:
+                    keyCode = KeyCode.Alpha6;
+                    return true;
+                case Key.Digit7:
+                    keyCode = KeyCode.Alpha7;
+                    return true;
+                case Key.Digit8:
+                    keyCode = KeyCode.Alpha8;
+                    return true;
+                case Key.Digit9:
+                    keyCode = KeyCode.Alpha9;
+                    return true;
+                case Key.NumpadEnter:
+                    keyCode = KeyCode.KeypadEnter;
+                    return true;
+                case Key.NumpadDivide:
+                    keyCode = KeyCode.KeypadDivide;
+                    return true;
+                case Key.NumpadMultiply:
+                    keyCode = KeyCode.KeypadMultiply;
+                    return true;
+                case Key.NumpadPlus:
+                    keyCode = KeyCode.KeypadPlus;
+                    return true;
+                case Key.NumpadMinus:
+                    keyCode = KeyCode.KeypadMinus;
+                    return true;
+                case Key.NumpadPeriod:
+                    keyCode = KeyCode.KeypadPeriod;
+                    return true;
+                case Key.NumpadEquals:
+                    keyCode = KeyCode.KeypadEquals;
+                    return true;
+                case Key.Numpad0:
+                    keyCode = KeyCode.Keypad0;
+                    return true;
+                case Key.Numpad1:
+                    keyCode = KeyCode.Keypad1;
+                    return true;
+                case Key.Numpad2:
+                    keyCode = KeyCode.Keypad2;
+                    return true;
+                case Key.Numpad3:
+                    keyCode = KeyCode.Keypad3;
+                    return true;
+                case Key.Numpad4:
+                    keyCode = KeyCode.Keypad4;
+                    return true;
+                case Key.Numpad5:
+                    keyCode = KeyCode.Keypad5;
+                    return true;
+                case Key.Numpad6:
+                    keyCode = KeyCode.Keypad6;
+                    return true;
+                case Key.Numpad7:
+                    keyCode = KeyCode.Keypad7;
+                    return true;
+                case Key.Numpad8:
+                    keyCode = KeyCode.Keypad8;
+                    return true;
+                case Key.Numpad9:
+                    keyCode = KeyCode.Keypad9;
+                    return true;
+                default:
+                    return Enum.TryParse(key.ToString(), out keyCode);
             }
         }
     }
@@ -184,7 +315,7 @@ namespace Framework.Runtime.Foundation
         {
             if (_pollSource == null)
             {
-                _pollSource = new UnityInputPollSource();
+                _pollSource = new InputSystemPollSource();
             }
         }
 

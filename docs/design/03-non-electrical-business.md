@@ -59,7 +59,7 @@
 | R1 | 展示候选为 Museum 的 `web/src/viewer/stage.ts`、`viewer/sidecar.ts` 与 1130 的 `web/src/stage/threeStage.ts`、`stage/sidecar.ts`；现有实现包含 GLB 白模 + 按材质名后贴 baseColor/normal/ORM/emissive、等待贴图上屏、包围盒取景、自动旋转、按需渲染、dispose、sidecar；**两者都只有 OrbitControls 的 dolly，不是 FOV 缩放**；需要 three 及自己的 GLB/贴图约定；业务 UI/文案与环境图来源需处理 | [参考项目复用调研](../research/02-reference-reuse.md) §4“展示 / 画中画”行 |
 | R2 | 仅 1130 根目录有 MIT LICENSE；Museum、Rehab 等其余 6 个参考项目根目录未发现 LICENSE / ThirdPartyNotices；未知许可不默认复制或再分发；Museum 的 Six Halls UI、字体、环境图业务专属，不可照搬 | [参考项目复用调研](../research/02-reference-reuse.md) §2、§3、§5 |
 | R3 | 机械装配在 7 个参考项目中未发现可复用实现，仅可待步骤模块选定后复用其阶段/条件机制 | [参考项目复用调研](../research/02-reference-reuse.md) §4“机械装配”行 |
-| R4 | 当前工程是初始化骨架：仅 URP 14.2.0-t1，无业务代码，Cinemachine、Input System、Addressables、Highlight 均未声明；当前未安装、未验证任何展示/漫游实现 | [初步调研报告](../research/01-initial-research.md) §3 |
+| R4 | 截至 2026-12-22 工程为初始化骨架：仅 URP 14.2.0-t1，无业务代码，Cinemachine、Addressables、Highlight 均未声明（Input System 已于 2026-12-23 按 #82 接入，见 [01-foundation.md](01-foundation.md) §2.3）；当前未验证任何展示/漫游实现 | [初步调研报告](../research/01-initial-research.md) §3 |
 | R5 | 参考项目文档与代码存在不一致；A/B 级候选均未在 1222 编译验证；已点名参考实现隐患（如 `BundleBuilder.sweepStale` 删目标目录其它产物、VRF AA handle 疑泄漏、StreamingTextLoader 无缓存/并发策略） | [参考项目复用调研](../research/02-reference-reuse.md) §3、§4；[总体方案](00-overall-plan.md) §6.2 |
 
 ### 2.3 本方案的判断与实现默认（不是已拍板结论）
@@ -280,7 +280,7 @@ web/
 | PTC 模式下 Unity MCP 可能不可用，编译、`.meta` 导入、可视化验证无法即时完成 | #19 风险段、总体方案 §6.2 | 先写可静态检查代码与设计；未跑项标“未验证”并登记补验；不因 MCP/包问题跳过验证或写成通过 |
 | 参考项目许可风险：仅 1130 有 MIT；Museum 三.js stage 无根许可；业务 UI/字体/环境图不可照搬 | [参考项目复用调研](../research/02-reference-reuse.md) §2、§3、§4、§5 | 1130 优先作起点；复制任何 Museum 或其它项目代码/资产前核对许可并记录；FOV 缩放与贴图语义自研补齐；版本按 #5 选型并记录 |
 | 展示 HDRP 贴图口径与阶段 8 最终通道契约可能调整，展示侧与 Shader 侧漂移 | #10/#16/#19 未决项；J3 | 以阶段 8 为单一真源，展示侧只消费；变更时设计与两端实现同批更新（[docs/design/AGENTS.md](AGENTS.md) 第 3 条） |
-| 包与资源路线未定：three.js 版本、AA/AB 路线、Cinemachine/Input System 是否采用、Highlight 产品与许可均未定 | #5、#19 未决项；[初步调研报告](../research/01-initial-research.md) §3.2 | 立项时按 #5 由实现侧以编译/运行通过选定并记录；不为未定路线预设接口抽象；AA/AB 未定时按阶段 1 资产服务最小契约实现并记录限制 |
+| 包与资源路线未定：three.js 版本、AA/AB 路线、Cinemachine 是否采用、Highlight 产品与许可均未定（Input System 已按 #82 接入，见 [01-foundation.md](01-foundation.md) §2.3） | #5、#19 未决项；[初步调研报告](../research/01-initial-research.md) §3.2 | 立项时按 #5 由实现侧以编译/运行通过选定并记录；不为未定路线预设接口抽象；AA/AB 未定时按阶段 1 资产服务最小契约实现并记录限制 |
 | 大场景与素材在 WebGL 下的加载耗时、内存与性能指标未定，参考实现有已知隐患（VRF AA handle 疑泄漏、`BundleBuilder.sweepStale` 删其它产物、StreamingTextLoader 无缓存/并发策略） | #19 风险段；[参考项目复用调研](../research/02-reference-reuse.md) §3、§4；总体方案 §6.2 | 立项时定义可测的性能/内存下限与包分组约束；复用候选前逐项裁剪加固；复用前不把参考实现的隐患带入 |
 | 阶段 3 模块拆分与 Demo 题材未定，验收范围易漂移 | #19；D3 | 进入阶段 3 前必须以立项 issue 固化模块清单、Demo 范围与逐条验收动作，未固化不开工 |
 

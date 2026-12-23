@@ -239,6 +239,8 @@ namespace Framework.Tests.EditMode
     {
         // 公开参数
         public string ServiceNameValue = "Custom";
+        public int InitializationOrderValue;
+        public FoundationServiceState StateValue = FoundationServiceState.Created;
         public int InitializeCount;
         public int ShutdownCount;
         public Action<string> Callback;
@@ -248,17 +250,63 @@ namespace Framework.Tests.EditMode
             get { return ServiceNameValue; }
         }
 
+        public int InitializationOrder
+        {
+            get { return InitializationOrderValue; }
+        }
+
+        public FoundationServiceState LifecycleState
+        {
+            get { return StateValue; }
+        }
+
         // 公开方法
         public void Initialize()
         {
             InitializeCount++;
+            StateValue = FoundationServiceState.Ready;
             if (Callback != null) Callback("init:" + ServiceNameValue);
         }
 
         public void Shutdown()
         {
             ShutdownCount++;
+            StateValue = FoundationServiceState.Disposed;
             if (Callback != null) Callback("shutdown:" + ServiceNameValue);
+        }
+    }
+
+    internal sealed class FakeBaseService : FoundationServiceBase<IFoundationService>
+    {
+        // 公开参数
+        public int InitializeCount;
+        public int ShutdownCount;
+        public int BindCount;
+        public bool FailOnInitialize;
+
+        // 公开方法
+        public override int InitializationOrder
+        {
+            get { return 99; }
+        }
+
+        protected override void OnBind()
+        {
+            BindCount++;
+        }
+
+        protected override void OnInitialize()
+        {
+            InitializeCount++;
+            if (FailOnInitialize)
+            {
+                throw new InvalidOperationException("fake initialize failure");
+            }
+        }
+
+        protected override void OnShutdown()
+        {
+            ShutdownCount++;
         }
     }
 }

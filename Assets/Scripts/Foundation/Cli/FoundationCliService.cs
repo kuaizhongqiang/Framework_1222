@@ -5,15 +5,15 @@ using UnityEngine;
 
 namespace Framework.Runtime.Foundation
 {
-    public sealed class FoundationCliService : MonoBehaviour, ICliService
+    public sealed class FoundationCliService : FoundationServiceBase<ICliService>, ICliService
     {
         // 序列化参数
         [SerializeField] private bool allowPollingInUpdate = true;
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "CLI"; }
+            get { return 20; }
         }
 
         public bool IsEnabled
@@ -32,10 +32,8 @@ namespace Framework.Runtime.Foundation
         private readonly Dictionary<string, Action<CliEvent>> _events =
             new Dictionary<string, Action<CliEvent>>();
         private ICliTransport _transport;
-        private IFoundationLogger _logger;
         private bool _enabled;
         private CliConnectionState _state = CliConnectionState.Disabled;
-        private bool _initialized;
 
         // 事件
         public event Action<CliStateChangedEventArgs> StateChanged;
@@ -43,49 +41,33 @@ namespace Framework.Runtime.Foundation
         // 生命周期
         private void Update()
         {
-            if (allowPollingInUpdate && _enabled && _transport != null &&
-                _state == CliConnectionState.Connected)
+            if (allowPollingInUpdate && LifecycleState == FoundationServiceState.Ready &&
+                _enabled && _transport != null && _state == CliConnectionState.Connected)
             {
-                StartCoroutine(PollRoutine());
+                StartServiceCoroutine(PollRoutine());
             }
-        }
-
-        private void OnDestroy()
-        {
-            Shutdown();
         }
 
         // 公开方法
         public void SetDependencies(ICliTransport transport, IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
             _transport = transport;
-            _logger = logger;
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnInitialize()
         {
-            if (_initialized)
-            {
-                return;
-            }
-
-            if (_logger == null)
-            {
-                _logger = new UnityFoundationLogger();
-            }
-
             // Fail-safe: no config injected means CLI stays disabled.
             _enabled = false;
             SetState(CliConnectionState.Disabled);
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
             if (_transport != null)
             {
@@ -96,15 +78,7 @@ namespace Framework.Runtime.Foundation
             _events.Clear();
             _enabled = false;
             SetState(CliConnectionState.Disabled);
-            if (StateChanged != null)
-            {
-                foreach (var handler in StateChanged.GetInvocationList())
-                {
-                    StateChanged -= (Action<CliStateChangedEventArgs>)handler;
-                }
-            }
-
-            _initialized = false;
+            StateChanged = null;
         }
 
         public void ApplyConfig(DataResult<WebConfig> config)
@@ -113,7 +87,7 @@ namespace Framework.Runtime.Foundation
             {
                 _enabled = false;
                 SetState(CliConnectionState.Disabled);
-                _logger.Warn("CLI", "cli disabled by config or fail-safe fallback");
+                Logger.Warn("CLI", "cli disabled by config or fail-safe fallback");
                 return;
             }
 
@@ -121,12 +95,12 @@ namespace Framework.Runtime.Foundation
             if (_transport == null)
             {
                 SetState(CliConnectionState.Error);
-                _logger.Error("CLI", "cli protocol and transport are not decided; no connection will be opened");
+                Logger.Error("CLI", "cli protocol and transport are not decided; no connection will be opened");
                 return;
             }
 
             SetState(CliConnectionState.Connecting);
-            StartCoroutine(ConnectRoutine());
+            StartServiceCoroutine(ConnectRoutine());
         }
 
         public IEnumerator ConnectRoutine()
@@ -142,7 +116,7 @@ namespace Framework.Runtime.Foundation
             SetState(ok ? CliConnectionState.Connected : CliConnectionState.Error);
             if (!ok)
             {
-                _logger.Error("CLI", "connect failed: " + error);
+                Logger.Error("CLI", "connect failed: " + error);
             }
         }
 
@@ -155,7 +129,7 @@ namespace Framework.Runtime.Foundation
 
             if (_commands.ContainsKey(command))
             {
-                _logger.Error("CLI", "duplicate command handler: " + command);
+                Logger.Error("CLI", "duplicate command handler: " + command);
                 return;
             }
 

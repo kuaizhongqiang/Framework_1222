@@ -66,15 +66,15 @@ namespace Framework.Runtime.Foundation
         }
     }
 
-    public sealed class FoundationBridgeService : MonoBehaviour, IBridgeService
+    public sealed class FoundationBridgeService : FoundationServiceBase<IBridgeService>, IBridgeService
     {
         // 序列化参数
         [SerializeField] private bool renameHostToBridgeObject = true;
 
         // 公开参数
-        public string ServiceName
+        public override int InitializationOrder
         {
-            get { return "Bridge"; }
+            get { return 30; }
         }
 
         // 私有参数
@@ -83,69 +83,42 @@ namespace Framework.Runtime.Foundation
         private readonly Dictionary<string, PendingRequest> _pending =
             new Dictionary<string, PendingRequest>();
         private IBridgeTransport _transport;
-        private IFoundationLogger _logger;
         private int _nextRequestId = 1;
-        private bool _initialized;
 
         // 事件
         public event Action<BridgeMessage> MessageReceivedFromJs;
 
-        // 生命周期
-        private void OnDestroy()
-        {
-            Shutdown();
-        }
-
         // 公开方法
         public void SetDependencies(IBridgeTransport transport, IFoundationLogger logger)
         {
-            if (_initialized)
+            if (LifecycleState != FoundationServiceState.Created)
             {
                 throw new InvalidOperationException("dependencies must be injected before Initialize");
             }
 
             _transport = transport;
-            _logger = logger;
+            SetLogger(logger);
         }
 
-        public void Initialize()
+        protected override void OnInitialize()
         {
-            if (_initialized)
-            {
-                return;
-            }
-
             if (_transport == null)
             {
                 _transport = new WebGlBridgeTransport();
-            }
-
-            if (_logger == null)
-            {
-                _logger = new UnityFoundationLogger();
             }
 
             if (renameHostToBridgeObject)
             {
                 gameObject.name = FrameworkBridgeProtocol.UnityObjectName;
             }
-
-            _initialized = true;
         }
 
-        public void Shutdown()
+        protected override void OnShutdown()
         {
             _handlers.Clear();
             _pending.Clear();
-            if (MessageReceivedFromJs != null)
-            {
-                foreach (var handler in MessageReceivedFromJs.GetInvocationList())
-                {
-                    MessageReceivedFromJs -= (Action<BridgeMessage>)handler;
-                }
-            }
-
-            _initialized = false;
+            _transport = null;
+            MessageReceivedFromJs = null;
         }
 
         public void RegisterHandler(string messageType, Func<BridgeMessage, BridgeResponse> handler)
@@ -157,7 +130,7 @@ namespace Framework.Runtime.Foundation
 
             if (_handlers.ContainsKey(messageType))
             {
-                _logger.Error("Bridge", "duplicate handler: " + messageType);
+                Logger.Error("Bridge", "duplicate handler: " + messageType);
                 return;
             }
 
@@ -174,7 +147,7 @@ namespace Framework.Runtime.Foundation
 
         public CoroutineOperation<BridgeResponse> SendToJsAsync(string messageType, string payloadJson)
         {
-            if (!_initialized || string.IsNullOrEmpty(messageType))
+            if (LifecycleState != FoundationServiceState.Ready || string.IsNullOrEmpty(messageType))
             {
                 return CoroutineOperation<BridgeResponse>.Completed(new BridgeResponse(
                     string.Empty, new FoundationError(FoundationErrors.InvalidArgument, "invalid bridge message")));
@@ -212,9 +185,14 @@ namespace Framework.Runtime.Foundation
 
         public void OnBridgeMessage(string jsonString)
         {
+            if (LifecycleState != FoundationServiceState.Ready)
+            {
+                return;
+            }
+
             if (string.IsNullOrEmpty(jsonString))
             {
-                _logger.Error("Bridge", "empty inbound message");
+                Logger.Error("Bridge", "empty inbound message");
                 return;
             }
 
@@ -225,13 +203,13 @@ namespace Framework.Runtime.Foundation
             }
             catch (Exception ex)
             {
-                _logger.Error("Bridge", "invalid inbound json: " + ex.Message);
+                Logger.Error("Bridge", "invalid inbound json: " + ex.Message);
                 return;
             }
 
             if (message == null || string.IsNullOrEmpty(message.Type))
             {
-                _logger.Error("Bridge", "inbound message has no type");
+                Logger.Error("Bridge", "inbound message has no type");
                 return;
             }
 
@@ -240,6 +218,11 @@ namespace Framework.Runtime.Foundation
 
         public void PumpInbound()
         {
+            if (LifecycleState != FoundationServiceState.Ready || _transport == null)
+            {
+                return;
+            }
+
             string json;
             while (_transport.TryTakeInbound(out json))
             {
@@ -262,7 +245,7 @@ namespace Framework.Runtime.Foundation
             {
                 if (pending == null)
                 {
-                    _logger.Warn("Bridge", "unknown message type: " + message.Type);
+                    Logger.Warn("Bridge", "unknown message type: " + message.Type);
                 }
 
                 return;
@@ -281,7 +264,7 @@ namespace Framework.Runtime.Foundation
             }
             else
             {
-                _logger.Error("Bridge", "handler failed: " + response.Errors[0]);
+                Logger.Error("Bridge", "handler failed: " + response.Errors[0]);
             }
 
             var received = MessageReceivedFromJs;

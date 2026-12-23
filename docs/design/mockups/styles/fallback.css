@@ -9,7 +9,11 @@
   .dock,
   .toast,
   .hud-mobile-bar,
-  .welcome__corner {
+  .welcome__corner,
+  .welcome__brand,
+  .stage-hint,
+  .deco-orbit__node,
+  .stage-marker {
     background-color: var(--c-surface);
     background-image: none;
     backdrop-filter: none;

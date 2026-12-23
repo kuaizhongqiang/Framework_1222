@@ -27,6 +27,12 @@
   border-radius: var(--radius-lg);
 }
 
+.brand-mark--xl {
+  width: var(--brand-mark-xl);
+  height: var(--brand-mark-xl);
+  border-radius: var(--radius-xl);
+}
+
 .brand-text {
   display: grid;
   gap: calc(var(--space-1) / 2);
@@ -121,6 +127,9 @@
 }
 
 .hud-bar__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   padding: 0 var(--space-1);
   color: var(--c-text-2);
   font-family: var(--font-mono);
@@ -128,4 +137,8 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--ls-wide);
   white-space: nowrap;
+}
+
+.hud-bar__timer .icon {
+  color: var(--c-brand);
 }

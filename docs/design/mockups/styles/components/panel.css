@@ -154,10 +154,17 @@
 }
 
 .panel__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-text-2);
   font-size: var(--fs-12);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-wide);
+}
+
+.panel__title .icon {
+  color: var(--c-brand);
 }
 
 .panel__hint {

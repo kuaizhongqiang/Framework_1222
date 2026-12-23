@@ -1,7 +1,8 @@
 /* 屏幕：登录（login / login-error）
    两个参考项目均无登录页，本状态为新建：整屏无应用壳（无顶栏/状态栏），居中玻璃卡用 v2_Js .panel--dialog 尺寸，
    表单字段与错误提示布局参考 Rehab components.css 的 .field / .field__error 规则。
-   #86 结论：本阶段只做中性视觉占位与错误态样式，不实现校验、认证或跳转。 */
+   #86 结论：本阶段只做中性视觉占位与错误态样式，不实现校验、认证或跳转。
+   #90 修订：改为左侧品牌轨道插画 + 右侧表单的分栏卡，窄屏自动折叠为顶部品牌条。 */
 
 .login__wrap {
   position: relative;
@@ -16,15 +17,52 @@
 }
 
 .login__card {
+  display: grid;
+  grid-template-columns: var(--login-aside-w) minmax(0, 1fr);
+  gap: 0;
+  width: var(--login-card-w);
   max-width: 100%;
   max-height: 100%;
+  padding: 0;
   overflow: auto;
 }
 
-.login__head {
+.login__card--error {
+  border-color: color-mix(in srgb, var(--c-danger) 36%, var(--c-transparent));
+}
+
+.login__aside {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  align-items: flex-start;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-8);
+  border-right: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 15%, var(--c-transparent));
+  background:
+    radial-gradient(86% 70% at 50% 20%, color-mix(in srgb, var(--c-brand) 22%, var(--c-transparent)) 0%, var(--c-transparent) 72%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c-brand-soft) 78%, var(--c-transparent)) 0%, color-mix(in srgb, var(--c-accent-soft) 54%, var(--c-transparent)) 100%);
+}
+
+.login__aside::after {
+  content: '';
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  width: var(--space-10);
+  height: var(--space-10);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 20%, var(--c-transparent));
+  border-width: 0 var(--bw-1) var(--bw-1) 0;
+  border-radius: 0 0 var(--radius-md) 0;
+  pointer-events: none;
+}
+
+.login__aside-orbit {
+  --deco-orbit-size: var(--login-orbit-size);
+  --deco-node-size: var(--login-orbit-node);
+  align-self: center;
+  margin: auto 0;
 }
 
 .login__brand {
@@ -33,9 +71,61 @@
   gap: var(--space-3);
 }
 
+.login__aside-lead {
+  color: var(--c-text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+.login__features {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.login__feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.login__feature-text {
+  display: grid;
+  gap: calc(var(--space-1) / 2);
+  min-width: 0;
+}
+
+.login__feature-title {
+  color: var(--c-text-1);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.login__feature-sub {
+  color: var(--c-text-3);
+  font-size: var(--fs-11);
+  line-height: var(--lh-tight);
+}
+
+.login__form-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-8);
+}
+
+.login__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .login__title {
   color: var(--c-text-1);
-  font-size: var(--fs-20);
+  font-size: calc(var(--fs-20) + var(--space-1));
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
 }
@@ -44,24 +134,6 @@
   color: var(--c-text-2);
   font-size: var(--fs-13);
   line-height: var(--lh-base);
-}
-
-.login__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.login__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.login__actions .btn--primary {
-  flex: 1 1 auto;
 }
 
 .login__alert {
@@ -82,6 +154,28 @@
   margin-top: calc(var(--space-1) / 2);
 }
 
+.login__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.login__actions .btn--primary {
+  flex: 1 1 auto;
+}
+
+.login__actions .icon {
+  color: currentColor;
+}
+
 .login__foot {
   position: absolute;
   right: var(--pad);
@@ -97,6 +191,56 @@
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   letter-spacing: var(--ls-wide);
+}
+
+.login__foot-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.login__foot-group .icon {
+  color: var(--c-brand);
+}
+
+@media (max-width: 860px), (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .login__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login__aside {
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    border-right: 0;
+    border-bottom: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 15%, var(--c-transparent));
+  }
+
+  .login__aside-orbit,
+  .login__aside-lead,
+  .login__features,
+  .login__aside::after {
+    display: none;
+  }
+
+  .login__form-col {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-height: 700px) {
+  .login__aside {
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .login__form-col {
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .login__foot {
+    display: none;
+  }
 }
 
 @media (orientation: portrait), (max-aspect-ratio: 1/1) {

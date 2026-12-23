@@ -1,0 +1,147 @@
+/* 组件：实例舞台（#90）
+   指定图片 start-dark.webp / start-light.webp 作为 Unity WebGL 与 Three.js 实例的示意画面：
+   - 暗色主题显示 start-dark.webp，亮色主题显示 start-light.webp（仅切换资源，不套主题滤镜）。
+   - 图片全部从样张本地 assets/images/ 读取，不发起网络请求。 */
+
+.stage-layer--instance {
+  background: var(--c-bg-deep);
+}
+
+.stage-layer--instance::before,
+.stage-layer--instance::after {
+  display: none;
+}
+
+.instance-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .instance-photo--light,
+[data-theme='light'] .instance-photo--dark {
+  display: none;
+}
+
+.instance-frame {
+  position: absolute;
+  inset: var(--stage-frame-inset);
+  z-index: var(--z-scene-ui);
+  pointer-events: none;
+}
+
+.instance-frame__corner {
+  position: absolute;
+  width: var(--stage-frame-length);
+  height: var(--stage-frame-length);
+  border: 0 solid color-mix(in srgb, var(--c-highlight) 58%, var(--c-transparent));
+  opacity: var(--op-soft);
+}
+
+.instance-frame__corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: var(--stage-frame-thick);
+  border-left-width: var(--stage-frame-thick);
+  border-top-left-radius: var(--radius-sm);
+}
+
+.instance-frame__corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: var(--stage-frame-thick);
+  border-right-width: var(--stage-frame-thick);
+  border-top-right-radius: var(--radius-sm);
+}
+
+.instance-frame__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: var(--stage-frame-thick);
+  border-left-width: var(--stage-frame-thick);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.instance-frame__corner--br {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--stage-frame-thick);
+  border-bottom-width: var(--stage-frame-thick);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.stage-markers {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene-ui);
+  pointer-events: none;
+}
+
+.stage-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--stage-marker);
+  height: var(--stage-marker);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-highlight) 42%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  background: var(--glass-strong);
+  color: var(--c-brand);
+  box-shadow:
+    var(--shadow-1),
+    0 0 var(--space-4) color-mix(in srgb, var(--c-brand) 24%, var(--c-transparent));
+  backdrop-filter: blur(var(--glass-blur-xs)) saturate(var(--glass-sat-soft));
+  -webkit-backdrop-filter: blur(var(--glass-blur-xs)) saturate(var(--glass-sat-soft));
+}
+
+.stage-marker .icon {
+  width: var(--stage-marker-icon);
+  height: var(--stage-marker-icon);
+}
+
+.stage-marker--accent {
+  color: var(--c-accent);
+  border-color: color-mix(in srgb, var(--c-accent) 44%, var(--c-transparent));
+}
+
+.stage-marker--a {
+  top: 25%;
+  left: 38%;
+}
+
+.stage-marker--b {
+  top: 44%;
+  left: 54%;
+}
+
+.stage-marker--c {
+  top: 32%;
+  left: 66%;
+}
+
+.stage-marker--center {
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--stage-marker) + var(--space-5));
+  height: calc(var(--stage-marker) + var(--space-5));
+  color: var(--c-accent);
+  border-color: color-mix(in srgb, var(--c-accent) 42%, var(--c-transparent));
+}
+
+.stage-marker--lower {
+  top: 64%;
+  left: 44%;
+}
+
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .stage-markers,
+  .instance-frame {
+    display: none;
+  }
+}

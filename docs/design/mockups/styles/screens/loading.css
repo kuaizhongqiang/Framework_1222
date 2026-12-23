@@ -1,6 +1,21 @@
 /* 屏幕：载入（loading-progress / loading-failed）
    视觉：全屏舞台 + 居中进度/提示玻璃卡 + 底部进度条（v2_Js .screen--loading / .loading__slider 改造）
-   布局：卡片居中与页脚元信息参考 Rehab .boot 的多态结构；失败卡与重试/回退按钮为本项目新建占位。 */
+   布局：卡片居中与页脚元信息参考 Rehab .boot 的多态结构；失败卡与重试/回退按钮为本项目新建占位。
+   #90 修订：补充 Lucide 图标徽章、轨道装饰与精简文案；文案仍为占位。 */
+
+.loading__brandline {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  z-index: var(--z-scene-ui);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.loading__brandline .brand-text__title {
+  font-size: var(--fs-12);
+}
 
 .loading__content {
   position: relative;
@@ -22,6 +37,52 @@
   text-align: center;
 }
 
+.loading__ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.loading__ring-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--loading-ring-badge);
+  height: var(--loading-ring-badge);
+  transform: translate(30%, -20%);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 30%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+  box-shadow: var(--shadow-small);
+}
+
+.loading__ring-badge .icon {
+  animation: loading-spin var(--dur-long) linear infinite;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading__icon-orbit {
+  display: grid;
+  place-items: center;
+  width: var(--state-icon-orbit);
+  height: var(--state-icon-orbit);
+  border: var(--bw-1) dashed color-mix(in srgb, var(--c-danger) 36%, var(--c-transparent));
+  border-radius: var(--radius-round);
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in srgb, var(--c-danger) 16%, var(--c-transparent)) 0%,
+    var(--c-transparent) 68%
+  );
+}
+
 .loading__icon {
   display: grid;
   place-items: center;
@@ -33,11 +94,18 @@
 }
 
 .loading__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-text-3);
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+}
+
+.loading__eyebrow .icon {
+  color: var(--c-brand);
 }
 
 .loading__title {
@@ -87,6 +155,9 @@
 }
 
 .loading__code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: calc(var(--space-1) / 2) var(--space-2);
   border: var(--bw-1) dashed color-mix(in srgb, var(--c-text-1) 16%, var(--c-transparent));
   border-radius: var(--radius-sm);
@@ -94,6 +165,10 @@
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   letter-spacing: var(--ls-wide);
+}
+
+.loading__code .icon {
+  color: var(--c-danger);
 }
 
 .loading__foot {
@@ -120,29 +195,24 @@
   gap: var(--space-2) var(--space-4);
 }
 
-/* 舞台装饰环：纯 CSS 绘制，低高度时由 layout.css 的 .deco 收起 */
-.loading__orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--orbit-size);
-  height: var(--orbit-size);
-  transform: translate(-50%, -50%);
-  border: var(--bw-1) dashed color-mix(in srgb, var(--c-brand) 22%, var(--c-transparent));
-  border-radius: var(--radius-round);
-  opacity: var(--op-art-soft);
+.loading__foot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
-.loading__orbit::before {
-  content: '';
-  position: absolute;
-  inset: var(--space-8);
-  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 12%, var(--c-transparent));
-  border-radius: inherit;
+.loading__foot-item .icon {
+  color: var(--c-brand);
+}
+
+/* 舞台装饰轨道：CSS 边框 + Lucide 图标节点；低高度时由 layout.css 的 .deco 收起 */
+.loading__orbit {
+  --deco-orbit-size: var(--loading-orbit-size);
 }
 
 @media (max-height: 700px) {
-  .loading__foot {
+  .loading__foot,
+  .loading__brandline {
     display: none;
   }
 }

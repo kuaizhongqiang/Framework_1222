@@ -91,6 +91,23 @@ code {
   stroke-linejoin: round;
 }
 
+.icon--sm {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.icon--lg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .overview__bar {
   position: sticky;
   top: 0;
@@ -155,6 +172,9 @@ code {
 }
 
 .overview__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-brand);
   font-family: var(--font-mono);
   font-size: var(--fs-11);
@@ -197,10 +217,18 @@ code {
 }
 
 .overview__h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-text-1);
   font-size: var(--fs-20);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
+}
+
+.overview__h2 .icon,
+.overview__eyebrow .icon {
+  color: var(--c-brand);
 }
 
 .overview__desc {
@@ -268,10 +296,17 @@ code {
 }
 
 .overview__card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-text-1);
   font-size: var(--fs-16);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
+}
+
+.overview__card-title .icon {
+  color: var(--c-brand);
 }
 
 .overview__card-id {

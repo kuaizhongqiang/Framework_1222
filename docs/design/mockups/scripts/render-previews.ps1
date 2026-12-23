@@ -85,16 +85,24 @@ foreach ($theme in $Themes) {
       '--disable-extensions',
       '--disable-background-networking',
       '--force-device-scale-factor=1',
+      '--virtual-time-budget=3000',
       ('--user-data-dir=' + $profileDir),
       ('--window-size=' + $Width + ',' + $Height),
       ('--screenshot=' + $outFile),
       $url
     )
     try {
-      & $Browser @browserArgs | Out-Null
-      if ($LASTEXITCODE -ne 0) {
-        Write-Error ('Browser failed for ' + $frame + ' (' + $theme + '): exit ' + $LASTEXITCODE)
-        exit 1
+      # Chrome 把写盘进度写到 stderr；PS 5.1 在 ErrorActionPreference=Stop 下会把它当终止错误。
+      # 调用期间临时切到 SilentlyContinue，并保留写盘轮询以等待截图落盘。
+      $previousErrorAction = $ErrorActionPreference
+      $ErrorActionPreference = 'SilentlyContinue'
+      & $Browser @browserArgs 2>&1 | Out-Null
+      $ErrorActionPreference = $previousErrorAction
+      for ($waitStep = 0; $waitStep -lt 240 -and -not (Test-Path -LiteralPath $outFile); $waitStep += 1) {
+        Start-Sleep -Milliseconds 250
+      }
+      if (Test-Path -LiteralPath $outFile) {
+        Start-Sleep -Milliseconds 500
       }
       if (-not (Test-Path -LiteralPath $outFile)) {
         Write-Error ('Screenshot was not written: ' + $outFile)

@@ -24,23 +24,107 @@
   <link rel="stylesheet" href="styles/overview.css">
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- 与 mockups.html 相同的 Lucide 1.94.0 符号；许可见 assets/licenses/Lucide-ISC.txt -->
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"/><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"/><path d="M12 18h.01"/><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"/><path d="M12 17v4"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-cubes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol>
+    <symbol id="i-cuboid" viewBox="0 0 24 24"><path d="M10 22v-8"/><path d="M2.336 8.89 10 14l11.715-7.029"/><path d="M22 14a2 2 0 0 1-.971 1.715l-10 6a2 2 0 0 1-2.138-.05l-6-4A2 2 0 0 1 2 16v-6a2 2 0 0 1 .971-1.715l10-6a2 2 0 0 1 2.138.05l6 4A2 2 0 0 1 22 8z"/></symbol>
+    <symbol id="i-component" viewBox="0 0 24 24"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></symbol>
+    <symbol id="i-hexagon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-shield-lock" viewBox="0 0 24 24"><path d="M20 9.807V6a1 1 0 0 0-1-1c-2 0-4.49-1.19-6.24-2.72a1.17 1.17 0 0 0-1.52 0C9.5 3.8 7 5 5 5a1 1 0 0 0-1 1v7c0 3.88 2.107 6.254 5 7.796"/><path d="M19 17v-2a2 2 0 0 0-4 0v2"/><rect x="13" y="17" width="8" height="5" rx="1"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="12" cy="9" r="1"/><circle cx="19" cy="9" r="1"/><circle cx="5" cy="9" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="5" cy="15" r="1"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="i-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+  </svg>
+
   <header class="overview__bar">
     <a class="overview__brand" href="index.html">
-      <span class="overview__brand-mark" aria-hidden="true">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
-      </span>
+      <span class="overview__brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-orbit"></use></svg></span>
       <span>阶段 2 · UI Mockup</span>
     </a>
     <div class="overview__bar-actions">
-      <a class="overview__chip" href="README.md">样张说明 README</a>
-      <a class="overview__chip" href="mockups.html?state=loading">单帧评审入口</a>
-      <button type="button" class="overview__chip" data-action="toggle-theme">切换主题：<span data-theme-label>深色</span></button>
+      <a class="overview__chip" href="README.md"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>样张说明 README</a>
+      <a class="overview__chip" href="mockups.html?state=loading"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>单帧评审入口</a>
+      <button type="button" class="overview__chip" data-action="toggle-theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>切换主题：<span data-theme-label>深色</span></button>
     </div>
   </header>
 
   <main class="overview__main">
     <section class="overview__hero">
-      <p class="overview__eyebrow">Framework_1222 · Phase 2 · Static HTML/CSS Mockups</p>
+      <p class="overview__eyebrow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>Framework_1222 · Phase 2 · Static HTML/CSS Mockups</p>
       <h1 class="overview__title">阶段 2 UI 样张总览</h1>
       <p class="overview__lead">本页汇总七状态静态样张的入口、令牌与来源映射。样张用于视觉与布局评审：离线可打开、零第三方依赖、零构建，不绑定真实业务逻辑，不读取业务数据，也不进入产品构建。</p>
       <div class="overview__meta">
@@ -49,40 +133,42 @@
         <span class="overview__tag">横竖屏与多分辨率</span>
         <span class="overview__tag overview__tag--muted">黑体字族（#84）</span>
         <span class="overview__tag overview__tag--muted">样式参考 v2_Js · 布局参考 Rehab</span>
+        <span class="overview__tag">Lucide 图标（ISC）</span>
+        <span class="overview__tag">实例图：MIT</span>
       </div>
     </section>
 
     <section class="overview__section" aria-label="状态导航">
       <div class="overview__section-head">
-        <h2 class="overview__h2">七状态入口</h2>
+        <h2 class="overview__h2"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>七状态入口</h2>
         <p class="overview__desc">主帧与建议子态共 12 帧；点击直接打开单帧评审页，可加 <code>&amp;theme=light</code> 或 <code>&amp;theme=dark</code>。</p>
       </div>
       <nav class="overview__nav" aria-label="七状态">
-        <a class="overview__chip" href="#state-loading">载入 loading</a>
-        <a class="overview__chip" href="#state-welcome">欢迎 welcome</a>
-        <a class="overview__chip" href="#state-login">登录 login</a>
-        <a class="overview__chip" href="#state-catalog">目录 catalog</a>
-        <a class="overview__chip" href="#state-roam">漫游 roam</a>
-        <a class="overview__chip" href="#state-task">任务 task</a>
-        <a class="overview__chip" href="#state-display">展示 display</a>
+        <a class="overview__chip" href="#state-loading"><svg class="icon" aria-hidden="true"><use href="#i-loader"></use></svg>载入 loading</a>
+        <a class="overview__chip" href="#state-welcome"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>欢迎 welcome</a>
+        <a class="overview__chip" href="#state-login"><svg class="icon" aria-hidden="true"><use href="#i-shield-lock"></use></svg>登录 login</a>
+        <a class="overview__chip" href="#state-catalog"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>主菜单 catalog</a>
+        <a class="overview__chip" href="#state-roam"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>漫游 roam</a>
+        <a class="overview__chip" href="#state-task"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>任务 task</a>
+        <a class="overview__chip" href="#state-display"><svg class="icon" aria-hidden="true"><use href="#i-component"></use></svg>展示 display</a>
       </nav>
     </section>
 
     <section class="overview__section" id="states" aria-label="七状态样张">
       <div class="overview__section-head">
-        <h2 class="overview__h2">七状态样张</h2>
+        <h2 class="overview__h2"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>七状态样张</h2>
         <p class="overview__desc">缩略图为 1920×1080 深色主帧截图；点击可打开对应帧。明暗两套主题由 <code>[data-theme]</code> 令牌切换，不重建页面。</p>
       </div>
       <div class="overview__grid">
         <article class="overview__card" id="state-loading">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">载入</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-loader"></use></svg>载入</h3>
             <span class="overview__card-id">loading</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=loading-progress">
             <img src="preview/loading-progress-dark.png" alt="载入主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">全屏舞台 + 居中玻璃卡（圆环 / 进度条 / 状态）+ 底部页脚元信息。主帧展示 64% 静态进度与流动高光。</p>
+          <p class="overview__card-text">全屏舞台 + 居中玻璃卡（圆环 / 进度条 / 阶段胶囊）+ 图标轨道装饰；失败态带重试 / 回退图标按钮。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=loading-progress">主帧 loading-progress</a>
             <a class="overview__chip" href="mockups.html?shot=loading-failed">子态 loading-failed</a>
@@ -91,13 +177,13 @@
 
         <article class="overview__card" id="state-welcome">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">欢迎</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>欢迎</h3>
             <span class="overview__card-id">welcome</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=welcome">
             <img src="preview/welcome-dark.png" alt="欢迎主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">全屏舞台 + 居中占位标题与进入按钮 + 底部闪烁提示 + 右上角小控件；按边界去掉开场视频与白色遮罩。</p>
+          <p class="overview__card-text">品牌徽章 + 轨道节点 + 图标特性胶囊 + 主按钮 / 底部提示；按边界去掉开场视频与白色遮罩。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=welcome">主帧 welcome</a>
           </div>
@@ -105,13 +191,13 @@
 
         <article class="overview__card" id="state-login">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">登录</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-shield-lock"></use></svg>登录</h3>
             <span class="overview__card-id">login</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=login">
             <img src="preview/login-dark.png" alt="登录主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">整屏无应用壳（无顶栏 / 状态栏），居中玻璃卡 + 两个字段 + 主 / 次按钮 + 页脚；只做中性视觉占位。</p>
+          <p class="overview__card-text">左品牌轨道插画 + 右表单分栏卡；窄屏折叠为顶部品牌条，字段与错误态保持中性视觉占位。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=login">主帧 login</a>
             <a class="overview__chip" href="mockups.html?shot=login-error">子态 login-error</a>
@@ -120,13 +206,13 @@
 
         <article class="overview__card" id="state-catalog">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">目录</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>目录 / 主菜单</h3>
             <span class="overview__card-id">catalog</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=catalog">
             <img src="preview/catalog-dark.png" alt="目录主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">应用壳：顶栏 / 内容区 / 状态栏；左侧分类列表 + 主区卡片网格 + 右侧详情面板。含空态子帧。</p>
+          <p class="overview__card-text">主菜单重写为伪三维卡片轮转：12 张透视卡 + 左侧索引轨 / 刻度 + 键盘 / 拖拽 / 滚轮切换；空态为轨道占位。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=catalog">主帧 catalog</a>
             <a class="overview__chip" href="mockups.html?shot=catalog-empty">子态 catalog-empty</a>
@@ -135,13 +221,13 @@
 
         <article class="overview__card" id="state-roam">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">漫游</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>漫游</h3>
             <span class="overview__card-id">roam</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=roam">
             <img src="preview/roam-dark.png" alt="漫游主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">沉浸 HUD：顶部两栏玻璃条 + 工具胶囊 + 左侧位置列表 + 右侧信息面板 + 左下提示 + 底部提示 + 右下操作坞；含可关闭浮窗演示。</p>
+          <p class="overview__card-text">Unity WebGL 实例示意（指定 start-dark/light 图）+ 顶部两栏 + 工具胶囊 + 索引 / 信息 / 提示 + 操作坞；含浮窗与图标标记。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=roam">主帧 roam</a>
           </div>
@@ -149,13 +235,13 @@
 
         <article class="overview__card" id="state-task">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">任务</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>任务</h3>
             <span class="overview__card-id">task</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=task">
             <img src="preview/task-dark.png" alt="任务主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">沉浸 HUD：左侧步骤轨 + 左下提示 + 右侧读数 + 底部字幕条 + 右下操作坞；暂停 / 完成为遮罩 + 居中状态卡。</p>
+          <p class="overview__card-text">Unity WebGL 实例示意 + 步骤轨 / 提示 / 读数 / 字幕 / 操作坞；暂停 / 完成为遮罩 + 状态卡。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=task">主帧 task</a>
             <a class="overview__chip" href="mockups.html?shot=task-paused">子态 task-paused</a>
@@ -165,13 +251,13 @@
 
         <article class="overview__card" id="state-display">
           <div class="overview__card-head">
-            <h3 class="overview__card-title">展示</h3>
+            <h3 class="overview__card-title"><svg class="icon" aria-hidden="true"><use href="#i-component"></use></svg>展示</h3>
             <span class="overview__card-id">display</span>
           </div>
           <a class="overview__preview" href="mockups.html?shot=display">
             <img src="preview/display-dark.png" alt="展示主帧样张缩略图" loading="lazy">
           </a>
-          <p class="overview__card-text">舞台占位视口 + 工具胶囊 + 徽标 + 右侧模型信息面板 + 底部提示 + 操作坞；不引入 three.js / GLB。</p>
+          <p class="overview__card-text">Three.js 实例示意（指定 start-dark/light 图）+ 工具胶囊 + 徽标 + 右侧模型信息面板 + 操作坞。</p>
           <div class="overview__links">
             <a class="overview__chip" href="mockups.html?shot=display">主帧 display</a>
           </div>
@@ -181,7 +267,7 @@
 
     <section class="overview__section" aria-label="明暗令牌速览">
       <div class="overview__section-head">
-        <h2 class="overview__h2">明暗令牌速览</h2>
+        <h2 class="overview__h2"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>明暗令牌速览</h2>
         <p class="overview__desc">同一组语义令牌在 <code>data-theme="light"</code> 与 <code>data-theme="dark"</code> 子树下分别求值；样张仅使用 <code>tokens.css</code> 定义的变量。</p>
       </div>
       <div class="overview__swatches">
@@ -226,7 +312,7 @@
 
     <section class="overview__section" aria-label="状态与来源映射">
       <div class="overview__section-head">
-        <h2 class="overview__h2">状态 × 来源映射（摘要）</h2>
+        <h2 class="overview__h2"><svg class="icon" aria-hidden="true"><use href="#i-workflow"></use></svg>状态 × 来源映射（摘要）</h2>
         <p class="overview__desc">完整映射、令牌来源表与类清单见 <a href="README.md">README.md</a>。以下为每状态的视觉（v2_Js）与布局（Rehab）处理摘要。</p>
       </div>
       <div class="overview__table-wrap">
@@ -236,12 +322,12 @@
           </thead>
           <tbody>
             <tr><td>载入</td><td>玻璃面板、圆环、进度条、提示块令牌与样式（改造）</td><td>全屏舞台 + 居中卡片 / 页脚多态（改造）</td><td>标题、进度读数、失败卡按钮（新建占位）</td></tr>
-            <tr><td>欢迎</td><td>主按钮、闪烁提示、右上角小控件（改造）</td><td>全屏舞台骨架，去视频与白遮罩（改造）</td><td>占位文案、纯 CSS 装饰环（新建）</td></tr>
-            <tr><td>登录</td><td>玻璃面板对话框与控件皮肤（原值采用令牌）</td><td>无壳居中卡 + 页脚；字段布局参考 Rehab .field（新建）</td><td>登录骨架、字段与错误提示位（新建）</td></tr>
-            <tr><td>目录</td><td>玻璃、控件、标签、卡片皮肤（原值采用令牌）</td><td>应用壳三行 + 左索引 / 主区 / 右详情（改造）</td><td>条目卡片、选中态、空态与窄屏主操作（新建）</td></tr>
-            <tr><td>漫游</td><td>工具胶囊、徽标、提示与面板皮肤（原值采用令牌）</td><td>沉浸 HUD 锚点：顶栏 / 左列表 / 右信息 / 左下提示 / 操作坞（改造）</td><td>CSS 视口占位、浮窗演示（新建）</td></tr>
-            <tr><td>任务</td><td>玻璃、控件、标签、进度条（原值采用令牌）</td><td>实训会话 HUD：步骤轨 / 提示 / 读数 / 字幕 / 操作坞（改造）</td><td>占位步骤与读数、状态卡文案（新建占位）</td></tr>
-            <tr><td>展示</td><td>工具胶囊、徽标、详情字段与面板皮肤（原值采用令牌）</td><td>舞台 + 单侧详情面板（改造）</td><td>视口占位、模型信息面板（新建；形态待阶段 3）</td></tr>
+            <tr><td>欢迎</td><td>主按钮、闪烁提示、右上角小控件（改造）+ Lucide 图标、品牌徽章与轨道节点（#90）</td><td>全屏舞台骨架，去视频与白遮罩（改造）</td><td>图标特性胶囊、占位文案（新建）</td></tr>
+            <tr><td>登录</td><td>玻璃面板对话框与控件皮肤（原值采用令牌）+ Lucide 图标（#90）</td><td>无壳居中分栏卡（#90 改写）+ 页脚；字段布局参考 Rehab .field（新建）</td><td>品牌轨道插画、图标徽章、字段与错误提示位（新建）</td></tr>
+            <tr><td>目录 / 主菜单</td><td>玻璃、控件、标签、卡片皮肤（原值采用令牌）+ Lucide 图标（#90）</td><td>应用壳三行 + 左侧索引轨 + 中央伪三维卡组 + 底部刻度（#90 参考 Rehab 主菜单重写）</td><td>12 卡环形轮转、索引 / 刻度联动、键盘 / 指针切换、空态轨道（新建）</td></tr>
+            <tr><td>漫游</td><td>工具胶囊、徽标、提示与面板皮肤（原值采用令牌）+ Lucide 图标（#90）</td><td>沉浸 HUD 锚点：顶栏 / 左列表 / 右信息 / 左下提示 / 操作坞（改造）</td><td>指定 start-dark/light 图作 Unity 实例示意；图标标记装饰、浮窗演示（新建）</td></tr>
+            <tr><td>任务</td><td>玻璃、控件、标签、进度条（原值采用令牌）+ Lucide 图标（#90）</td><td>实训会话 HUD：步骤轨 / 提示 / 读数 / 字幕 / 操作坞（改造）</td><td>Unity 实例示意（同两张主题图）、靶标装饰、占位步骤与读数、状态卡文案（新建）</td></tr>
+            <tr><td>展示</td><td>工具胶囊、徽标、详情字段与面板皮肤（原值采用令牌）+ Lucide 图标（#90）</td><td>舞台 + 单侧详情面板（改造）</td><td>Three.js 实例示意（指定主题图）、显示信息面板（新建；形态待阶段 3）</td></tr>
           </tbody>
         </table>
       </div>
@@ -249,7 +335,7 @@
 
     <section class="overview__section" aria-label="覆盖矩阵">
       <div class="overview__section-head">
-        <h2 class="overview__h2">覆盖矩阵</h2>
+        <h2 class="overview__h2"><svg class="icon" aria-hidden="true"><use href="#i-scroll"></use></svg>覆盖矩阵</h2>
         <p class="overview__desc">七状态为覆盖下限；本批同时交付 5 个建议子态，共 12 帧。全部帧均可在 <code>mockups.html</code> 以 <code>?shot=&lt;帧ID&gt;</code> 直达。</p>
       </div>
       <div class="overview__table-wrap">
@@ -273,15 +359,16 @@
 
     <section class="overview__section" aria-label="未决项与已知限制">
       <div class="overview__section-head">
-        <h2 class="overview__h2">未决项与已知限制</h2>
+        <h2 class="overview__h2"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>未决项与已知限制</h2>
         <p class="overview__desc">以下边界按 GitHub issue 与方案标注，样张不自行裁决；详细说明见 README。</p>
       </div>
       <ul class="overview__list">
         <li>字体：负责人已拍板使用黑体（#84）；当前以黑体字族 + 系统回退落地，静态字体文件本体待取得明确许可的字体文件后经 <code>@font-face</code> 打包，未声称已完成字体文件打包。</li>
         <li>竖屏：按 #85 拍板采用方案 §3.4 第 6 条的拟定最低降级规则作为基线；样张提供 1080×1920 竖屏布局，后续复审按实际样张复核。</li>
         <li>登录：按 #86 结论，本阶段只做中性视觉占位与错误态样式，不考虑登录业务逻辑、校验、认证或跳转。</li>
-        <li>展示：画中画 / 全屏形态、Three.js 与 GLB 展示行为属阶段 3；本样张只给占位视口与控件位置。</li>
-        <li>素材：未复制参考项目任何 CSS / HTML / 图片 / 视频 / 模型 / 字体；图形仅为本项目 CSS 绘制或自绘最简内联 SVG。</li>
+        <li>展示：画中画 / 全屏形态、Three.js 与 GLB 展示行为属阶段 3；本样张以指定图作 Three.js 实例示意，只给信息面板与控件位置。</li>
+        <li>素材：主菜单只借鉴 Rehab 的结构与交互方法并全部重写（该工程未发现根许可）；图标使用 Lucide 1.94.0（ISC，部分源自 Feather MIT）；实例示意使用 recreate-grand-view-garden 的 start-dark/light 图（MIT，已记录源哈希）。应用内无 emoji、无自绘图标。</li>
+        <li>主菜单参考：布局 / 交互参考 Rehab 主菜单 v0.9（app.html / app-v2.css / app-v2.js）；不复制其 CSS、HTML、JS、照片或字体。</li>
         <li>性能与离线：未做性能实测；样张不写网络请求、不建第二套前端、不建构建产物。</li>
       </ul>
     </section>

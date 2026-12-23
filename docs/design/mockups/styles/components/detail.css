@@ -40,6 +40,9 @@
 }
 
 .detail__section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-text-3);
   font-size: var(--fs-11);
   letter-spacing: var(--ls-wide);
@@ -65,8 +68,15 @@
 
 .detail__label {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--c-text-3);
   font-size: var(--fs-12);
+}
+
+.detail__label .icon {
+  color: var(--c-brand);
 }
 
 .detail__value {
@@ -104,18 +114,22 @@
 }
 
 /* 读数面板 */
-.readout__arc {
-  width: 100%;
-  height: auto;
-  color: color-mix(in srgb, var(--c-text-1) 16%, var(--c-transparent));
+.readout__wave {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-brand) 24%, var(--c-transparent));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-brand-soft) 42%, var(--c-transparent));
+  color: var(--c-brand);
 }
 
-.readout__arc path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: var(--bw-2);
-  stroke-linecap: round;
-  stroke-dasharray: var(--art-dash);
+.readout__wave-line {
+  flex: 1 1 auto;
+  height: var(--bw-1);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--c-brand), var(--c-transparent));
 }
 
 .readout__value-row {

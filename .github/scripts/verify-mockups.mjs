@@ -7,11 +7,11 @@
    截图写入 .plan/vp/（已忽略，不进入仓库）；本脚本不属于产品构建，也不放在样张目录内以避免与 A8 检索混淆。 */
 
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDir, '..', '..');
@@ -145,8 +145,30 @@ const measureScript = `(() => {
     outside: [], tiny: [], overflowX: [], textClip: [],
   };
   if (!active) return JSON.stringify(out);
+  const extra = {
+    icons: active.querySelectorAll('svg.icon').length,
+    deco: active.querySelectorAll('.deco').length,
+    photos: [],
+    deckCount: active.querySelectorAll('.deck-card').length,
+    activeDeckInView: true,
+  };
+  for (const im of active.querySelectorAll('.instance-photo')) {
+    if (getComputedStyle(im).display !== 'none') extra.photos.push(im.getAttribute('src'));
+  }
+  const activeDeck = active.querySelector('.deck-card.is-active');
+  if (activeDeck) {
+    const dr = activeDeck.getBoundingClientRect();
+    extra.activeDeckRect = [Math.round(dr.left), Math.round(dr.top), Math.round(dr.right), Math.round(dr.bottom)];
+    extra.activeDeckInView = dr.left >= -1.5 && dr.top >= -1.5 && dr.right <= vw + 1.5 && dr.bottom <= vh + 1.5;
+  }
+  out.extra = extra;
   const isPortrait = window.matchMedia('(orientation: portrait)').matches || vw / vh <= 1;
-  const clsOf = (el) => (el.getAttribute && el.getAttribute('class')) || (el.className && el.className.baseVal) || el.className || '';
+  const clsOf = (el) => {
+    if (!el) return '';
+    if (typeof el.className === 'string') return el.className;
+    if (el.className && typeof el.className.baseVal === 'string') return el.className.baseVal;
+    return (el.getAttribute && el.getAttribute('class')) || '';
+  };
   const vis = (el) => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
@@ -161,6 +183,7 @@ const measureScript = `(() => {
   const rectOf = (r) => [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)];
   for (const el of active.querySelectorAll('*')) {
     if (!vis(el) || skip(el)) continue;
+    if (el.closest('.deck')) continue;
     const r = el.getBoundingClientRect();
     const tol = 1.5;
     if (r.left < -tol || r.top < -tol || r.right > vw + tol || r.bottom > vh + tol) {
@@ -170,6 +193,7 @@ const measureScript = `(() => {
   for (const el of active.querySelectorAll('button, a[href], input, [role="button"]')) {
     if (!vis(el) || skip(el)) continue;
     if (el.matches('input[type="checkbox"]') || el.matches('input[type="radio"]')) continue;
+    if (el.matches('.deck-card:not(.is-active)')) continue;
     const r = el.getBoundingClientRect();
     if (r.height < 30 || r.width < 30) {
       out.tiny.push({ tag: el.tagName, cls: clsOf(el).slice(0, 90), w: Math.round(r.width), h: Math.round(r.height) });
@@ -182,7 +206,7 @@ const measureScript = `(() => {
       out.overflowX.push({ cls: clsOf(el).slice(0, 90), sw: el.scrollWidth, cw: el.clientWidth });
     }
   }
-  for (const el of active.querySelectorAll('.btn, .tag, .detail__title, .tips__title, .catalog__title, .overview__title, .hud-bar__title, .readout__number, .tips__kind, .tips__text, .catalog-card__name')) {
+  for (const el of active.querySelectorAll('.btn, .tag, .detail__title, .tips__title, .menu__title, .overview__title, .hud-bar__title, .readout__number, .tips__kind, .tips__text, .deck-card__title, .deck-card__meta, .menu-rail__name, .login__title, .welcome__title')) {
     if (!vis(el) || skip(el)) continue;
     const cs = getComputedStyle(el);
     if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !(cs.overflowX === 'hidden' && cs.textOverflow === 'ellipsis') && cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') {
@@ -216,6 +240,20 @@ async function runViewportPhase() {
     if (data.tiny.length) problems.push({ tiny: data.tiny });
     if (data.overflowX.length) problems.push({ overflowX: data.overflowX });
     if (data.textClip.length) problems.push({ textClip: data.textClip });
+    const extra = data.extra || {};
+    if ((extra.icons || 0) < 4) problems.push({ icons: extra.icons });
+    if ((extra.deco || 0) < 1) problems.push({ deco: extra.deco });
+    if (frame === 'catalog' && extra.deckCount !== 12) problems.push({ deckCount: extra.deckCount });
+    if (extra.activeDeckInView === false) problems.push({ activeDeckOut: extra.activeDeckRect });
+    const stageFrames = ['roam', 'task', 'task-paused', 'task-done', 'display'];
+    if (stageFrames.includes(frame)) {
+      const expectedPhoto = 'assets/images/' + (theme === 'dark' ? 'start-dark.webp' : 'start-light.webp');
+      if ((extra.photos || []).length !== 1 || extra.photos[0] !== expectedPhoto) {
+        problems.push({ photos: extra.photos, expectedPhoto });
+      }
+    } else if ((extra.photos || []).length !== 0) {
+      problems.push({ unexpectedPhotos: extra.photos });
+    }
     check('viewport ' + frame + ' ' + vp.label + ' ' + theme, problems.length === 0, problems.length ? problems[0] : undefined);
   }
 }
@@ -418,35 +456,66 @@ async function runInteractionPhase() {
     p.hidden === false && p.text === '继续任务（占位）' && p.topInsideToast === true, p);
   await screenshot('interact-task-paused-toast.png');
 
+  await navigate(base + '?shot=catalog&theme=dark', 1920, 1080, 1);
+  const deckStateExpr = "JSON.stringify((() => { const f = document.querySelector('.frame:not([hidden])'); const cards = Array.from(f.querySelectorAll('.deck-card')); const active = cards.findIndex(c => c.classList.contains('is-active')); const near = cards.find(c => c.classList.contains('is-near')); return { total: cards.length, current: f.querySelector('[data-deck-current]').textContent, active, near: near ? near.className : '', nearCount: cards.filter(c => c.classList.contains('is-near')).length, activeTransform: cards[active].style.transform, nearTransform: near ? near.style.transform : '', perspective: getComputedStyle(f.querySelector('.deck__stage')).perspective, rail: Array.from(f.querySelectorAll('.menu-rail__item')).findIndex(b => b.getAttribute('aria-current') === 'true'), ticks: f.querySelectorAll('.deck__tick.is-on').length, toastHidden: f.querySelector('.toast').hidden, toastText: f.querySelector('[data-toast-text]').textContent }; })())";
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog renders a 12-card pseudo-3D deck with perspective, near cards and synced ticks',
+    p.total === 12 && p.current === '01' && p.active === 0 && /rotateY|translateZ/.test(p.activeTransform) && /rotateY/.test(p.nearTransform) && p.perspective !== 'none' && p.rail === 0 && p.ticks === 1 && p.nearCount >= 1, p);
+
+  await evaluate("document.querySelectorAll('.frame:not([hidden]) .menu-rail__item')[2].click()");
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog index rail click jumps to card 03 and syncs active/ticks',
+    p.current === '03' && p.active === 2 && p.rail === 2 && p.ticks === 1, p);
+
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog ArrowRight moves the deck to card 04', p.current === '04' && p.active === 3 && p.rail === 3, p);
+
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 });
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog ArrowLeft moves the deck back to card 03', p.current === '03' && p.active === 2 && p.rail === 2, p);
+
+  await evaluate("document.querySelectorAll('.frame:not([hidden]) .menu__controls button')[1].click()");
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog next control advances the deck to card 04', p.current === '04' && p.active === 3, p);
+
+  await evaluate("document.querySelectorAll('.frame:not([hidden]) .deck-card')[4].click()");
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('clicking a side card focuses card 05', p.current === '05' && p.active === 4 && p.rail === 4 && p.ticks === 1, p);
+
+  await evaluate("document.querySelectorAll('.frame:not([hidden]) .deck-card')[4].click()");
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('clicking the active card shows its placeholder toast',
+    p.toastHidden === false && p.toastText === '打开模块名称占位 05（占位）', p);
+  await screenshot('interact-catalog-deck.png');
+
+  await evaluate("document.querySelector('.frame:not([hidden]) .deck').dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true }))");
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog wheel advances the deck to card 06', p.current === '06' && p.active === 5 && p.rail === 5, p);
+
+  await evaluate("document.querySelectorAll('.frame:not([hidden]) .menu__controls button')[0].click()");
+  p = JSON.parse(await evaluate(deckStateExpr));
+  check('catalog prev control returns the deck to card 05', p.current === '05' && p.active === 4, p);
+
   await navigate(base + '?shot=catalog&theme=dark', 1024, 768, 1);
-  v = await evaluate(`JSON.stringify({
-    compact: getComputedStyle(document.querySelector('.frame:not([hidden]) .catalog__compact-action')).display,
-    detail: getComputedStyle(document.querySelector('.frame:not([hidden]) .app__detail')).display
-  })`);
+  v = await evaluate("JSON.stringify({ sidebar: getComputedStyle(document.querySelector('.frame:not([hidden]) .app__sidebar')).display, current: document.querySelector('.frame:not([hidden]) [data-deck-current]').textContent, deckCount: document.querySelectorAll('.frame:not([hidden]) .deck-card').length })");
   p = JSON.parse(v);
-  check('1024x768 catalog shows compact primary action and hides detail',
-    (p.compact === 'inline-flex' || p.compact === 'flex') && p.detail === 'none', p);
+  check('1024x768 catalog keeps index rail and shows the 12-card deck',
+    p.sidebar !== 'none' && p.current === '01' && p.deckCount === 12, p);
 
   await navigate(base + '?shot=catalog&theme=dark', 800, 600, 1);
-  v = await evaluate(`JSON.stringify({
-    search: getComputedStyle(document.querySelector('.frame:not([hidden]) .topbar__search')).display,
-    sidebar: getComputedStyle(document.querySelector('.frame:not([hidden]) .app__sidebar')).display,
-    compact: getComputedStyle(document.querySelector('.frame:not([hidden]) .catalog__compact-action')).display
-  })`);
+  v = await evaluate("JSON.stringify({ search: getComputedStyle(document.querySelector('.frame:not([hidden]) .topbar__search')).display, sidebar: getComputedStyle(document.querySelector('.frame:not([hidden]) .app__sidebar')).display, controls: getComputedStyle(document.querySelector('.frame:not([hidden]) .menu__controls')).display, deckCount: document.querySelectorAll('.frame:not([hidden]) .deck-card').length })");
   p = JSON.parse(v);
-  check('800x600 landscape catalog hides search/sidebar and keeps compact action',
-    p.search === 'none' && p.sidebar === 'none' && (p.compact === 'flex' || p.compact === 'inline-flex'), p);
+  check('800x600 landscape catalog hides search/sidebar and keeps menu controls + deck',
+    p.search === 'none' && p.sidebar === 'none' && p.controls !== 'none' && p.deckCount === 12, p);
 
   await navigate(base + '?shot=catalog&theme=dark', 720, 1280, 1);
-  v = await evaluate(`JSON.stringify({
-    search: getComputedStyle(document.querySelector('.frame:not([hidden]) .topbar__search')).display,
-    drawerToggle: getComputedStyle(document.querySelector('.frame:not([hidden]) .topbar__drawer-btn')).display,
-    compact: getComputedStyle(document.querySelector('.frame:not([hidden]) .catalog__compact-action')).display,
-    detail: getComputedStyle(document.querySelector('.frame:not([hidden]) .app__detail')).display
-  })`);
+  v = await evaluate("JSON.stringify({ search: getComputedStyle(document.querySelector('.frame:not([hidden]) .topbar__search')).display, drawerToggle: getComputedStyle(document.querySelector('.frame:not([hidden]) .topbar__drawer-btn')).display, sidebarVisibility: getComputedStyle(document.querySelector('.frame:not([hidden]) .app__sidebar')).visibility, deckCount: document.querySelectorAll('.frame:not([hidden]) .deck-card').length })");
   p = JSON.parse(v);
-  check('720x1280 portrait catalog hides search, shows drawer toggle and stacked detail',
-    p.search === 'none' && p.drawerToggle !== 'none' && p.compact === 'none' && p.detail === 'flex', p);
+  check('720x1280 portrait catalog hides search, keeps drawer toggle and off-canvas index',
+    p.search === 'none' && p.drawerToggle !== 'none' && p.sidebarVisibility === 'hidden' && p.deckCount === 12, p);
 
   await navigate(indexUri, 1920, 1080, 1);
   v = await evaluate(`JSON.stringify({
@@ -477,6 +546,59 @@ async function runInteractionPhase() {
   await evaluate(`localStorage.removeItem('theme')`);
 }
 
+function runStaticAudit() {
+  const html = readFileSync(join(mockupDir, 'mockups.html'), 'utf8');
+  const ids = new Set([...html.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]));
+  const refs = [...html.matchAll(/<use href="#([^"]+)"/g)].map((m) => m[1]);
+  const missing = [...new Set(refs.filter((ref) => !ids.has(ref)))];
+  check('all inline SVG symbol references resolve', refs.length > 100 && missing.length === 0, missing);
+
+  const manifest = JSON.parse(readFileSync(join(mockupDir, 'assets/icons/lucide-icons.json'), 'utf8'));
+  const manifestIds = new Set(manifest.icons.map((icon) => icon.id));
+  check('sprite symbols come from the Lucide 1.94.0 icon manifest',
+    manifest.source === 'lucide' && manifest.version === '1.94.0' && manifest.license.startsWith('ISC') && [...ids].every((id) => manifestIds.has(id)),
+    { symbols: ids.size, manifest: manifest.icons.length });
+
+  const outsideSprite = (source) => source.replace(/<svg class="sprite"[\s\S]*?<\/svg>/, '');
+  const rawShapes = (source) => (outsideSprite(source).match(/<(path|circle|ellipse|line|polyline|polygon|rect)\b/g) || []).length;
+  check('mockups.html has no hand-drawn vector shapes outside the Lucide sprite', rawShapes(html) === 0, rawShapes(html));
+  const svgs = [...outsideSprite(html).matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/g)].map((m) => m[0]);
+  check('every visible mockup SVG is a Lucide <use> reference', svgs.every((svg) => /<use\b/.test(svg)), svgs.filter((svg) => !/<use\b/.test(svg)).length);
+
+  const indexHtml = readFileSync(join(mockupDir, 'index.html'), 'utf8');
+  check('overview index also uses only Lucide icon references (no hand-drawn shapes)',
+    rawShapes(indexHtml) === 0 && [...outsideSprite(indexHtml).matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/g)].every((m) => /<use\b/.test(m[0])),
+    rawShapes(indexHtml));
+
+  const emojiHits = [];
+  const textFiles = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== 'preview') walk(full);
+      } else if (/\.(html|css|js|md|ps1|json|txt)$/i.test(entry.name)) {
+        textFiles.push(full);
+      }
+    }
+  };
+  walk(mockupDir);
+  for (const file of textFiles) {
+    const matches = readFileSync(file, 'utf8').match(/\p{Extended_Pictographic}/gu) || [];
+    if (matches.length) emojiHits.push({ file: relative(root, file), count: matches.length });
+  }
+  check('mockup HTML/CSS/JS/docs contain no emoji pictographs', emojiHits.length === 0, emojiHits);
+
+  const hash = (rel) => createHash('sha256').update(readFileSync(join(mockupDir, rel))).digest('hex');
+  check('start-dark.webp matches the licensed source hash',
+    hash('assets/images/start-dark.webp') === 'e4dfe1844f9a7c2b2c86d89d6ddc911be0697e9f4347b79f138551303324d2c4', hash('assets/images/start-dark.webp'));
+  check('start-light.webp matches the licensed source hash',
+    hash('assets/images/start-light.webp') === '45b5d59a55a436392f412e02b522bfd36d5a0af987aa6322ba4cb0c7e8f3f229', hash('assets/images/start-light.webp'));
+  for (const rel of ['assets/licenses/Lucide-ISC.txt', 'assets/licenses/Grand-View-Garden-MIT.txt']) {
+    check('license notice exists: ' + rel, existsSync(join(mockupDir, rel)) && statSync(join(mockupDir, rel)).size > 200, rel);
+  }
+}
+
 try {
   await waitForEndpoint();
   const target = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
@@ -504,6 +626,8 @@ try {
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Network.enable');
+
+  runStaticAudit();
 
   const viewportStart = results.length;
   await runViewportPhase();

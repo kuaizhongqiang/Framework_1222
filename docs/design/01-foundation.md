@@ -76,6 +76,13 @@
 - 拟定最小组合根 `FoundationRoot` 挂载于服务预制体上，仅负责创建/绑定、按序初始化、提供读取入口和逆序释放八项服务，不承担业务编排。
 - 场景结构与预制体挂载形态按 F-12 已拍板方向（`0_Setup`/`1_MainContent` 分层、`0_Setup` 中一个空预制体挂所有服务、服务数据自持）；以下具体资产路径、命名与字段均为拟定：`Assets/Scenes/0_Setup.unity`（根对象 `0_Setup` 挂服务预制体实例）、`Assets/Scenes/1_MainContent.unity`（根对象 `1_MainContent` 只放业务对象）、`Assets/Prefabs/Foundation/FoundationServices.prefab`（空 GameObject，挂八项服务组件与 `FoundationRoot`）以及根对象名、预制体名、组件字段名、Inspector 最小引用与受控静态入口形态；`0_Setup` 常驻的具体策略与现有 `SampleScene` 的处置为拟定/未决，均在实现首改确认并同批更新本文（§3.0、§6.2）。
 
+**实现首改确认（2026-12-23，阶段 1 落地同批回填）**：以上拟定项在实现时按原值确认，未新增并行定义：
+- 命名空间与目录按 §3.6；`schemaVersion = 1`；配置路径 `Assets/StreamingAssets/Data/framework-config.json`、键路径 `webConfig.cliEnabled = false`；桥名称 `FrameworkBridgeEmit` / `FrameworkBridge.onMessage` / `FrameworkBridge.OnBridgeMessage` 见 `FrameworkBridgeProtocol` 与 `Assets/Plugins/WebGL/FrameworkBridge.jslib`。
+- 场景与预制体：`Assets/Scenes/0_Setup.unity`（根 `0_Setup` 下含 `FoundationServices` 预制体实例与 `Main Camera`）、`Assets/Scenes/1_MainContent.unity`（根 `1_MainContent` 仅业务对象）、`Assets/Prefabs/Foundation/FoundationServices.prefab`（空物体挂齐八项服务组件与 `FoundationRoot`）；均由 Unity 编辑器 API 创建并生成配对 `.meta`。
+- 常驻策略：`0_Setup` 作为常驻首场景且不卸载，`ISceneService` 仅对 `1_MainContent` 做 Additive 加载/卸载/切换；`FoundationRoot.keepAliveAcrossScenes = false` 为默认值，另保留该序列化开关供 `DontDestroyOnLoad` 方案使用（启用时对根对象生效）。Build Settings 登记 `0_Setup`、`1_MainContent`、`SampleScene`；`SampleScene` 保留作最小验证场景。
+- 受控入口：`FoundationRoot.Current`、`FoundationRoot.Services`、`FoundationRoot.GetService<T>()`；初始化顺序与逆序 `Shutdown` 见 `FoundationRoot.ServiceOrder`；所有成员按「序列化参数 → 公开参数 → 私有参数 → 常量 → 事件 → 生命周期 → 静态方法 → 私有方法 → 公开方法 → 工具方法」的 Unity 写作顺序排布。
+- 测试程序集 `Framework.Tests.EditMode`、`Framework.Tests.PlayMode` 与手动协程泵 `CoroutinePump` 已落盘；CLI 线协议/端口/鉴权及第三方包接入仍按 §6.2 保持未决，未写死。
+
 ## 3. 详细方案
 
 ### 3.0 Unity 场景结构、服务挂载与生命周期（负责人 2026-12-22 要求）
@@ -553,7 +560,7 @@ cli/                                # 拟定 Node HTTP CLI 服务端（阶段 4 
 
 ## 5. 验收标准与验证方法
 
-> 状态声明：本节全部为待执行的验收计划。阶段 1 尚未实施，下列编译、测试、MCP Console 与运行验证均未执行，当前一律视为未验证；PR 中逐项回填命令输出或截图证据，未跑项不得写成通过。
+> 状态声明（2026-12-23 更新）：下表为验收判据；实际执行结果记录于阶段 1 PR 正文与关联 issue（#22/#23/#24/#27/#28）。`node .github/scripts/check.mjs` 通过；Unity 编辑器刷新编译 Console 0 错误；EditMode 18/18 通过、PlayMode 2/2 通过；WebGL 浏览器真实桥/CLI 联调、Cinemachine/Input System/AA/AB 第三方包接入仍按 A1/A3/T-PKG-01 标为未验证，补验条件见 §5.3 与 §6.2。
 
 ### 5.1 验收标准（对应 #19“底座接口/数据结构/最小验证可跑”）
 

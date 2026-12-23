@@ -1,0 +1,20 @@
+{
+  "autoReferenced": false,
+  "includePlatforms": [],
+  "references": [
+    "Framework.Runtime",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "excludePlatforms": [],
+  "overrideReferences": true,
+  "allowUnsafeCode": false,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "name": "Framework.Tests.PlayMode",
+  "rootNamespace": "",
+  "versionDefines": [],
+  "defineConstraints": [],
+  "noEngineReferences": false
+}

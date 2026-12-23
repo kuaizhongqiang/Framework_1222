@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>展示模块 · Three.js 画中画实测</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --accent: #63d9e6;
+      --accent-warm: #ffa25c;
+      --text: #e8f1f8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      overflow: hidden;
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 78% 18%, rgba(46, 122, 140, 0.30), transparent 62%),
+        radial-gradient(900px 600px at 20% 92%, rgba(154, 84, 40, 0.20), transparent 60%),
+        #070b12;
+    }
+    body[data-item="ember-bloom"] {
+      background:
+        radial-gradient(1200px 700px at 78% 18%, rgba(170, 72, 30, 0.32), transparent 62%),
+        radial-gradient(900px 600px at 20% 92%, rgba(40, 92, 128, 0.20), transparent 60%),
+        #0b0808;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 370px minmax(0, 1fr);
+      gap: 28px;
+      padding: 36px 40px 30px;
+      height: 100vh;
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+      overflow: auto;
+      padding: 26px 26px 22px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(21, 32, 46, 0.86), rgba(11, 18, 28, 0.82));
+      box-shadow: inset 0 0 0 1px rgba(160, 205, 235, 0.12), 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    body[data-item="ember-bloom"] .eyebrow { color: var(--accent-warm); }
+    h1 { margin: 2px 0 0; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: 0.04em; }
+    .subtitle { margin: 0; color: #c6d8e6; font-size: 15px; letter-spacing: 0.04em; }
+    .summary { margin: 6px 0 0; color: #a9bdcd; font-size: 14px; line-height: 1.8; }
+    .highlights { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .highlights li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.65; color: #c2d4e2; }
+    .highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    body[data-item="ember-bloom"] .highlights li::before { background: var(--accent-warm); box-shadow: 0 0 8px var(--accent-warm); }
+    .meta { margin: 6px 0 0; display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid rgba(150, 200, 255, 0.12); font-size: 12px; }
+    .meta div { display: flex; gap: 12px; align-items: baseline; }
+    .meta dt { flex: 0 0 44px; color: #6f889d; letter-spacing: 0.08em; }
+    .meta dd { margin: 0; color: #d7e5ef; font-variant-numeric: tabular-nums; }
+    .buttons { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+    button {
+      font: inherit;
+      font-size: 12px;
+      color: #dbe9f4;
+      background: rgba(90, 140, 170, 0.16);
+      border: 1px solid rgba(140, 200, 230, 0.20);
+      border-radius: 999px;
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(110, 180, 205, 0.25); border-color: rgba(160, 220, 240, 0.4); }
+    .viewport { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 26px;
+      background: radial-gradient(85% 75% at 50% 36%, #1d3446 0%, #122130 44%, #070c14 100%);
+      box-shadow: inset 0 0 0 1px rgba(160, 205, 235, 0.12), 0 40px 90px rgba(0, 0, 0, 0.45);
+      isolation: isolate;
+    }
+    body[data-item="ember-bloom"] .stage {
+      background: radial-gradient(85% 75% at 50% 36%, #3a2318 0%, #22130f 44%, #0b0708 100%);
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(70% 65% at 50% 45%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(70% 65% at 50% 45%, #000 0%, transparent 78%);
+      pointer-events: none;
+    }
+    .stage .display-canvas { position: relative; z-index: 1; }
+    .hint { margin: 0; padding-left: 6px; font-size: 12px; color: #7f97aa; letter-spacing: 0.03em; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <p class="eyebrow">阶段 3 · 展示模块实测</p>
+      <h1 id="item-title">展示画中画</h1>
+      <p class="subtitle" id="item-subtitle">Three.js · GLB + 四类 HDRP 贴图</p>
+      <p class="summary" id="item-summary">等待创建展示控制器并挂载到右侧容器。</p>
+      <ul class="highlights" id="item-highlights"></ul>
+      <dl class="meta">
+        <div><dt>材质</dt><dd id="item-materials">—</dd></div>
+        <div><dt>状态</dt><dd id="status-text">idle</dd></div>
+        <div><dt>视角</dt><dd id="view-text">—</dd></div>
+      </dl>
+      <div class="buttons">
+        <button type="button" data-action="glow">辉光晶簇</button>
+        <button type="button" data-action="ember">余烬晶簇</button>
+        <button type="button" data-action="reset">重置视角</button>
+        <button type="button" data-action="zoomin">放大</button>
+        <button type="button" data-action="zoomout">缩小</button>
+        <button type="button" data-action="retry">重试</button>
+      </div>
+    </aside>
+    <main class="viewport">
+      <div id="stage" class="stage" aria-label="画中画展示容器"></div>
+      <p class="hint">按住左键拖拽旋转 · 滚轮或按钮缩放 FOV（只改 FOV，不改相机与目标的距离）</p>
+    </main>
+  </div>
+  <script type="module">
+    // 仅本地验证用的 harness 页面：页面样式归 UI 侧（此处为验证外壳），展示画布由 display 模块自建。
+    // 不进入产品构建；不发起任何外网请求。
+    import { createDisplayModule } from '/src/display/index.js';
+
+    const stage = document.getElementById('stage');
+    const el = (id) => document.getElementById(id);
+    const STATE_LABELS = { idle: '空闲', loading: '加载中', ready: '就绪', error: '错误', released: '已释放' };
+    const PHASE_LABELS = { model: '模型', textures: '贴图' };
+
+    const harness = {
+      controllers: [],
+      events: [],
+      unhandled: [],
+      windowErrors: [],
+      current: null,
+      currentIndex: -1,
+      createController(options = {}) {
+        const controller = createDisplayModule(options);
+        const index = harness.controllers.length;
+        harness.controllers.push(controller);
+        harness.events[index] = [];
+        controller.on('statechange', (payload) => {
+          const snap = controller.getSnapshot();
+          const canvas = document.querySelector('canvas.display-canvas');
+          harness.events[index].push({
+            state: payload.state,
+            phase: payload.phase,
+            itemId: payload.itemId,
+            error: payload.error,
+            visible: snap.visible,
+            loadedMapCount: snap.loadedMapCount,
+            materialCount: snap.materialCount,
+            textureCount: snap.textureCount,
+            generation: snap.generation,
+            renderCount: snap.renderCount,
+            canvasDatasetState: canvas ? canvas.dataset.displayState : null,
+          });
+          harness.renderPanel(controller);
+        });
+        harness.current = controller;
+        harness.currentIndex = index;
+        return controller;
+      },
+      renderPanel(controller) {
+        const snap = controller.getSnapshot();
+        const items = controller.getItems();
+        const item = items.find((entry) => entry.id === snap.itemId) || null;
+        if (item) {
+          document.body.dataset.item = item.id;
+          el('item-title').textContent = item.title;
+          el('item-subtitle').textContent = item.subtitle;
+          el('item-summary').textContent = item.summary;
+          el('item-highlights').replaceChildren(...item.highlights.map((text) => {
+            const li = document.createElement('li');
+            li.textContent = text;
+            return li;
+          }));
+          el('item-materials').textContent = item.materials.map((material) => material.name).join(' · ');
+        }
+        const stateLabel = STATE_LABELS[snap.state] || snap.state;
+        let status = stateLabel;
+        if (snap.state === 'loading' && snap.phase) {
+          status = `${stateLabel}（${PHASE_LABELS[snap.phase] || snap.phase}）`;
+        } else if (snap.state === 'error' && snap.error) {
+          status = `${stateLabel}：${snap.error.code}`;
+        }
+        el('status-text').textContent = status;
+        el('view-text').textContent = `FOV ${snap.fov}° · yaw ${snap.yaw}° · pitch ${snap.pitch}°`;
+      },
+      setStageSize(width, height) {
+        if (width && height) {
+          stage.style.width = `${width}px`;
+          stage.style.height = `${height}px`;
+          stage.style.flex = '0 0 auto';
+          stage.style.alignSelf = 'flex-start';
+        } else {
+          stage.style.removeProperty('width');
+          stage.style.removeProperty('height');
+          stage.style.removeProperty('flex');
+          stage.style.removeProperty('align-self');
+        }
+      },
+    };
+
+    window.__harness = harness;
+    window.__unhandledRejections = harness.unhandled;
+    window.__windowErrors = harness.windowErrors;
+
+    window.addEventListener('unhandledrejection', (event) => {
+      const reason = event.reason;
+      harness.unhandled.push(String(reason && reason.stack ? reason.stack : reason));
+    });
+    window.addEventListener('error', (event) => {
+      harness.windowErrors.push(String(event.message));
+    });
+
+    document.querySelectorAll('button[data-action]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const controller = harness.current;
+        if (!controller) {
+          return;
+        }
+        const action = button.dataset.action;
+        try {
+          if (action === 'glow') {
+            await controller.open('glow-crystal');
+          } else if (action === 'ember') {
+            await controller.open('ember-bloom');
+          } else if (action === 'reset') {
+            controller.resetView();
+          } else if (action === 'zoomin') {
+            controller.zoomBy(1);
+          } else if (action === 'zoomout') {
+            controller.zoomBy(-1);
+          } else if (action === 'retry') {
+            await controller.retry();
+          }
+        } finally {
+          harness.renderPanel(controller);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Framework_1222 Web 基线</title>
+    <link rel="icon" href="data:," />
+    <script>
+      // 首帧内联脚本防闪白：只读用户偏好，不写 StreamingAssets。
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) { /* 存储不可用时保持默认主题 */ }
+      })();
+    </script>
+    <link rel="stylesheet" href="./src/styles/index.css" />
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="ui-root"></div>
+    <div id="status-overlay" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

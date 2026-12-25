@@ -44,11 +44,14 @@ sysinfo.txt
 crashlytics-build.properties
 ~UnityDirMonSyncFile~*
 
-# Runtime/build output and dependency caches for future web/CLI/assistant work.
+# Runtime/build output and dependency caches for web/desktop/CLI/assistant work.
 node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+.vite/
+desktop/out/
+desktop/release/
 __pycache__/
 *.py[cod]
 

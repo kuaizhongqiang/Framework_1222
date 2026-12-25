@@ -1,0 +1,63 @@
+/* 阶段 4 壳层状态显示样式：只引用 tokens.css 的自定义属性，不新增字面量令牌。 */
+#unity-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-scene);
+  background: var(--c-bg);
+}
+
+#ui-root {
+  position: relative;
+  z-index: var(--z-scene-ui);
+}
+
+.status-overlay {
+  position: fixed;
+  inset-block-end: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: var(--z-toast);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--glass-strong);
+  color: var(--c-text-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+}
+
+.status-overlay[hidden] {
+  display: none;
+}
+
+.status-overlay[data-webgl='absent'],
+.status-overlay[data-webgl='timeout'],
+.status-overlay[data-webgl='error'] {
+  border-color: var(--c-danger);
+}
+
+.status-overlay__progress {
+  height: var(--space-1);
+  background: var(--c-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.status-overlay__progress[hidden] {
+  display: none;
+}
+
+.status-overlay__progress span {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+  transition: width var(--dur-fast) var(--ease-out);
+}
+
+.status-overlay__config {
+  color: var(--c-danger);
+}

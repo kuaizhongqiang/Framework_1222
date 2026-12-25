@@ -52,6 +52,20 @@ coverage/
 __pycache__/
 *.py[cod]
 
+# Original DCC / high-poly source art files and their Unity .meta (not versioned).
+*.c4d
+*.c4d.meta
+*.C4D
+*.C4D.meta
+*.spp
+*.spp.meta
+*.SPP
+*.SPP.meta
+*.assbin
+*.assbin.meta
+*.ASSBIN
+*.ASSBIN.meta
+
 # OS and local secret files.
 .DS_Store
 Thumbs.db

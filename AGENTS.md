@@ -22,7 +22,8 @@
 | 双仓库提交的操作步骤 | [.agents/skills/dual-repo.md](.agents/skills/dual-repo.md) |
 | 运行时代码边界 | [Assets/Scripts/AGENTS.md](Assets/Scripts/AGENTS.md) |
 | 阶段 3 Web 源码与静态预览 | [web/AGENTS.md](web/AGENTS.md)；[docs/design/03-non-electrical-business.md](docs/design/03-non-electrical-business.md) §3.8、§3.9 |
-| 尚未落地的 CLI / Assistant 路径 | 各级目录的 `AGENTS.md`（当前只有占位规则） |
+| 阶段 4 Electron 桌面壳 | [desktop/AGENTS.md](desktop/AGENTS.md) |
+| CLI 服务端与 Assistant 路径 | [cli/AGENTS.md](cli/AGENTS.md)、`assistant/AGENTS.md` |
 | 版本与包事实 | `ProjectSettings/ProjectVersion.txt`、`Packages/manifest.json`、`Packages/packages-lock.json` |
 | Unity 场景与资产的当前事实 | Unity 编辑器 / MCP 的只读查询、`Assets/` 与配对 `.meta` |
 | 历史调研原文与证据快照 | `docs/research/` |

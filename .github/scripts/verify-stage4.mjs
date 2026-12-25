@@ -90,15 +90,21 @@ function checkBuild() {
 }
 
 // ── B. Vite dev 同源只读映射 ───────────────────────────────────────────
-function startViteDev() {
+async function pickPort() {
+  const probe = createServer();
+  await new Promise((r) => probe.listen(0, '127.0.0.1', r));
+  const port = probe.address().port;
+  await new Promise((r) => probe.close(r));
+  return port;
+}
+function startViteDev(port) {
   const viteBin = join(webDir, 'node_modules', 'vite', 'bin', 'vite.js');
-  const proc = spawn(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', '5179', '--strictPort'], {
+  const proc = spawn(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
     cwd: webDir, stdio: 'ignore', windowsHide: true,
   });
   return proc;
 }
-async function checkDevMapping() {
-  const base = 'http://127.0.0.1:5179';
+async function checkDevMapping(base) {
   let ready = false;
   for (let i = 0; i < 40; i += 1) {
     try {
@@ -276,10 +282,14 @@ async function browserPhase(port, label, expectedCli, expectedWebgl) {
 
 async function main() {
   checkBuild();
-  const vite = startViteDev();
+  const devPort = await pickPort();
+  const vite = startViteDev(devPort);
   try {
-    await checkDevMapping();
+    await checkDevMapping('http://127.0.0.1:' + devPort);
   } finally {
+    if (vite.pid && process.platform === 'win32') {
+      spawn('taskkill', ['/pid', String(vite.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
+    }
     try { vite.kill(); } catch { /* ignore */ }
     await sleep(300);
   }

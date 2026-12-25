@@ -1,0 +1,41 @@
+{
+  "name": "framework-1222-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron 壳：加载同一份 web/dist 前端，管理 CLI 宿主生命周期",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check static-server.cjs && node --check cli-proxy.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.framework1222.desktop",
+    "productName": "Framework_1222",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "static-server.cjs",
+      "cli-proxy.cjs",
+      "AGENTS.md"
+    ],
+    "extraResources": [
+      { "from": "../web/dist", "to": "web/dist" },
+      { "from": "../web/src/config/parser.mjs", "to": "web/src/config/parser.mjs" },
+      { "from": "../Assets/StreamingAssets", "to": "StreamingAssets" },
+      { "from": "../cli/src", "to": "cli/src" },
+      { "from": "../cli/package.json", "to": "cli/package.json" }
+    ],
+    "win": {
+      "target": ["portable"]
+    }
+  }
+}

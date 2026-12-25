@@ -17,6 +17,7 @@
 @import './components/hud-fold.css';
 @import './components/toast.css';
 @import './components/statusbar.css';
+@import './status-overlay.css';
 @import './components/deco.css';
 @import './components/instance.css';
 

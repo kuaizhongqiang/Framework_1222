@@ -1,5 +1,5 @@
 // 输入服务实现：InputSystemPollSource（新 Input System 轮询源）、CameraRaycastPicker（相机射线拾取器）
-// 与 FoundationInputService（每帧轮询、交互对象注册/拾取、按下/抬起/点击判定与事件分发）。
+// 与 FoundationInputService（每帧轮询、交互对象注册/拾取、悬停跟踪、按下/抬起/点击判定与事件分发）。
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -187,14 +187,17 @@ namespace Framework.Runtime.Foundation
     }
 
     /// <summary>
-    /// 相机射线拾取器：登记交互对象时（若对象是 Component 且挂有 Collider）记录 Collider 实例 ID -> 交互对象；
-    /// 拾取时从相机主相机发射射线，命中 Collider 后查表返回对应交互对象。
+    /// 相机射线拾取器：登记交互对象时记录其根 Transform 实例 ID -> 交互对象；
+    /// 拾取时从相机主相机发射射线，命中 Collider 后自命中 Transform 向上回溯祖先，
+    /// 返回最近的已注册交互对象（Collider 挂在子物体或嵌套交互物均可命中）。
     /// </summary>
     public sealed class CameraRaycastPicker : IInteractablePicker
     {
         // 私有参数
         private readonly ICameraService _cameraService;
-        private readonly Dictionary<int, IInteractable> _colliderMap = new Dictionary<int, IInteractable>();
+        // WHY: 按交互物根 Transform 而非 Collider 实例 ID 建表，模型碰撞体挂在子物体时射线命中仍可回溯到交互物；
+        // 嵌套交互物（如连线点挂在元素下）向上回溯时最深注册者先命中。
+        private readonly Dictionary<int, IInteractable> _rootMap = new Dictionary<int, IInteractable>();
 
         public CameraRaycastPicker(ICameraService cameraService)
         {
@@ -210,11 +213,7 @@ namespace Framework.Runtime.Foundation
                 return;
             }
 
-            var collider = component.GetComponent<Collider>();
-            if (collider != null)
-            {
-                _colliderMap[collider.GetInstanceID()] = target;
-            }
+            _rootMap[component.transform.GetInstanceID()] = target;
         }
 
         public void Unregister(IInteractable target)
@@ -225,18 +224,14 @@ namespace Framework.Runtime.Foundation
                 return;
             }
 
-            var collider = component.GetComponent<Collider>();
-            if (collider != null)
-            {
-                _colliderMap.Remove(collider.GetInstanceID());
-            }
+            _rootMap.Remove(component.transform.GetInstanceID());
         }
 
         public bool TryPick(Vector2 screenPosition, out IInteractable target)
         {
             target = null;
             var camera = _cameraService != null ? _cameraService.MainCamera : null;
-            if (camera == null || _colliderMap.Count == 0)
+            if (camera == null || _rootMap.Count == 0)
             {
                 return false;
             }
@@ -248,12 +243,23 @@ namespace Framework.Runtime.Foundation
                 return false;
             }
 
-            return _colliderMap.TryGetValue(hit.collider.GetInstanceID(), out target);
+            var node = hit.collider.transform;
+            while (node != null)
+            {
+                if (_rootMap.TryGetValue(node.GetInstanceID(), out target))
+                {
+                    return true;
+                }
+
+                node = node.parent;
+            }
+
+            return false;
         }
     }
 
     /// <summary>
-    /// 输入服务：每帧通过轮询源采集指针/键盘快照，按指针坐标拾取交互对象并产生按下/抬起/点击事件。
+    /// 输入服务：每帧通过轮询源采集指针/键盘快照，按指针坐标拾取交互对象并产生进入/离开/按下/抬起/点击事件。
     /// 点击判定：按下与抬起都命中同一个交互对象（按 InteractableId 比较）。
     /// </summary>
     public sealed class FoundationInputService : FoundationServiceBase<IInputService>, IInputService
@@ -293,6 +299,8 @@ namespace Framework.Runtime.Foundation
         private KeyboardSnapshot _keyboard = new KeyboardSnapshot(null, null);
         // 本次按下命中的对象标识，用于抬起时判定是否构成点击。
         private string _downTargetId;
+        // 当前悬停目标（最近一帧拾取命中且仍登记的对象），用于产生进入/离开事件。
+        private IInteractable _hoveredTarget;
 
         // 事件
         public event Action<InteractionEvent> Interaction;
@@ -329,6 +337,16 @@ namespace Framework.Runtime.Foundation
                 if (camera != null)
                 {
                     _picker = new CameraRaycastPicker(camera);
+                    // WHY: 交互物可能在拾取器创建前就已登记（如启动场景物体早于服务 Initialize 的 Awake），
+                    // 补登记一次，避免这些对象永远进不了拾取表。
+                    var colliderPicker = _picker as CameraRaycastPicker;
+                    if (colliderPicker != null)
+                    {
+                        foreach (var interactable in _interactables.Values)
+                        {
+                            colliderPicker.Register(interactable);
+                        }
+                    }
                 }
             }
         }
@@ -347,6 +365,7 @@ namespace Framework.Runtime.Foundation
             _interactables.Clear();
             _suite = CameraControlSuite.None;
             _downTargetId = null;
+            _hoveredTarget = null;
             Interaction = null;
         }
 
@@ -373,6 +392,12 @@ namespace Framework.Runtime.Foundation
             }
 
             _interactables.Remove(target.InteractableId);
+            // WHY: 悬停目标注销/销毁时静默清空，不派发离开事件（对象已不参与交互，不应再收到事件）。
+            if (ReferenceEquals(_hoveredTarget, target))
+            {
+                _hoveredTarget = null;
+            }
+
             var colliderPicker = _picker as CameraRaycastPicker;
             if (colliderPicker != null)
             {
@@ -417,6 +442,7 @@ namespace Framework.Runtime.Foundation
 
         /// <summary>
         /// 采集一帧输入并分发交互事件：
+        /// 悬停目标变化时先派发 PointerExit（旧目标）与 PointerEnter（新目标）；
         /// 按下时记录命中目标并发出 PointerDown；抬起时发出 PointerUp，若本次按下与抬起命中同一目标则再发出 Click。
         /// 服务未 Ready 时直接返回。
         /// </summary>
@@ -432,6 +458,23 @@ namespace Framework.Runtime.Foundation
 
             IInteractable target;
             var hit = TryPickInteractable(_pointer.Position, out target);
+
+            // WHY: 悬停变化先于按下/抬起派发，保证同一帧内事件顺序为 进入 -> 按下 -> 抬起 -> 点击。
+            var hover = hit ? target : null;
+            if (!ReferenceEquals(_hoveredTarget, hover))
+            {
+                var previous = _hoveredTarget;
+                _hoveredTarget = hover;
+                if (previous != null)
+                {
+                    Dispatch(new InteractionEvent(InteractionKind.PointerExit, previous, _pointer.Position));
+                }
+
+                if (_hoveredTarget != null)
+                {
+                    Dispatch(new InteractionEvent(InteractionKind.PointerEnter, _hoveredTarget, _pointer.Position));
+                }
+            }
 
             if (_pointer.DownThisFrame)
             {

@@ -12,20 +12,7 @@ namespace Framework.Tests.EditMode
         [Test]
         public void T_CAM_01_02_MainCameraUniquenessBackgroundAndEvents()
         {
-            for (var sceneIndex = 0;
-                sceneIndex < UnityEngine.SceneManagement.SceneManager.sceneCount;
-                sceneIndex++)
-            {
-                var scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(sceneIndex);
-                if (!scene.isLoaded) continue;
-                foreach (var root in scene.GetRootGameObjects())
-                {
-                    foreach (var existing in root.GetComponentsInChildren<Camera>(true))
-                    {
-                        existing.enabled = false;
-                    }
-                }
-            }
+            DisableAllSceneCameras();
 
             var camHost = new GameObject("CameraTestHost");
             var camA = camHost.AddComponent<Camera>();
@@ -88,11 +75,71 @@ namespace Framework.Tests.EditMode
         }
 
         [Test]
+        public void T_CAM_03_FallbackCameraChildOfRootAndReleasedOnShutdown()
+        {
+            // WHY: 扫描含未激活相机，仅禁用不够，必须彻底销毁场景相机才能走自建兜底路径。
+            for (var sceneIndex = 0;
+                sceneIndex < UnityEngine.SceneManagement.SceneManager.sceneCount;
+                sceneIndex++)
+            {
+                var scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(sceneIndex);
+                if (!scene.isLoaded) continue;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    foreach (var existing in root.GetComponentsInChildren<Camera>(true))
+                    {
+                        // WHY: URP 的 UniversalAdditionalCameraData 依赖 Camera，不能单独删组件，只能整物体销毁。
+                        UnityEngine.Object.DestroyImmediate(existing.gameObject);
+                    }
+                }
+            }
+
+            var serviceHost = new GameObject("CameraServiceHost");
+            var service = serviceHost.AddComponent<FoundationCameraService>();
+            service.SetDependencies(new DiagnosticLogger());
+            try
+            {
+                service.Initialize();
+                Assert.IsNotNull(service.MainCamera);
+                // WHY: 兜底相机必须是组合根子物体，否则随启动场景卸载被销毁，主相机射线拾取失效。
+                Assert.IsTrue(service.MainCamera.transform.IsChildOf(serviceHost.transform));
+                var fallback = service.MainCamera.gameObject;
+                service.Shutdown();
+                Assert.IsTrue(fallback == null);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(serviceHost);
+            }
+        }
+
+        // 工具方法
+        /// <summary>停用当前全部已加载场景中的相机，隔离测试环境。</summary>
+        private static void DisableAllSceneCameras()
+        {
+            for (var sceneIndex = 0;
+                sceneIndex < UnityEngine.SceneManagement.SceneManager.sceneCount;
+                sceneIndex++)
+            {
+                var scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(sceneIndex);
+                if (!scene.isLoaded) continue;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    foreach (var existing in root.GetComponentsInChildren<Camera>(true))
+                    {
+                        existing.enabled = false;
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void T_IN_01_02_03_04_InputPollingSnapshotsAndSuites()
         {
             var poll = new FakeInputPollSource();
             var picker = new FakePicker();
             var target = new FakeInteractable("node-1");
+            var target2 = new FakeInteractable("node-2");
             var host = new GameObject("InputServiceHost");
             var service = host.AddComponent<FoundationInputService>();
             service.SetDependencies(poll, picker, new DiagnosticLogger());
@@ -100,6 +147,7 @@ namespace Framework.Tests.EditMode
             {
                 service.Initialize();
                 service.RegisterInteractable(target);
+                service.RegisterInteractable(target2);
                 picker.NextTarget = target;
 
                 var events = new List<InteractionEvent>();
@@ -110,33 +158,66 @@ namespace Framework.Tests.EditMode
                     new HashSet<KeyCode> { KeyCode.A, KeyCode.LeftShift });
                 service.Poll();
 
-                Assert.AreEqual(1, target.OnInteractionCount);
-                Assert.AreEqual(1, events.Count);
-                Assert.AreEqual(InteractionKind.PointerDown, events[0].Kind);
+                // 首次命中：同帧先进入悬停再按下。
+                Assert.AreEqual(2, target.OnInteractionCount);
+                Assert.AreEqual(2, events.Count);
+                Assert.AreEqual(InteractionKind.PointerEnter, events[0].Kind);
                 Assert.AreEqual(target, events[0].Target);
-                Assert.AreEqual(new Vector2(10, 20), events[0].ScreenPosition);
+                Assert.AreEqual(InteractionKind.PointerDown, events[1].Kind);
+                Assert.AreEqual(target, events[1].Target);
+                Assert.AreEqual(new Vector2(10, 20), events[1].ScreenPosition);
                 Assert.IsTrue(service.Pointer.DownThisFrame);
                 Assert.IsTrue(service.Keyboard.WasPressed(KeyCode.A));
                 Assert.IsTrue(service.Keyboard.IsHeld(KeyCode.LeftShift));
 
                 poll.PointerValue = new PointerSnapshot(new Vector2(12, 24), false, true, false);
                 service.Poll();
-                Assert.AreEqual(3, target.OnInteractionCount);
-                Assert.AreEqual(3, events.Count);
-                Assert.AreEqual(InteractionKind.PointerUp, events[1].Kind);
-                Assert.AreEqual(InteractionKind.Click, events[2].Kind);
-                Assert.AreEqual(target, events[2].Target);
+                Assert.AreEqual(4, target.OnInteractionCount);
+                Assert.AreEqual(4, events.Count);
+                Assert.AreEqual(InteractionKind.PointerUp, events[2].Kind);
+                Assert.AreEqual(InteractionKind.Click, events[3].Kind);
+                Assert.AreEqual(target, events[3].Target);
 
                 picker.NextTarget = null;
                 poll.PointerValue = new PointerSnapshot(Vector2.zero, false, false, false);
                 events.Clear();
                 service.Poll();
-                Assert.AreEqual(0, events.Count);
+                // 悬停清空：向旧目标派发一次离开。
+                Assert.AreEqual(1, events.Count);
+                Assert.AreEqual(InteractionKind.PointerExit, events[0].Kind);
+                Assert.AreEqual(target, events[0].Target);
 
                 poll.PointerValue = new PointerSnapshot(new Vector2(1, 2), false, true, false);
+                events.Clear();
                 service.Poll();
                 Assert.AreEqual(1, events.Count);
                 Assert.IsNull(events[0].Target);
+
+                // 重新进入悬停，为同帧切换做准备。
+                picker.NextTarget = target;
+                poll.PointerValue = new PointerSnapshot(new Vector2(3, 4), false, false, false);
+                events.Clear();
+                service.Poll();
+                Assert.AreEqual(1, events.Count);
+                Assert.AreEqual(InteractionKind.PointerEnter, events[0].Kind);
+                Assert.AreEqual(target, events[0].Target);
+
+                // 悬停切换：同帧先离开旧目标再进入新目标。
+                picker.NextTarget = target2;
+                events.Clear();
+                service.Poll();
+                Assert.AreEqual(2, events.Count);
+                Assert.AreEqual(InteractionKind.PointerExit, events[0].Kind);
+                Assert.AreEqual(target, events[0].Target);
+                Assert.AreEqual(InteractionKind.PointerEnter, events[1].Kind);
+                Assert.AreEqual(target2, events[1].Target);
+
+                // 悬停目标注销时静默清空，不再派发离开事件。
+                service.UnregisterInteractable(target2);
+                poll.PointerValue = new PointerSnapshot(Vector2.zero, false, false, false);
+                events.Clear();
+                service.Poll();
+                Assert.AreEqual(0, events.Count);
 
                 service.SetCameraControlSuite(CameraControlSuite.Fps);
                 Assert.AreEqual(CameraControlSuite.Fps, service.ActiveCameraControlSuite);

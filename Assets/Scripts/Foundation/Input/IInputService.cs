@@ -27,7 +27,11 @@ namespace Framework.Runtime.Foundation
         /// <summary>指针抬起。</summary>
         PointerUp,
         /// <summary>在同一次按下与抬起都命中同一交互对象时生成的点击。</summary>
-        Click
+        Click,
+        /// <summary>指针进入当前悬停目标（悬停目标变化时派发）。</summary>
+        PointerEnter,
+        /// <summary>指针离开上一悬停目标（悬停目标变化或清空时派发）。</summary>
+        PointerExit
     }
 
     /// <summary>可交互对象契约：具有唯一标识并接收交互事件。</summary>
@@ -157,7 +161,7 @@ namespace Framework.Runtime.Foundation
         /// <summary>在屏幕位置拾取已登记的交互对象。</summary>
         bool TryPickInteractable(Vector2 screenPosition, out IInteractable target);
 
-        /// <summary>产生交互事件（按下/抬起/点击）时触发。</summary>
+        /// <summary>产生交互事件（进入/离开/按下/抬起/点击）时触发。</summary>
         event Action<InteractionEvent> Interaction;
     }
 }

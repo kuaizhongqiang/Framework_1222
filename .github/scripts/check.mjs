@@ -181,8 +181,12 @@ check(config.includes('blank_issues_enabled: false'), 'blank issues must stay di
 
 const textExt = /\.(md|markdown|json|ya?ml|mjs|cjs|js|ts|cs|asmdef|meta|asset|scene|txt|conf|shader|hlsl|css|html|xml|props|targets)$/i;
 const textNames = new Set(['LICENSE', '.gitignore', '.gitattributes', 'ignore.conf', 'README']);
+// WHY: Unity 烘焙产物 LightingData.asset 是二进制文件（且必须随场景入库），
+// 不适用文本编码检查；此处按文件名白名单跳过，不是放宽其它检查点。
+const binaryAssetNames = new Set(['LightingData.asset']);
 for (const rel of tracked) {
   const base = rel.split('/').pop() || '';
+  if (binaryAssetNames.has(base)) continue;
   if (!textExt.test(rel) && !textNames.has(base)) continue;
   const bytes = readBytes(rel);
   const value = bytes.toString('utf8');

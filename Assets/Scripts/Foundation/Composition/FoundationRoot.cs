@@ -1,9 +1,14 @@
 // 组合根：场景中唯一常驻的启动与关闭编排者，负责收集、排序、初始化与逆序关闭全部底座服务。
-// 启动流程：初始化服务 -> 读取 WebConfig 应用到 CLI -> 以 Additive 加载主内容场景并激活 -> 卸载启动场景。
+// 启动流程：初始化服务 -> 读取 WebConfig 应用到 CLI -> 以 Additive 加载主内容场景并激活 -> 卸载启动场景
+//   -> 可选（aaTestSceneName 非空且已装 Addressables 包）：按地址叠加加载 AA 测试场景。
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.SceneManagement;
 
 namespace Framework.Runtime.Foundation
 {
@@ -26,6 +31,7 @@ namespace Framework.Runtime.Foundation
     /// 底座服务组合根：挂载于 0_Setup 的 FoundationServices 预制体实例，DontDestroyOnLoad 常驻。
     /// 按 <see cref="IFoundationService.InitializationOrder"/> 排序服务，启动时逐个隔离异常初始化，
     /// 读取 WebConfig 后让 CLI 应用配置，再切换到主内容场景；退出或销毁时逆序 Shutdown 并注销服务。
+    /// aaTestSceneName 非空时，在内容场景激活后按 SceneAAConfig 解析出的地址叠加加载 AA 测试场景。
     /// </summary>
     public sealed class FoundationRoot : MonoBehaviour
     {
@@ -33,6 +39,9 @@ namespace Framework.Runtime.Foundation
         [SerializeField] private bool stopOnServiceFailure = true;
         [SerializeField] private string setupSceneKey = "0_Setup";
         [SerializeField] private string mainContentSceneKey = "1_MainContent";
+        // WHY: AA 测试通道把 aaTestSceneName 当场景名（查找键），经 Resources 下的 SceneAAConfig 解析成 address 后
+        //      叠加加载；config 缺失或无该条目时回退把场景名直接当地址用。留空即禁用，不影响正常启动。
+        [SerializeField] private string aaTestSceneName = string.Empty;
 
         // 公开参数
         /// <summary>当前唯一的组合根实例；重复挂载的实例会在 Awake 中自毁。</summary>
@@ -63,6 +72,8 @@ namespace Framework.Runtime.Foundation
         private FoundationError? _startupError;
         private Coroutine _startupCoroutine;
         private bool _shutDown;
+        // AA 测试场景的加载句柄；Shutdown 时释放以卸载场景并归还包，丢弃句柄会让场景永远卸不掉。
+        private AsyncOperationHandle<SceneInstance> _aaTestSceneHandle;
 
         // 生命周期
         /// <summary>
@@ -171,6 +182,7 @@ namespace Framework.Runtime.Foundation
             }
 
             // 切换内容场景：先叠加加载内容场景，激活成功后再卸载启动场景。
+            var contentSceneLoaded = false;
             var scene = GetService<ISceneService>();
             if (scene != null && scene.LifecycleState == FoundationServiceState.Ready &&
                 !string.IsNullOrEmpty(mainContentSceneKey))
@@ -192,18 +204,41 @@ namespace Framework.Runtime.Foundation
                         _logger.Warn("Foundation", "content scene not activated: " +
                             (activeOp.Errors.Count > 0 ? activeOp.Errors[0].ToString() : "unknown error"));
                     }
-                    else if (!string.IsNullOrEmpty(setupSceneKey))
+                    else
                     {
-                        var unloadOp = scene.UnloadAsync(setupSceneKey);
-                        yield return unloadOp.Routine;
-                        if (!unloadOp.Result.Ok)
+                        contentSceneLoaded = true;
+                        if (!string.IsNullOrEmpty(setupSceneKey))
                         {
-                            _logger.Warn("Foundation", "setup scene not unloaded: " +
-                                (unloadOp.Result.Errors.Count > 0
-                                    ? unloadOp.Result.Errors[0].ToString()
-                                    : "unknown error"));
+                            var unloadOp = scene.UnloadAsync(setupSceneKey);
+                            yield return unloadOp.Routine;
+                            if (!unloadOp.Result.Ok)
+                            {
+                                _logger.Warn("Foundation", "setup scene not unloaded: " +
+                                    (unloadOp.Result.Errors.Count > 0
+                                        ? unloadOp.Result.Errors[0].ToString()
+                                        : "unknown error"));
+                            }
                         }
                     }
+                }
+            }
+
+            // AA 测试通道：内容场景激活成功后，按 SceneAAConfig 解析出的地址叠加加载测试场景
+            // （编辑器默认 Use Asset Database 模式注册后即可加载，无需先构建内容包）。
+            if (contentSceneLoaded && !string.IsNullOrEmpty(aaTestSceneName))
+            {
+                var aaAddress = ResolveAaAddress(aaTestSceneName);
+                var aaOp = Addressables.LoadSceneAsync(aaAddress, LoadSceneMode.Additive);
+                yield return aaOp;
+                if (aaOp.Status == AsyncOperationStatus.Succeeded)
+                {
+                    _aaTestSceneHandle = aaOp;
+                    _logger.Info("Foundation", "aa test scene loaded: " + aaTestSceneName + " -> " + aaAddress);
+                }
+                else
+                {
+                    Addressables.Release(aaOp);
+                    _logger.Error("Foundation", "aa test scene load failed: " + aaTestSceneName + " -> " + aaAddress);
                 }
             }
 
@@ -247,6 +282,8 @@ namespace Framework.Runtime.Foundation
                 _startupCoroutine = null;
             }
 
+            ReleaseAaTestScene();
+
             _state = FoundationStartupState.ShuttingDown;
             ShutdownInReverseOrder();
             for (var i = 0; i < _services.Count; i++)
@@ -274,6 +311,37 @@ namespace Framework.Runtime.Foundation
                     _logger.Error("Foundation", "shutdown failed for " + _services[i].ServiceName + ": " + ex.Message);
                 }
             }
+        }
+
+        /// <summary>把场景名解析成 AA 地址：读 Resources 下的 SceneAAConfig 按名解析；config 缺失或无该条目时回退原值并告警。</summary>
+        private string ResolveAaAddress(string sceneName)
+        {
+            var config = Resources.Load<SceneAAConfig>("Config/SceneAAConfig");
+            if (config == null)
+            {
+                _logger.Warn("Foundation", "aa config missing: Assets/Resources/Config/SceneAAConfig.asset; use raw name: " + sceneName);
+                return sceneName;
+            }
+
+            var address = config.ResolveAddress(sceneName);
+            if (address == null)
+            {
+                _logger.Warn("Foundation", "aa config has no entry for " + sceneName + "; use raw name as address");
+                return sceneName;
+            }
+
+            return address;
+        }
+
+        /// <summary>释放 AA 测试场景句柄并卸载场景（Shutdown 时调用；未加载过时句柄默认值无效，直接跳过）。</summary>
+        private void ReleaseAaTestScene()
+        {
+            if (_aaTestSceneHandle.IsValid())
+            {
+                Addressables.Release(_aaTestSceneHandle);
+            }
+
+            _aaTestSceneHandle = default;
         }
     }
 }

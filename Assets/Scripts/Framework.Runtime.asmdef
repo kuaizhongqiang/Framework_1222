@@ -3,6 +3,7 @@
 	"references": [
 		"Unity.InputSystem",
 		"Unity.Addressables",
-		"Unity.ResourceManager"
+		"Unity.ResourceManager",
+		"HighlightPlus.Runtime"
 	]
 }

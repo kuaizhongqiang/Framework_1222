@@ -3,11 +3,12 @@
 using System;
 using Framework.Runtime.Foundation;
 using UnityEngine;
+using HighlightPlus;
 
 namespace Framework.Runtime.Objects.Interactives
 {
     /// <summary>
-    /// 可交互物基类：登记到底座 <see cref="IInputService"/>，接收按下/抬起/点击事件并转发到 Mo* 钩子；
+    /// 可交互物基类：登记到底座 <see cref="IInputService"/>，接收进入/离开/按下/抬起/点击事件并转发到 Mo* 钩子；
     /// 悬停高亮等表现由宿主订阅 Mo* 自行实现，本框架不内置高亮表现。
     /// </summary>
     public abstract class InteractiveBase : MonoBehaviour, IInteractable
@@ -34,9 +35,9 @@ namespace Framework.Runtime.Objects.Interactives
         }
 
         // 事件
-        /// <summary>指针进入（由宿主拾取逻辑触发）。</summary>
+        /// <summary>指针进入（由输入服务悬停跟踪触发）。</summary>
         public event Action MoEnter;
-        /// <summary>指针离开（由宿主拾取逻辑触发）。</summary>
+        /// <summary>指针离开（由输入服务悬停跟踪触发）。</summary>
         public event Action MoExit;
         /// <summary>点击。</summary>
         public event Action MoClick;
@@ -73,6 +74,19 @@ namespace Framework.Runtime.Objects.Interactives
             TryRegister();
         }
 
+        /// <summary>物体重新激活时补登记，恢复交互事件接收。</summary>
+        protected virtual void OnEnable()
+        {
+            TryRegister();
+        }
+
+        // WHY: 物体禁用后 Collider 与拾取表仍在，立即注销避免隐形物体仍被射线命中。
+        /// <summary>物体禁用时立即注销。</summary>
+        protected virtual void OnDisable()
+        {
+            TryUnregister();
+        }
+
         /// <summary>解绑虚钩子并从输入服务注销。</summary>
         protected virtual void OnDestroy()
         {
@@ -88,6 +102,12 @@ namespace Framework.Runtime.Objects.Interactives
 
             switch (evt.Kind)
             {
+                case InteractionKind.PointerEnter:
+                    InvokeMoEnter();
+                    break;
+                case InteractionKind.PointerExit:
+                    InvokeMoExit();
+                    break;
                 case InteractionKind.PointerDown:
                     InvokeMoDown();
                     break;
@@ -189,6 +209,27 @@ namespace Framework.Runtime.Objects.Interactives
             var service = FoundationServices.Get<IInputService>();
             if (service != null) service.UnregisterInteractable(this);
             _registered = false;
+        }
+
+        protected void HighlightInit()
+        {
+            var highlight = GetComponent<HighlightEffect>();
+            if (highlight == null) highlight = gameObject.AddComponent<HighlightEffect>();
+            var profile = Resources.Load<HighlightProfile>("Highlight");
+            if (profile != null)
+            {
+                highlight.ProfileLoad(profile);
+                Highlighted(false);
+            }
+        }
+
+        protected void Highlighted(bool open)
+        {
+            var highlight = GetComponent<HighlightEffect>();
+            if (highlight != null)
+            {
+                highlight.highlighted = open;
+            }
         }
     }
 }

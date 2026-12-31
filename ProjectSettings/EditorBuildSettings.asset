@@ -21,7 +21,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Roam/RoamDemo_AnnexA.unity
     guid: 40ce37cad53783242ae31d86d3b54a5d
   m_BuildProfiles: []
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: e69ec4ca5ab1e7241aae037c68c3a52a,
+      type: 2}
   m_SlimFeaturesWeixinMiniGame:
     ACLDecompression: 0
     AllocateOverhead: 1

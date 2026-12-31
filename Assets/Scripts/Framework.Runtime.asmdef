@@ -1,6 +1,8 @@
 {
 	"name": "Framework.Runtime",
 	"references": [
-		"Unity.InputSystem"
+		"Unity.InputSystem",
+		"Unity.Addressables",
+		"Unity.ResourceManager"
 	]
 }

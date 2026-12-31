@@ -1,5 +1,6 @@
 // 静态连线物体：按控制点生成本物体上的管状网格；编辑期由 StaticLineObjEditor 驱动重建。
 // 文件内容：StaticLineObj。对应契约见同级 StaticLineObj.md。
+using System.Collections;
 using UnityEngine;
 
 namespace Framework.Runtime.Objects.Interactives
@@ -11,6 +12,8 @@ namespace Framework.Runtime.Objects.Interactives
         [SerializeField] string lineName;
         [SerializeField] LineDrawData lineData;
         [SerializeField] Transform[] points;
+        [SerializeField] LinePointObj[] pointObjs;
+        public bool isInitialized = false;
 
         // 私有参数
         MeshFilter meshFilter;
@@ -34,6 +37,10 @@ namespace Framework.Runtime.Objects.Interactives
             if (meshFilter == null) meshFilter = gameObject.AddComponent<MeshFilter>();
             meshRenderer = GetComponent<MeshRenderer>();
             if (meshRenderer == null) meshRenderer = gameObject.AddComponent<MeshRenderer>();
+
+            StartCoroutine(GetNameCoroutine());
+
+            isInitialized = true;
         }
 
         /// <summary>补登记交互物，并按当前控制点重建一次连线。</summary>
@@ -88,6 +95,28 @@ namespace Framework.Runtime.Objects.Interactives
                     return false;
                 }
                 vertices[i] = transform.InverseTransformPoint(points[i].position);
+            }
+            return true;
+        }
+        IEnumerator GetNameCoroutine()
+        {
+            if (points == null || points.Length == 0) yield break;
+
+            while (!AllPointsReady())
+            {
+                yield return null;
+            }
+
+            lineName = $"Line_{pointObjs[0].gameObject.name}_{pointObjs[1].gameObject.name}";
+            gameObject.name = lineName;
+        }
+
+        bool AllPointsReady()
+        {
+            if (pointObjs == null || pointObjs.Length == 0) return false;
+            for (int i = 0; i < pointObjs.Length; i++)
+            {
+                if (pointObjs[i] == null || !pointObjs[i].isInitialized) return false;
             }
             return true;
         }
